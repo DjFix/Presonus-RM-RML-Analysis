@@ -141,3 +141,27 @@ parameters are not hierarchy edges. Unresolved or inconsistent names remain in
 an explicit bucket; C/global functions have a separate bucket. No symbol is
 dropped. Every root partition is checked against the same canonical SQL totals
 for every status/library column. No DB migration or graph refresh is required.
+
+## Admission is not implementation presence
+
+`remaining` / «Не принято без библиотек» counts original identities without a
+ready/pending admission, after exact provider exclusion. It must never be
+labelled «код не написан» or used alone to assign reconstruction from scratch.
+Catalog task states (`todo`, `assigned`, `done`) are not implementation proof.
+
+For a read-only presence audit, use `implementation_backlog.py` with the current
+Linux source snapshot, build directory and a completed list of HANDOFF.json
+paths. It compares exact catalog names per binary role with defined function
+symbols in the canonical archives and checks production-source hashes of
+structured worker handoffs. The report lists every original identity and source
+location. Keep these observations separate:
+
+- compiled definition exists in the canonical role archive;
+- a worker handoff retains matching production source bytes;
+- only historical/stale handoff evidence exists;
+- no presence evidence found in the searched inputs (unknown, not proven absent).
+
+A definition or handoff is not semantic validation or readiness admission.
+Unsupported historical handoff schemas remain explicit coverage gaps. Reports
+are timestamped observations, not an alternative live registry. SQLite remains
+authoritative for original identities, ownership and admission.

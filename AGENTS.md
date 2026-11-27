@@ -838,6 +838,16 @@ or context compaction, together with the publisher polling cadence above.
   requires inspecting its owner and artifacts, not ending the turn. Stop only for
   a user stop or an evidenced blocker with no independent authorized work left;
   record the exact blocker and remaining scope rather than claiming completion.
+  For a named-scope completion request, report each scope's baseline source,
+  production source changes in this run, separately admitted existing work, and
+  current unresolved identities. The SQL remaining count means not admitted;
+  check canonical compiled definitions and retained handoffs before labelling
+  these symbols unwritten or assigning reconstruction from scratch. Report
+  source presence separately from acceptance and from missing declarations.
+  Do not present admission counts as newly written
+  functions or substitute a successful acceptance checkpoint for completion of
+  the requested declaration work. Verify these distinctions against Git and
+  current SQLite before reporting the result.
 - Closing a trial or admitting a batch triggers continued production. Before
   releasing the coordinator, issue available replacements from the SQLite
   reserve and launch workers from their dispatch receipts. Record the active

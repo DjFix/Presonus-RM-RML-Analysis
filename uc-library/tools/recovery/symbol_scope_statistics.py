@@ -85,7 +85,7 @@ def markdown(report):
              'Глобальные C-функции и неразобранные имена показаны отдельно.', '']
     for tree in report['scope_trees']:
         lines += ['## '+tree['title'], '',
-                  '| Scope (включая вложенные) | Всего | Готово | Уточнить объявления | Core | libpng | zlib | Осталось | Частично |',
+                  '| Scope (включая вложенные) | Всего | Готово | Уточнить объявления | Core | libpng | zlib | Не принято | Частично |',
                   '|---|---:|---:|---:|---:|---:|---:|---:|---:|']
         for row in tree['rows']:
             name = row['scope'].replace('|', r'\|').replace('<','&lt;').replace('>','&gt;')
