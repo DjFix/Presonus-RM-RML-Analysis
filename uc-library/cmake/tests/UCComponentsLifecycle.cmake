@@ -1,0 +1,8 @@
+if(BUILD_TESTING)
+  add_executable(uc_components_lifecycle_replay tests/recovery/uc_components_lifecycle/Replay.cpp)
+  target_link_libraries(uc_components_lifecycle_replay PRIVATE presonus_uc)
+  target_compile_options(uc_components_lifecycle_replay PRIVATE -UNDEBUG -fno-rtti -fno-lto -ffunction-sections -fdata-sections)
+  target_link_options(uc_components_lifecycle_replay PRIVATE -Wl,--wrap=_ZdlPv -Wl,--gc-sections)
+  add_test(NAME uc_components_lifecycle_replay COMMAND "${CMAKE_CURRENT_SOURCE_DIR}/.venv/bin/python" "${CMAKE_CURRENT_SOURCE_DIR}/tests/recovery/uc_components_lifecycle/check.py" replay "$<TARGET_FILE:uc_components_lifecycle_replay>" --work-dir "${PRESONUS_REPOSITORY_ROOT}/temp/test-work/uc_components_lifecycle")
+  set_tests_properties(uc_components_lifecycle_replay PROPERTIES WORKING_DIRECTORY "${PRESONUS_REPOSITORY_ROOT}")
+endif()

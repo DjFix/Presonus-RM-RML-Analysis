@@ -21,6 +21,9 @@ int main(int argc, char **argv) {
       nullptr, reinterpret_cast<Control *>(&storage[0]),
       reinterpret_cast<Control *>(&storage[1])};
   LCDComponent component;
+  // This fixture validates opaque pointer identity only. Stop the new real
+  // lifecycle worker before binding non-dereferenceable Control observations.
+  component.release();
   Book first(12), second(11);
   Book *books[] = {&first, &second};
   component.bindBooks(LCDComponent::Books(books, 2));

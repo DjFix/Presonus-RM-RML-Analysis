@@ -4170,4 +4170,23 @@ endif()
 
 if(BUILD_TESTING AND PRESONUS_ENABLE_UPSTREAM_CORE)
   add_subdirectory(tests/recovery/dialog_menu_ctor_exact)
+  add_subdirectory(tests/recovery/server_implementation_exact_lifecycle)
+endif()
+
+# Exact existing-code lifecycle validation; production sources remain in their partitions.
+if(BUILD_TESTING AND PRESONUS_ENABLE_UPSTREAM_CORE)
+  include(cmake/tests/UCComponentsLifecycle.cmake)
+  include(tests/recovery/key_input_provider_lifecycle/integration.cmake)
+  add_subdirectory(tests/recovery/phantom_exact_destructors)
+  add_executable(NumberPrependerLifecycleReplay tests/recovery/number_prepender_lifecycle03/Replay.cpp)
+  target_compile_options(NumberPrependerLifecycleReplay PRIVATE -O3)
+  target_link_options(NumberPrependerLifecycleReplay PRIVATE -Wl,--wrap=_ZdlPvm)
+  target_link_libraries(NumberPrependerLifecycleReplay PRIVATE presonus_rm_components)
+  add_test(NAME number_prepender_lifecycle03 COMMAND "${PRESONUS_REPOSITORY_ROOT}/uc-library/.venv/bin/python" -B
+    "${CMAKE_CURRENT_SOURCE_DIR}/tests/recovery/number_prepender_lifecycle03/check.py"
+    --exe "$<TARGET_FILE:NumberPrependerLifecycleReplay>"
+    --object "${CMAKE_BINARY_DIR}/CMakeFiles/presonus_common_objects.dir/src/Presonus/Mixer/NumberPrepender.cpp.o"
+    --fixtures "${CMAKE_CURRENT_SOURCE_DIR}/tests/recovery/number_prepender_lifecycle03/fixtures.json"
+    --out "${PRESONUS_REPOSITORY_ROOT}/temp/test-work/number_prepender_lifecycle03/receipt.json")
+  set_tests_properties(number_prepender_lifecycle03 PROPERTIES WORKING_DIRECTORY "${PRESONUS_REPOSITORY_ROOT}" TIMEOUT 120)
 endif()

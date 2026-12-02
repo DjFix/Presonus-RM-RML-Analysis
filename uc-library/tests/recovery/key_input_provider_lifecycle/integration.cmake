@@ -1,0 +1,6 @@
+add_executable(key_input_provider_lifecycle tests/recovery/key_input_provider_lifecycle/lifecycle.cpp)
+target_link_libraries(key_input_provider_lifecycle PRIVATE presonus_uc)
+target_compile_options(key_input_provider_lifecycle PRIVATE -UNDEBUG)
+target_link_options(key_input_provider_lifecycle PRIVATE -Wl,--wrap=_ZdlPv -Wl,--wrap=_ZdlPvm)
+add_test(NAME key_input_provider_lifecycle COMMAND ${Python3_EXECUTABLE} ${CMAKE_CURRENT_SOURCE_DIR}/tests/recovery/key_input_provider_lifecycle/replay.py replay --exe $<TARGET_FILE:key_input_provider_lifecycle> --fixture ${CMAKE_CURRENT_SOURCE_DIR}/tests/recovery/key_input_provider_lifecycle/fixtures.json --out ${CMAKE_CURRENT_SOURCE_DIR}/../temp/test-work/key-input-provider-lifecycle)
+set_tests_properties(key_input_provider_lifecycle PROPERTIES WORKING_DIRECTORY "${CMAKE_CURRENT_SOURCE_DIR}/..")
