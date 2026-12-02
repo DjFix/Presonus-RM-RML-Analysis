@@ -434,6 +434,7 @@ set(PRESONUS_UC_PUBLIC_HEADERS
   presonus/LinkControl.hpp
   presonus/mixer/PermissionsComponent.hpp
   presonus/uc/ClientSubscription.hpp
+  presonus/uc/server_implementation.hpp
   presonus/PanControl.hpp
   presonus/uc/DataChannel.hpp
   presonus/uc/DiceEndPoint.hpp

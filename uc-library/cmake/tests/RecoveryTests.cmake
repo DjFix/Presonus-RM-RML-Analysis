@@ -630,6 +630,22 @@ if(BUILD_TESTING)
     --fixtures ${CMAKE_CURRENT_SOURCE_DIR}/validation/uc-transfer-manager/fixtures.stdin
     --expected ${CMAKE_CURRENT_SOURCE_DIR}/validation/uc-transfer-manager/arm-output.txt --cases 6016)
   add_test(NAME uc_transfer_manager_provider COMMAND uc_file_transfer_manager_bridge --provider-smoke)
+  # Existing FileTransferManager support lifecycle: original application calls + explicit provider models.
+  add_executable(uc_file_transfer_manager_lifecycle tests/uc_file_transfer_manager_lifecycle.cpp)
+  target_link_libraries(uc_file_transfer_manager_lifecycle PRIVATE presonus::uc)
+  target_compile_options(uc_file_transfer_manager_lifecycle PRIVATE -fno-lto)
+  target_link_options(uc_file_transfer_manager_lifecycle PRIVATE -fno-lto
+    -Wl,--wrap=_ZN8presonus4dice19packetClockRawTicksEv
+    -Wl,--wrap=_ZdlPv -Wl,--wrap=_ZdlPvm -Wl,--wrap=_ZdaPv -Wl,--wrap=_ZdaPvm)
+  add_test(NAME uc_file_transfer_manager_lifecycle COMMAND ${Python3_EXECUTABLE} -B
+    ${CMAKE_CURRENT_SOURCE_DIR}/tools/recovery/file_transfer_manager_lifecycle_replay.py
+    --repo ${PRESONUS_REPOSITORY_ROOT}
+    --executable $<TARGET_FILE:uc_file_transfer_manager_lifecycle>
+    --fixture ${CMAKE_CURRENT_SOURCE_DIR}/validation/uc-file-transfer-manager-lifecycle/native-observations.json
+    --out ${PRESONUS_REPOSITORY_ROOT}/temp/test-work/uc-file-transfer-manager-lifecycle-ctest)
+  set_tests_properties(uc_file_transfer_manager_lifecycle PROPERTIES
+    WORKING_DIRECTORY ${PRESONUS_REPOSITORY_ROOT}
+    ENVIRONMENT "TMPDIR=${PRESONUS_REPOSITORY_ROOT}/temp/test-work/uc-file-transfer-manager-lifecycle-ctest/tmp;TMP=${PRESONUS_REPOSITORY_ROOT}/temp/test-work/uc-file-transfer-manager-lifecycle-ctest/tmp;TEMP=${PRESONUS_REPOSITORY_ROOT}/temp/test-work/uc-file-transfer-manager-lifecycle-ctest/tmp;PYTHONDONTWRITEBYTECODE=1")
   add_executable(panel_switch_control_bridge tests/panel_switch_control_bridge.cpp tests/panel_switch_control_virtual_entry.cpp)
   target_link_libraries(panel_switch_control_bridge PRIVATE presonus::uc)
   target_compile_options(panel_switch_control_bridge PRIVATE -fno-lto)
