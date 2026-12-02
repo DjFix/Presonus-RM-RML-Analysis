@@ -5,19 +5,67 @@
 #include <cstring>
 #include <iostream>
 #include <new>
+#include <string>
+#include <vector>
 using Presonus::Panel::PresetComponent;
 using Presonus::Panel::PresetNameCache;
 namespace presonus::panel {
 struct PresetCacheAccess {
   static int count(const PresetNameCache &c) { return c.observers.count(); }
+  static const auto &items(const PresetNameCache &c) { return c.observers; }
+};
+struct PresetTestAccess {
+  static auto &delegates(PresetComponent &p) { return p.delegates; }
 };
 } // namespace presonus::panel
 namespace {
 void *watched = nullptr;
+void *delegateArray = nullptr;
+PresetNameCache *watchedCache = nullptr;
+PresetNameCache::Delegate *identities[4]{};
+char events[32];
+int eventCount = 0;
 int objectDeletes = 0;
-void deallocate(void *p) {
-  if (p && p == watched)
-    ++objectDeletes;
+bool baseReturned = false;
+bool vectorReleased = false;
+int snapshot[4]{};
+int snapshotCount = 0;
+int vectorSnapshot[4]{}, baseSnapshot[4]{};
+int vectorCount = 0, baseCount = 0;
+void event(char value) {
+  assert(eventCount < 31);
+  events[eventCount++] = value;
+}
+int identity(PresetNameCache::Delegate *p) {
+  for (int i = 0; i < 4; ++i)
+    if (p == identities[i])
+      return i;
+  std::abort();
+}
+void takeSnapshot() {
+  const auto &items = presonus::panel::PresetCacheAccess::items(*watchedCache);
+  snapshotCount = items.count();
+  assert(snapshotCount <= 4);
+  for (int i = 0; i < snapshotCount; ++i)
+    snapshot[i] = identity(items[i]);
+}
+void deallocate(void *p, bool array = false) {
+  if (watched && p) {
+    if (p == delegateArray) {
+      assert(array);
+      vectorReleased = true;
+      event('V');
+      takeSnapshot();
+      vectorCount = snapshotCount;
+      for (int i = 0; i < snapshotCount; ++i)
+        vectorSnapshot[i] = snapshot[i];
+    }
+    if (p == watched) {
+      assert(!array);
+      ++objectDeletes;
+      event('D');
+    }
+  }
   std::free(p);
 }
 struct Sink : PresetNameCache::ObserverSink {
@@ -43,10 +91,16 @@ struct Services : presonus::panel::PresetApplicationServices {
   const char *presetFolder(const PresetComponent &) const override {
     return "fixture";
   }
-  void ensureNameManager() const override { ++ensured; }
+  void ensureNameManager() const override {
+    ++ensured;
+    if (watched)
+      event('E');
+  }
   PresetNameCache *lookupCache(const char *folder) const override {
     assert(!std::strcmp(folder, "fixture"));
     ++looked;
+    if (watched)
+      event('L');
     return cache;
   }
   bool hasSelectedSlotParameter(const PresetComponent &) const override {
@@ -70,6 +124,24 @@ struct Services : presonus::panel::PresetApplicationServices {
 } // namespace
 void operator delete(void *p) noexcept { deallocate(p); }
 void operator delete(void *p, std::size_t) noexcept { deallocate(p); }
+void operator delete[](void *p) noexcept { deallocate(p, true); }
+void operator delete[](void *p, std::size_t) noexcept { deallocate(p, true); }
+extern "C" void
+__real__ZN4Core8Portable9ComponentD2Ev(Core::Portable::Component *);
+extern "C" void
+__wrap__ZN4Core8Portable9ComponentD2Ev(Core::Portable::Component *p) {
+  if (watched && p == watched) {
+    assert(vectorReleased);
+    event('B');
+    takeSnapshot();
+    baseCount = snapshotCount;
+    for (int i = 0; i < snapshotCount; ++i)
+      baseSnapshot[i] = snapshot[i];
+  }
+  __real__ZN4Core8Portable9ComponentD2Ev(p);
+  if (watched && p == watched)
+    baseReturned = true;
+}
 extern "C" void c1(PresetComponent *, const char *, const char *, const char *,
                    Presonus::Mixer::MixerComponentBase
                        &) asm("_ZN8Presonus5Panel15PresetComponentC1EPKcS3_S3_"
@@ -105,33 +177,54 @@ int main() {
         assert(p->getParameterByTag(0)->getFormatter() == nullptr);
         auto *text = Core::Portable::StringParam::cast(p->getParameterByTag(2));
         assert(text && !std::strcmp(text->getText(), "Display"));
-        int tokens[3];
-        auto *a = reinterpret_cast<PresetNameCache::Delegate *>(&tokens[0]);
-        auto *b = reinterpret_cast<PresetNameCache::Delegate *>(&tokens[1]);
-        auto *observer =
-            reinterpret_cast<PresetNameCache::Delegate *>(&tokens[2]);
-        if (position >= -1) {
-          if (position == 0)
-            p->sourcePortObserveCache(observer);
-          cache.addObserver(a);
-          if (position == 1)
-            p->sourcePortObserveCache(observer);
-          cache.addObserver(b);
-          if (position == 2)
-            p->sourcePortObserveCache(observer);
+        int tokens[4];
+        for (int i = 0; i < 4; ++i)
+          identities[i] =
+              reinterpret_cast<PresetNameCache::Delegate *>(&tokens[i]);
+        for (int i = 0; i < 3; ++i) {
+          if (position == i)
+            p->sourcePortObserveCache(identities[3]);
+          else
+            cache.addObserver(identities[i]);
         }
+        // Force actual production delegate-vector backing release observation.
+        p->addDelegate(
+            reinterpret_cast<PresetComponent::Delegate *>(&tokens[0]));
+        delegateArray =
+            presonus::panel::PresetTestAccess::delegates(*p).getItems();
+        assert(delegateArray);
+        watchedCache = &cache;
+        eventCount = 0;
+        vectorReleased = false;
+        baseReturned = false;
+        snapshotCount = 0;
         services.ensured = services.looked = 0;
         objectDeletes = 0;
         watched = p;
         (dtor == 0 ? d0 : dtor == 1 ? d1 : d2)(p);
         assert(services.ensured == 1 && services.looked == 1);
         assert(presonus::panel::PresetCacheAccess::count(cache) ==
-               (position >= -1 ? 2 : 0));
+               (position >= 0 ? 2 : 3));
         assert(objectDeletes == (dtor == 0));
+        assert(vectorReleased);
+        takeSnapshot();
+        std::cout << ctor << '|' << dtor << '|' << position << '|';
+        for (int i = 0; i < snapshotCount; ++i)
+          std::cout << snapshot[i];
+        std::cout << '|';
+        for (int i = 0; i < eventCount; ++i)
+          std::cout << events[i];
+        std::cout << '|' << objectDeletes << '|';
+        for (int i = 0; i < vectorCount; ++i)
+          std::cout << vectorSnapshot[i];
+        std::cout << '|';
+        for (int i = 0; i < baseCount; ++i)
+          std::cout << baseSnapshot[i];
+        std::cout << '|' << baseReturned << '\n';
         watched = nullptr;
         if (dtor != 0)
           ::operator delete(memory);
         ++completed;
       }
-  std::cout << "portable identity lifecycle cases " << completed << '\n';
+  assert(completed == 30);
 }
