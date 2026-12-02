@@ -958,3 +958,8 @@ or context compaction, together with the publisher polling cadence above.
   because an archive was being regenerated, retain the failure and resume only
   that link after the barrier when object/source hashes still match; do not
   rebuild unchanged objects or replace the missing provider with a stub.
+- When validating several new test targets, use one common build (`cmake
+  --build BUILD --parallel N`) or an existing aggregate target. Do not pass a
+  list of individual Make targets: each recursive target can repeat the shared
+  ExternalProject/provider preparation. Keep the build log and verify shared
+  provider preparation occurs once per build before starting the selected tests.

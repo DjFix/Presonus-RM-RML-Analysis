@@ -40,6 +40,7 @@ if(BUILD_TESTING)
   target_link_libraries(panel_input_gpio_tests PRIVATE presonus::uc)
   add_test(NAME panel_input_gpio_tests COMMAND panel_input_gpio_tests "${PRESONUS_REPOSITORY_ROOT}/temp/test-work/panel-input_gpio/fixtures.txt")
   set_tests_properties(panel_input_gpio_tests PROPERTIES WORKING_DIRECTORY "${PRESONUS_REPOSITORY_ROOT}/temp/test-work/panel-input_gpio")
+  add_subdirectory(tests/recovery/input_gpio_lifecycle)
   # Existing implementation audit; actual production archive, no replacement bodies.
   add_executable(scoped_spi_d0_audit tests/recovery/scoped_spi_d0_audit/Replay.cpp)
   target_compile_features(scoped_spi_d0_audit PRIVATE cxx_std_17)

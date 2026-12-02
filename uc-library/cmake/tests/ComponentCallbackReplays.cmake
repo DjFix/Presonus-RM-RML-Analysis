@@ -3466,6 +3466,8 @@ if(BUILD_TESTING AND PRESONUS_ENABLE_UPSTREAM_CORE)
 endif()
 
 if(BUILD_TESTING AND PRESONUS_ENABLE_UPSTREAM_CORE)
+  add_subdirectory(tests/recovery/mcu_vpot_lifecycle)
+
   add_executable(mcu_vpot_draw_replay tests/recovery/sqlite03_mcu_vpot_draw/Replay.cpp)
   target_compile_features(mcu_vpot_draw_replay PRIVATE cxx_std_17)
   target_link_libraries(mcu_vpot_draw_replay PRIVATE presonus::cs18_components)
@@ -4164,4 +4166,8 @@ if(BUILD_TESTING)
   target_link_options(spi_group_borrowed_provider_20261127 PRIVATE -Wl,--gc-sections)
   add_test(NAME spi_group_borrowed_provider_20261127 COMMAND "$<TARGET_FILE:spi_group_borrowed_provider_20261127>")
   set_tests_properties(spi_group_borrowed_provider_20261127 PROPERTIES WORKING_DIRECTORY "${PRESONUS_REPOSITORY_ROOT}")
+endif()
+
+if(BUILD_TESTING AND PRESONUS_ENABLE_UPSTREAM_CORE)
+  add_subdirectory(tests/recovery/dialog_menu_ctor_exact)
 endif()

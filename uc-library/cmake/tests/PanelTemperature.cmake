@@ -34,3 +34,5 @@ if(BUILD_TESTING AND PRESONUS_ENABLE_UPSTREAM_CORE)
   add_test(NAME recovery_sqlite01_temperature_c2 COMMAND "${PRESONUS_REPOSITORY_ROOT}/uc-library/.venv/bin/python" "-B" "uc-library/tests/recovery/sqlite01_temperature_c2/check.py" "replay" "--exe" "$<TARGET_FILE:recovery_sqlite01_temperature_c2>" "--fixtures" "uc-library/tests/recovery/sqlite01_temperature_c2/fixtures.json" "--out" "${CMAKE_BINARY_DIR}/sqlite01_temperature_c2-ctest.json")
   set_tests_properties(recovery_sqlite01_temperature_c2 PROPERTIES WORKING_DIRECTORY "${PRESONUS_REPOSITORY_ROOT}")
 endif()
+
+add_subdirectory(tests/recovery/temperature_exact_destructors)
