@@ -2,6 +2,7 @@
 #include "core/public/corevector.h"
 #include <algorithm>
 #include <cstdlib>
+#include <cstring>
 namespace {
 using BitmapEntry = Presonus::DisplayCommandList::BitmapEntry;
 struct BitmapSearch : Core::ConstVector<BitmapEntry> {
@@ -129,6 +130,36 @@ void DisplayCommandList::drawBitmap(int x, int y,
     half(*command, 14, width);
     half(*command, 16, height);
   }
+}
+void DisplayCommandList::drawString(const Core::Portable::BitmapFont &font,
+                                    Core::TPoint<int> point, const char *text,
+                                    int length, const Core::Color &color) {
+  if (state_.count < 0 || state_.count > 49)
+    return;
+  // Native consumes a command before testing the independent text capacity.
+  auto &command = state_.commands[static_cast<unsigned>(state_.count++)];
+  if (state_.auxiliaryCursor > 49)
+    return;
+  const auto slot = static_cast<unsigned>(state_.auxiliaryCursor++);
+  auto &copy = state_.text[slot];
+  copy[0] = 0;
+  if (text && *text) {
+    const auto size = std::min<std::size_t>(std::strlen(text), 63);
+    std::memcpy(copy.data(), text, size);
+    copy[size] = 0;
+  }
+  command[0] = 5;
+  const std::uint32_t handle = slot + 1;
+  half(command, 4, handle);
+  half(command, 6, handle >> 16);
+  half(command, 8, static_cast<std::uint32_t>(std::min(length, 63)));
+  half(command, 10, static_cast<std::uint32_t>(font.getFontNumber()));
+  half(command, 12, static_cast<std::uint32_t>(point.x));
+  half(command, 14, static_cast<std::uint32_t>(point.y));
+  command[16] = color.red;
+  command[17] = color.green;
+  command[18] = color.blue;
+  command[19] = color.alpha;
 }
 void DisplayCommandList::flush() {
   state_.auxiliaryCursor = 0;

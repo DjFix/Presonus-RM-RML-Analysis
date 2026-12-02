@@ -113,6 +113,9 @@ def main():
     names = {test['name'] for test in inventory['tests']}
     assert len(names) == len(inventory['tests']) == args.expected_suites
     assert old_names <= names, 'Existing validation suites must not disappear'
+    run('archive-bindings', [python, '-B', library/'tools/recovery/integration_preflight.py',
+        'archive-bindings', '--repository', root, '--build', build,
+        '--inventory', out/'inventory.log', '--output', out/'archive-bindings.json'])
     run('tests', [ctest, '--test-dir', build, '--output-on-failure', '--parallel', args.jobs])
     preflight.verify_snapshot(library, frozen)
     run('seal', [python, '-B', library/'tools/seal_integration.py', '--library', library,

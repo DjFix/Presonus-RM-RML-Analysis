@@ -20,6 +20,8 @@ public:
   };
   // Original return spelling is unresolved; int is the portable contract.
   int getCapacity() const;
+  // Independent borrowed source-port view, not a recovered original API.
+  const Core::Portable::FileName &sourcePortFolder() const { return folder; }
   // Independent observer boundary; Delegate is intentionally opaque.
   struct ObserverSink {
     virtual ~ObserverSink() = default;

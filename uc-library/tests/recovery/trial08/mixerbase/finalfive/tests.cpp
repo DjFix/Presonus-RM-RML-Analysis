@@ -2,6 +2,7 @@
 #include "presonus/mixer/ChannelComponent.hpp"
 #include "presonus/mixer/MixerComponentBase.hpp"
 #include "presonus/mixer/PermissionsComponent.hpp"
+#include "presonus/panel/PresetNameManager.hpp"
 #include <atomic>
 #include <cassert>
 #include <chrono>
@@ -295,9 +296,11 @@ int main(int argc, char **argv) {
     };
     mixer.saveServices.refreshCache =
         [](const MixerComponentBase::CacheInfo &) {};
-    mixer.saveServices.localFile = [](ConstString path) {
-      return FileName(path.str());
-    };
+    // Real cache registrations exercise native URL -> local path resolution.
+    auto &cacheManager = Presonus::Panel::PresetNameManager::instance();
+    cacheManager.registerPresetType("channel", 'c', "local", 8, 0, nullptr, 0);
+    cacheManager.registerPresetType("scene", 's', "local", 8, 0, nullptr, 0);
+    const FileName outputPath = mixer.findLocalFile(ConstString(argv[2]));
     mixer.saveServices.saveFlags = [](int, Component *) { return 0; };
     mixer.saveServices.completed = [&](FileName filename, const char *name,
                                        const char *type, int count) {
@@ -316,7 +319,7 @@ int main(int argc, char **argv) {
           std::chrono::steady_clock::now() + std::chrono::seconds(10);
       for (;;) {
         Attributes loaded(AttributeAllocator::getDefault());
-        if (ArchiveUtils::loadFromFile(loaded, argv[2]))
+        if (ArchiveUtils::loadFromFile(loaded, outputPath.str()))
           break;
         if (std::chrono::steady_clock::now() > deadline)
           throw std::runtime_error("scene no-handler save timeout");

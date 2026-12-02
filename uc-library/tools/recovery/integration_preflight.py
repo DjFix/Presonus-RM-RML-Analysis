@@ -118,3 +118,142 @@ def inspect_configuration(library, build, frozen, extra):
             'additional_inputs': sorted(paths), 'frozen_sources': frozen,
             'scope': 'Early configuration/input checks only; no build, behavior, '
                      'installed-role, integration or readiness gate is waived.'}
+
+
+def _archive_file_sha256(path):
+    with path.open('rb') as stream:
+        return hashlib.file_digest(stream, 'sha256').hexdigest()
+
+
+def inspect_archive_bindings(inventory, repository, build):
+    """Check explicit inventory pins after build, without changing any pin/file.
+
+    Shared manifest bytes and linked files are hashed once per invocation.
+    Relative paths retain each test's registered WORKING_DIRECTORY semantics.
+    This early check does not replace the test's own hash/behavior checks.
+    """
+    report = {'passed': False, 'tests_with_bindings': 0, 'manifests': [],
+              'files': [], 'errors': []}
+    groups, raw_cache, file_cache = {}, {}, {}
+    repository, build = Path(repository).resolve(), Path(build).resolve()
+
+    def argument(command, flag):
+        found = []
+        for index, value in enumerate(command):
+            if value == flag:
+                if index + 1 == len(command) or command[index + 1].startswith('--'):
+                    raise ValueError('Missing value for ' + flag)
+                found.append(command[index + 1])
+            elif value.startswith(flag + '='):
+                found.append(value.split('=', 1)[1])
+        if len(found) > 1:
+            raise ValueError('Duplicate option ' + flag)
+        if found and not found[0]:
+            raise ValueError('Empty value for ' + flag)
+        return found[0] if found else None
+
+    def pairs(items):
+        result = {}
+        for key, value in items:
+            if key in result:
+                raise ValueError('Duplicate manifest key: ' + key)
+            result[key] = value
+        return result
+
+    try:
+        if not isinstance(inventory, dict) or not isinstance(inventory.get('tests'), list):
+            raise ValueError('Inventory must contain a tests list')
+        for test in inventory['tests']:
+            if not isinstance(test, dict) or not isinstance(test.get('command'), list) or not all(isinstance(s, str) for s in test['command']):
+                raise ValueError('Inventory test command must be a string list')
+            name = test.get('name', '<unnamed>')
+            try:
+                manifest = argument(test['command'], '--archive-bindings')
+                expected = argument(test['command'], '--archive-bindings-sha256')
+                if manifest is None and expected is None:
+                    continue
+                if manifest is None or expected is None:
+                    raise ValueError('Both archive-bindings options are required')
+                if not re.fullmatch('[0-9a-f]{64}', expected):
+                    raise ValueError('Manifest SHA-256 must be lowercase hex64')
+                properties = test.get('properties', [])
+                if not isinstance(properties, list) or not all(isinstance(p, dict) for p in properties):
+                    raise ValueError('Test properties must be a dictionary list')
+                dirs = [p['value'] for p in properties if p.get('name') == 'WORKING_DIRECTORY']
+                if len(dirs) > 1 or (dirs and not isinstance(dirs[0], str)):
+                    raise ValueError('Invalid WORKING_DIRECTORY')
+                cwd = Path(dirs[0]) if dirs else build
+                cwd = cwd.resolve() if cwd.is_absolute() else (build / cwd).resolve()
+                path = Path(manifest)
+                path = path.resolve() if path.is_absolute() else (cwd / path).resolve()
+                key = (str(path), expected)
+                group = groups.setdefault(key, {'path': str(path), 'expected_sha256': expected,
+                                               'uses': [], 'errors': []})
+                group['uses'].append({'test': name, 'working_directory': str(cwd)})
+                report['tests_with_bindings'] += 1
+            except (ValueError, KeyError, TypeError) as error:
+                report['errors'].append({'test': name, 'error': str(error)})
+    except (ValueError, KeyError, TypeError) as error:
+        report['errors'].append({'error': str(error)})
+    for (name, expected), group in groups.items():
+        try:
+            path = Path(name)
+            if name not in raw_cache:
+                raw = path.read_bytes()
+                raw_cache[name] = (hashlib.sha256(raw).hexdigest(), raw)
+            actual, raw = raw_cache[name]
+            group['actual_sha256'] = actual
+            if actual != expected:
+                raise ValueError('Manifest hash drift')
+            mapping = json.loads(raw, object_pairs_hook=pairs)
+            if not isinstance(mapping, dict) or not mapping or not all(
+                isinstance(p, str) and p and isinstance(h, str) and re.fullmatch('[0-9a-f]{64}', h)
+                for p, h in mapping.items()):
+                raise ValueError('Manifest must be a nonempty path -> SHA-256 map')
+            for cwd in sorted({use['working_directory'] for use in group['uses']}):
+                for bound, wanted in mapping.items():
+                    linked = Path(bound)
+                    linked = linked.resolve() if linked.is_absolute() else (Path(cwd) / linked).resolve()
+                    token = str(linked)
+                    if token not in file_cache:
+                        try:
+                            file_cache[token] = {'path': token, 'actual_sha256': _archive_file_sha256(linked)}
+                        except OSError as error:
+                            file_cache[token] = {'path': token, 'error': str(error)}
+                    observed = file_cache[token]
+                    if observed.get('actual_sha256') != wanted:
+                        group['errors'].append({'path': token, 'expected_sha256': wanted,
+                                                **observed, 'error': observed.get('error', 'Linked file hash drift')})
+        except (OSError, ValueError, UnicodeError) as error:
+            group['errors'].append({'error': str(error)})
+        if group['errors']:
+            report['errors'].append({'manifest': name, 'errors': group['errors']})
+        report['manifests'].append(group)
+    report['files'] = list(file_cache.values())
+    report['unique_manifests_checked'] = len(raw_cache)
+    report['unique_files_checked'] = len(file_cache)
+    report['passed'] = not report['errors']
+    return report
+
+
+def _archive_bindings_main():
+    import argparse
+    parser = argparse.ArgumentParser(description='Read-only post-build archive pin check')
+    parser.add_argument('mode', choices=['archive-bindings'])
+    parser.add_argument('--repository', type=Path, required=True)
+    parser.add_argument('--build', type=Path, required=True)
+    parser.add_argument('--inventory', type=Path, required=True)
+    parser.add_argument('--output', type=Path, required=True)
+    args = parser.parse_args()
+    try:
+        inventory = json.loads(args.inventory.read_text())
+        report = inspect_archive_bindings(inventory, args.repository, args.build)
+    except (OSError, ValueError) as error:
+        report = {'passed': False, 'errors': [{'error': str(error)}]}
+    args.output.write_text(json.dumps(report, indent=2) + '\n')
+    print(json.dumps(report))
+    raise SystemExit(0 if report['passed'] else 1)
+
+
+if __name__ == '__main__':
+    _archive_bindings_main()

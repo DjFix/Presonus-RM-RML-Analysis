@@ -1,5 +1,6 @@
 # One production compilation per original role OBJECT partition.
 if(BUILD_TESTING)
+  add_subdirectory(tests/recovery/mixerbase_exact_variants)
   file(SHA256 "/home/rs/projects/opencs/ai-line-analysis/uc-library/tests/recovery/trial08/mainlcd/native-fixtures.json" trial08_fixture_sha)
   if(NOT trial08_fixture_sha STREQUAL "ed52144a3c1d56054b7828bd377c919e6c4ffb7b3c1164decb2925cea684c2a2")
     message(FATAL_ERROR "trial08 mainlcd fixture hash mismatch")

@@ -1,5 +1,8 @@
 # Test-only registration. Keep production source properties outside this directory.
 if(BUILD_TESTING)
+  add_subdirectory(tests/recovery/display_string)
+endif()
+if(BUILD_TESTING)
   file(MAKE_DIRECTORY "${PRESONUS_REPOSITORY_ROOT}/temp/test-work/surface_display_drawing/tmp")
   add_executable(surface_display_drawing tests/surface_display_drawing.cpp)
   target_compile_options(surface_display_drawing PRIVATE -frtti -fno-lto -UNDEBUG)

@@ -14,6 +14,8 @@
 #include "presonus/mixer/TapeInputComponent.hpp"
 #include "presonus/noaa/card_handler.hpp"
 #include "presonus/noaa/status_property.hpp"
+#include "presonus/panel/PresetNameCache.hpp"
+#include "presonus/panel/PresetNameManager.hpp"
 #include <cmath>
 #include <cstring>
 #include <limits>
@@ -476,9 +478,24 @@ void MixerComponentBase::resetPermissionsPW() {
 }
 Core::Portable::FileName
 MixerComponentBase::findLocalFile(Core::ConstString name) const {
-  if (!saveServices.localFile)
-    throw std::logic_error("local file policy required");
-  return saveServices.localFile(name);
+  // Native bypass is the literal prefix, not any absolute path.
+  const char *input = name.str();
+  if (std::strstr(input, "/home/root") == input)
+    return Core::Portable::FileName(input);
+  Core::Portable::FileName remote(input), basename;
+  remote.getName(basename);
+  const char *slash = std::strchr(remote.str(), '/');
+  if (slash)
+    remote.subString(remote, static_cast<int>(slash - remote.str()) + 1);
+  Core::Portable::FileName kind(remote);
+  slash = std::strchr(kind.str(), '/');
+  kind.subString(kind, 0, slash ? static_cast<int>(slash - kind.str()) : -1);
+  Core::Portable::FileName local;
+  if (auto *cache =
+          Panel::PresetNameManager::instance().lookupCache(kind.str()))
+    local = cache->sourcePortFolder();
+  local.descend(basename.str());
+  return local;
 }
 void MixerComponentBase::presetSaved(Core::Portable::FileName filename,
                                      const char *name, const char *type,
@@ -575,6 +592,9 @@ bool MixerComponentBase::saveScene(const Core::Portable::FileName &filename,
       FileUtils::deleteFile(cache.obsoleteFile.str());
     saveServices.refreshCache(cache);
   }
+  // Native trims the parsed directory before retaining it in the handler.
+  auto directory = cache.directory;
+  directory.trimWhitespace();
   const int flags = saveServices.saveFlags(0, nullptr);
   if (flags != 0 && !saveServices.configureStorage)
     throw std::logic_error("scene storage flags adaptation required");
@@ -620,10 +640,10 @@ bool MixerComponentBase::saveScene(const Core::Portable::FileName &filename,
   (void)displayName;
   std::unique_ptr<CompletionHandler> handler;
   if (notify)
-    handler = std::make_unique<CompletionHandler>(*this, cache.directory,
-                                                  cache.itemCount);
+    handler =
+        std::make_unique<CompletionHandler>(*this, directory, cache.itemCount);
   auto task = std::make_unique<SaveSceneTask>(*this, outputFile, flags);
-  FileIOManager::instance().addExternalTask(task.get(), outputFile.str(),
+  FileIOManager::instance().addExternalTask(task.get(), filename.str(),
                                             handler.get(), true);
   task.release();
   handler.release();

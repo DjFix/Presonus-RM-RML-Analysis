@@ -937,3 +937,24 @@ or context compaction, together with the publisher polling cadence above.
   separately. Generate the implementation queue breakdown through the canonical
   SQLite statistics reporter. Do not treat unknown or stale observations as proof
   that a function must be written, or as permission to release an owned claim.
+- Before refreshing proofs after edits, query current SQLite source memberships
+  for the complete changed-path set, including test, CMake and tool files. Union
+  these identities with the previously reviewed dependent set; do not drop
+  contextual dependents or use a worker's narrow source list as the whole scope.
+  Inspect affected replay manifests as well: runtime hash guards can bind files
+  beyond a record's direct source list. Preserve predecessor bytes and use
+  explicitly reviewed successor bindings; never rewrite historical evidence or
+  remove guards to accommodate a legitimate source change.
+- After building and before full CTest, validate explicit archive-binding pins
+  against the actual archives through the integration runner's archive-bindings
+  phase. A manifest's own matching hash does not establish that its referenced
+  archives still match. A stale pin requires reviewed member/provider evidence
+  and a fresh binding, not another unchanged full-suite attempt. Retain the
+  failure and rerun affected tests before the next full integration.
+- Treat shared build artifacts as unavailable while the canonical build phase
+  runs. Workers must not link its archives until the maintained runner records
+  build returncode 0; a present archive pathname is not a completion signal.
+  Then recheck actual archive/provider hashes before linking. If a link failed
+  because an archive was being regenerated, retain the failure and resume only
+  that link after the barrier when object/source hashes still match; do not
+  rebuild unchanged objects or replace the missing provider with a stub.
