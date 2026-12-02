@@ -66,10 +66,10 @@ Core — все записи библиотечной политики, вклю
 
 | Исходники | Определение в сборке | Следующий шаг | ELF-идентичностей | Имен с этой отметкой |
 |---|---|---|---:|---:|
-| source_files_observed | definition_observed | extend_existing_lifecycle_validation | 6 | 3 |
 | source_files_observed | definition_observed | extend_validation | 12 | 12 |
 | unknown | not_observed_in_checked_archives | inspect_implementation_presence | 4718 | 3116 |
 | candidate_source_observed | not_observed_in_checked_archives | integrate_candidate | 247 | 145 |
+| source_files_observed | definition_observed | integrate_existing_local_validation | 6 | 3 |
 | source_files_observed | definition_observed | investigate_existing_constructor_contract | 8 | 4 |
 | source_files_observed | definition_observed | repair_existing_implementation | 3 | 3 |
 | source_files_observed | definition_observed | repair_existing_lifecycle_body | 18 | 9 |
