@@ -48,6 +48,28 @@ read-only: format before sealing. Repeated compilation may update scratch but
 must not alter bound inputs. Root reviews argv and scripts before execution;
 this runner executes code and provides no security isolation.
 
+Before delivering a handoff, run the acceptance runner's schema-only validation
+and verify every artifact hash. Each mutable output (objects, executables,
+depfiles, logs, receipts and compiler temporary files) must resolve inside the
+worker's assigned project scratch. Set `TMPDIR`, `TMP`, `TEMP` and Python `-B`;
+sealed evidence directories are read-only inputs. A correction creates a new
+producer/manifest rather than overwriting the previously executed producer.
+
+Capture compiler dependency files for every compiled probe and provider anchor.
+Resolve escaped dependency paths against the actual compile command directory;
+missing required depfiles or inputs fail validation, never silently disappear
+from the closure. Bind SDK Core headers to matching pinned upstream source.
+Check exact defined symbols and the executed call entry, including explicit
+alias attribution; substring matches alone are insufficient.
+
+Separate compilation, native execution, host replay and sealing. Sealing reads
+hash-bound successful receipts for the same inputs instead of rerunning their
+checks. A changed input requires replay of affected checks; receipt reuse must
+not bypass freshness. Operational CTest adapters use maintained project paths,
+explicit canonical executables and fixtures, and owned scratch, without looking
+up a historical proposal directory or build barrier. Record relocation hashes
+and preserve the historical producer and proof unchanged.
+
 ```sh
 uc-library/.venv/bin/python uc-library/tools/recovery/accept_worker.py \
   --handoff uc-library/candidates/BATCH-WORKER/HANDOFF.json \
