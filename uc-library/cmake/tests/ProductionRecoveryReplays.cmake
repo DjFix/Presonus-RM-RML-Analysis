@@ -1729,3 +1729,8 @@ if(BUILD_TESTING AND PRESONUS_ENABLE_UPSTREAM_CORE)
   add_test(NAME MappingTableDefaultConstructorReplay_c2 COMMAND "${PRESONUS_REPOSITORY_ROOT}/uc-library/.venv/bin/python" "-B" "uc-library/tests/recovery/sqlite11_mapping_table_default_c1/check.py" "replay" "c2" "--exe" "$<TARGET_FILE:MappingTableDefaultConstructorReplay>" "--packet" "temp/recovery-work/rolling-c001-20261124/packeting/sqlite-cycle02/mapping_default_constructor01/packet/tasks/sqlite11_mapping_table_default_c2/CONTEXT.json" "--fixture" "uc-library/tests/recovery/sqlite11_mapping_table_default_c2/fixtures.json")
   set_tests_properties(MappingTableDefaultConstructorReplay_c2 PROPERTIES WORKING_DIRECTORY "${PRESONUS_REPOSITORY_ROOT}")
 endif()
+include("${CMAKE_CURRENT_LIST_DIR}/PotControlExact.cmake")
+
+if(BUILD_TESTING)
+  add_subdirectory(tests/recovery/preset_component_identity)
+endif()

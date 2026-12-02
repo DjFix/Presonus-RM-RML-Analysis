@@ -1,0 +1,7063 @@
+{
+  "elf_sha256": "304c6cd1f7b4319c4f82ceaa241ab59736a0a6a8495dc2a980d855ec5aa449a0",
+  "ranges": [
+    {
+      "mangled": "_ZN8Presonus10PotControl12changeFramesEv",
+      "address": 416276,
+      "size": 180,
+      "section": ".text",
+      "file_offset": 383508,
+      "sha256": "d11333a474910f3a7e7ef9d992accf5bb128315c626978468dd58892389e1982"
+    },
+    {
+      "mangled": "_ZN8Presonus10PotControl8setFrameEi",
+      "address": 415228,
+      "size": 36,
+      "section": ".text",
+      "file_offset": 382460,
+      "sha256": "5ee49b0b911e7773aa938ecdb16da3de096b740a26c02e11e4d9a8388e97f621"
+    },
+    {
+      "mangled": "_ZN8Presonus10PotControlC1ERKN4Core5TRectIiEE",
+      "address": 418576,
+      "size": 108,
+      "section": ".text",
+      "file_offset": 385808,
+      "sha256": "55f98290b4d303aed89682a94c437b2defe0ecf03efddbbf4a02974dad14fc23"
+    },
+    {
+      "mangled": "_ZN8Presonus10PotControlD0Ev",
+      "address": 433132,
+      "size": 156,
+      "section": ".text",
+      "file_offset": 400364,
+      "sha256": "a0ae1462901a54bca57dfb560b3286940a3d11c320aa6a0d66e82760550950b8"
+    },
+    {
+      "mangled": "_ZN8Presonus10PotControlD1Ev",
+      "address": 433288,
+      "size": 148,
+      "section": ".text",
+      "file_offset": 400520,
+      "sha256": "e620c3602b32ba075e64e224b99af4d21a507f01f9ed22509c83242e83cd66c7"
+    },
+    {
+      "mangled": "_ZN8Presonus10PotControlD2Ev",
+      "address": 433436,
+      "size": 148,
+      "section": ".text",
+      "file_offset": 400668,
+      "sha256": "bf56605996d3fa28e77fba485d8575307cf6127a497aea36257b4bb53575526b"
+    }
+  ],
+  "cases": [
+    {
+      "command": "ctor",
+      "target": "_ZN8Presonus10PotControlC1ERKN4Core5TRectIiEE",
+      "expected": [
+        20,
+        0,
+        -1,
+        0,
+        1
+      ],
+      "executed_pcs": [
+        418576,
+        418580,
+        418584,
+        418588,
+        418592,
+        418596,
+        418600,
+        418604,
+        418608,
+        418612,
+        418616,
+        418620,
+        418624,
+        418628,
+        418632,
+        418636,
+        418640,
+        418644,
+        418648,
+        418652,
+        418656,
+        418660,
+        418664,
+        418668,
+        418672,
+        418676
+      ],
+      "boundary_trace": [
+        "ControlC2_boundary"
+      ]
+    },
+    {
+      "command": "set -2147483648 -2147483648",
+      "target": "_ZN8Presonus10PotControl8setFrameEi",
+      "expected": [
+        -2147483648,
+        0,
+        0
+      ],
+      "executed_pcs": [
+        415228,
+        415232,
+        415236,
+        415240,
+        415244,
+        415248,
+        415252
+      ],
+      "boundary_trace": []
+    },
+    {
+      "command": "set -2147483648 -1",
+      "target": "_ZN8Presonus10PotControl8setFrameEi",
+      "expected": [
+        -1,
+        1,
+        -1
+      ],
+      "executed_pcs": [
+        415228,
+        415232,
+        415236,
+        415240,
+        415244,
+        415248,
+        415252,
+        415256,
+        415260
+      ],
+      "boundary_trace": [
+        "invalidate"
+      ]
+    },
+    {
+      "command": "set -2147483648 0",
+      "target": "_ZN8Presonus10PotControl8setFrameEi",
+      "expected": [
+        0,
+        1,
+        0
+      ],
+      "executed_pcs": [
+        415228,
+        415232,
+        415236,
+        415240,
+        415244,
+        415248,
+        415252,
+        415256,
+        415260
+      ],
+      "boundary_trace": [
+        "invalidate"
+      ]
+    },
+    {
+      "command": "set -2147483648 1",
+      "target": "_ZN8Presonus10PotControl8setFrameEi",
+      "expected": [
+        1,
+        1,
+        1
+      ],
+      "executed_pcs": [
+        415228,
+        415232,
+        415236,
+        415240,
+        415244,
+        415248,
+        415252,
+        415256,
+        415260
+      ],
+      "boundary_trace": [
+        "invalidate"
+      ]
+    },
+    {
+      "command": "set -2147483648 7",
+      "target": "_ZN8Presonus10PotControl8setFrameEi",
+      "expected": [
+        7,
+        1,
+        7
+      ],
+      "executed_pcs": [
+        415228,
+        415232,
+        415236,
+        415240,
+        415244,
+        415248,
+        415252,
+        415256,
+        415260
+      ],
+      "boundary_trace": [
+        "invalidate"
+      ]
+    },
+    {
+      "command": "set -2147483648 2147483647",
+      "target": "_ZN8Presonus10PotControl8setFrameEi",
+      "expected": [
+        2147483647,
+        1,
+        2147483647
+      ],
+      "executed_pcs": [
+        415228,
+        415232,
+        415236,
+        415240,
+        415244,
+        415248,
+        415252,
+        415256,
+        415260
+      ],
+      "boundary_trace": [
+        "invalidate"
+      ]
+    },
+    {
+      "command": "set -1 -2147483648",
+      "target": "_ZN8Presonus10PotControl8setFrameEi",
+      "expected": [
+        -2147483648,
+        1,
+        -2147483648
+      ],
+      "executed_pcs": [
+        415228,
+        415232,
+        415236,
+        415240,
+        415244,
+        415248,
+        415252,
+        415256,
+        415260
+      ],
+      "boundary_trace": [
+        "invalidate"
+      ]
+    },
+    {
+      "command": "set -1 -1",
+      "target": "_ZN8Presonus10PotControl8setFrameEi",
+      "expected": [
+        -1,
+        0,
+        0
+      ],
+      "executed_pcs": [
+        415228,
+        415232,
+        415236,
+        415240,
+        415244,
+        415248,
+        415252
+      ],
+      "boundary_trace": []
+    },
+    {
+      "command": "set -1 0",
+      "target": "_ZN8Presonus10PotControl8setFrameEi",
+      "expected": [
+        0,
+        1,
+        0
+      ],
+      "executed_pcs": [
+        415228,
+        415232,
+        415236,
+        415240,
+        415244,
+        415248,
+        415252,
+        415256,
+        415260
+      ],
+      "boundary_trace": [
+        "invalidate"
+      ]
+    },
+    {
+      "command": "set -1 1",
+      "target": "_ZN8Presonus10PotControl8setFrameEi",
+      "expected": [
+        1,
+        1,
+        1
+      ],
+      "executed_pcs": [
+        415228,
+        415232,
+        415236,
+        415240,
+        415244,
+        415248,
+        415252,
+        415256,
+        415260
+      ],
+      "boundary_trace": [
+        "invalidate"
+      ]
+    },
+    {
+      "command": "set -1 7",
+      "target": "_ZN8Presonus10PotControl8setFrameEi",
+      "expected": [
+        7,
+        1,
+        7
+      ],
+      "executed_pcs": [
+        415228,
+        415232,
+        415236,
+        415240,
+        415244,
+        415248,
+        415252,
+        415256,
+        415260
+      ],
+      "boundary_trace": [
+        "invalidate"
+      ]
+    },
+    {
+      "command": "set -1 2147483647",
+      "target": "_ZN8Presonus10PotControl8setFrameEi",
+      "expected": [
+        2147483647,
+        1,
+        2147483647
+      ],
+      "executed_pcs": [
+        415228,
+        415232,
+        415236,
+        415240,
+        415244,
+        415248,
+        415252,
+        415256,
+        415260
+      ],
+      "boundary_trace": [
+        "invalidate"
+      ]
+    },
+    {
+      "command": "set 0 -2147483648",
+      "target": "_ZN8Presonus10PotControl8setFrameEi",
+      "expected": [
+        -2147483648,
+        1,
+        -2147483648
+      ],
+      "executed_pcs": [
+        415228,
+        415232,
+        415236,
+        415240,
+        415244,
+        415248,
+        415252,
+        415256,
+        415260
+      ],
+      "boundary_trace": [
+        "invalidate"
+      ]
+    },
+    {
+      "command": "set 0 -1",
+      "target": "_ZN8Presonus10PotControl8setFrameEi",
+      "expected": [
+        -1,
+        1,
+        -1
+      ],
+      "executed_pcs": [
+        415228,
+        415232,
+        415236,
+        415240,
+        415244,
+        415248,
+        415252,
+        415256,
+        415260
+      ],
+      "boundary_trace": [
+        "invalidate"
+      ]
+    },
+    {
+      "command": "set 0 0",
+      "target": "_ZN8Presonus10PotControl8setFrameEi",
+      "expected": [
+        0,
+        0,
+        0
+      ],
+      "executed_pcs": [
+        415228,
+        415232,
+        415236,
+        415240,
+        415244,
+        415248,
+        415252
+      ],
+      "boundary_trace": []
+    },
+    {
+      "command": "set 0 1",
+      "target": "_ZN8Presonus10PotControl8setFrameEi",
+      "expected": [
+        1,
+        1,
+        1
+      ],
+      "executed_pcs": [
+        415228,
+        415232,
+        415236,
+        415240,
+        415244,
+        415248,
+        415252,
+        415256,
+        415260
+      ],
+      "boundary_trace": [
+        "invalidate"
+      ]
+    },
+    {
+      "command": "set 0 7",
+      "target": "_ZN8Presonus10PotControl8setFrameEi",
+      "expected": [
+        7,
+        1,
+        7
+      ],
+      "executed_pcs": [
+        415228,
+        415232,
+        415236,
+        415240,
+        415244,
+        415248,
+        415252,
+        415256,
+        415260
+      ],
+      "boundary_trace": [
+        "invalidate"
+      ]
+    },
+    {
+      "command": "set 0 2147483647",
+      "target": "_ZN8Presonus10PotControl8setFrameEi",
+      "expected": [
+        2147483647,
+        1,
+        2147483647
+      ],
+      "executed_pcs": [
+        415228,
+        415232,
+        415236,
+        415240,
+        415244,
+        415248,
+        415252,
+        415256,
+        415260
+      ],
+      "boundary_trace": [
+        "invalidate"
+      ]
+    },
+    {
+      "command": "set 1 -2147483648",
+      "target": "_ZN8Presonus10PotControl8setFrameEi",
+      "expected": [
+        -2147483648,
+        1,
+        -2147483648
+      ],
+      "executed_pcs": [
+        415228,
+        415232,
+        415236,
+        415240,
+        415244,
+        415248,
+        415252,
+        415256,
+        415260
+      ],
+      "boundary_trace": [
+        "invalidate"
+      ]
+    },
+    {
+      "command": "set 1 -1",
+      "target": "_ZN8Presonus10PotControl8setFrameEi",
+      "expected": [
+        -1,
+        1,
+        -1
+      ],
+      "executed_pcs": [
+        415228,
+        415232,
+        415236,
+        415240,
+        415244,
+        415248,
+        415252,
+        415256,
+        415260
+      ],
+      "boundary_trace": [
+        "invalidate"
+      ]
+    },
+    {
+      "command": "set 1 0",
+      "target": "_ZN8Presonus10PotControl8setFrameEi",
+      "expected": [
+        0,
+        1,
+        0
+      ],
+      "executed_pcs": [
+        415228,
+        415232,
+        415236,
+        415240,
+        415244,
+        415248,
+        415252,
+        415256,
+        415260
+      ],
+      "boundary_trace": [
+        "invalidate"
+      ]
+    },
+    {
+      "command": "set 1 1",
+      "target": "_ZN8Presonus10PotControl8setFrameEi",
+      "expected": [
+        1,
+        0,
+        0
+      ],
+      "executed_pcs": [
+        415228,
+        415232,
+        415236,
+        415240,
+        415244,
+        415248,
+        415252
+      ],
+      "boundary_trace": []
+    },
+    {
+      "command": "set 1 7",
+      "target": "_ZN8Presonus10PotControl8setFrameEi",
+      "expected": [
+        7,
+        1,
+        7
+      ],
+      "executed_pcs": [
+        415228,
+        415232,
+        415236,
+        415240,
+        415244,
+        415248,
+        415252,
+        415256,
+        415260
+      ],
+      "boundary_trace": [
+        "invalidate"
+      ]
+    },
+    {
+      "command": "set 1 2147483647",
+      "target": "_ZN8Presonus10PotControl8setFrameEi",
+      "expected": [
+        2147483647,
+        1,
+        2147483647
+      ],
+      "executed_pcs": [
+        415228,
+        415232,
+        415236,
+        415240,
+        415244,
+        415248,
+        415252,
+        415256,
+        415260
+      ],
+      "boundary_trace": [
+        "invalidate"
+      ]
+    },
+    {
+      "command": "set 7 -2147483648",
+      "target": "_ZN8Presonus10PotControl8setFrameEi",
+      "expected": [
+        -2147483648,
+        1,
+        -2147483648
+      ],
+      "executed_pcs": [
+        415228,
+        415232,
+        415236,
+        415240,
+        415244,
+        415248,
+        415252,
+        415256,
+        415260
+      ],
+      "boundary_trace": [
+        "invalidate"
+      ]
+    },
+    {
+      "command": "set 7 -1",
+      "target": "_ZN8Presonus10PotControl8setFrameEi",
+      "expected": [
+        -1,
+        1,
+        -1
+      ],
+      "executed_pcs": [
+        415228,
+        415232,
+        415236,
+        415240,
+        415244,
+        415248,
+        415252,
+        415256,
+        415260
+      ],
+      "boundary_trace": [
+        "invalidate"
+      ]
+    },
+    {
+      "command": "set 7 0",
+      "target": "_ZN8Presonus10PotControl8setFrameEi",
+      "expected": [
+        0,
+        1,
+        0
+      ],
+      "executed_pcs": [
+        415228,
+        415232,
+        415236,
+        415240,
+        415244,
+        415248,
+        415252,
+        415256,
+        415260
+      ],
+      "boundary_trace": [
+        "invalidate"
+      ]
+    },
+    {
+      "command": "set 7 1",
+      "target": "_ZN8Presonus10PotControl8setFrameEi",
+      "expected": [
+        1,
+        1,
+        1
+      ],
+      "executed_pcs": [
+        415228,
+        415232,
+        415236,
+        415240,
+        415244,
+        415248,
+        415252,
+        415256,
+        415260
+      ],
+      "boundary_trace": [
+        "invalidate"
+      ]
+    },
+    {
+      "command": "set 7 7",
+      "target": "_ZN8Presonus10PotControl8setFrameEi",
+      "expected": [
+        7,
+        0,
+        0
+      ],
+      "executed_pcs": [
+        415228,
+        415232,
+        415236,
+        415240,
+        415244,
+        415248,
+        415252
+      ],
+      "boundary_trace": []
+    },
+    {
+      "command": "set 7 2147483647",
+      "target": "_ZN8Presonus10PotControl8setFrameEi",
+      "expected": [
+        2147483647,
+        1,
+        2147483647
+      ],
+      "executed_pcs": [
+        415228,
+        415232,
+        415236,
+        415240,
+        415244,
+        415248,
+        415252,
+        415256,
+        415260
+      ],
+      "boundary_trace": [
+        "invalidate"
+      ]
+    },
+    {
+      "command": "set 2147483647 -2147483648",
+      "target": "_ZN8Presonus10PotControl8setFrameEi",
+      "expected": [
+        -2147483648,
+        1,
+        -2147483648
+      ],
+      "executed_pcs": [
+        415228,
+        415232,
+        415236,
+        415240,
+        415244,
+        415248,
+        415252,
+        415256,
+        415260
+      ],
+      "boundary_trace": [
+        "invalidate"
+      ]
+    },
+    {
+      "command": "set 2147483647 -1",
+      "target": "_ZN8Presonus10PotControl8setFrameEi",
+      "expected": [
+        -1,
+        1,
+        -1
+      ],
+      "executed_pcs": [
+        415228,
+        415232,
+        415236,
+        415240,
+        415244,
+        415248,
+        415252,
+        415256,
+        415260
+      ],
+      "boundary_trace": [
+        "invalidate"
+      ]
+    },
+    {
+      "command": "set 2147483647 0",
+      "target": "_ZN8Presonus10PotControl8setFrameEi",
+      "expected": [
+        0,
+        1,
+        0
+      ],
+      "executed_pcs": [
+        415228,
+        415232,
+        415236,
+        415240,
+        415244,
+        415248,
+        415252,
+        415256,
+        415260
+      ],
+      "boundary_trace": [
+        "invalidate"
+      ]
+    },
+    {
+      "command": "set 2147483647 1",
+      "target": "_ZN8Presonus10PotControl8setFrameEi",
+      "expected": [
+        1,
+        1,
+        1
+      ],
+      "executed_pcs": [
+        415228,
+        415232,
+        415236,
+        415240,
+        415244,
+        415248,
+        415252,
+        415256,
+        415260
+      ],
+      "boundary_trace": [
+        "invalidate"
+      ]
+    },
+    {
+      "command": "set 2147483647 7",
+      "target": "_ZN8Presonus10PotControl8setFrameEi",
+      "expected": [
+        7,
+        1,
+        7
+      ],
+      "executed_pcs": [
+        415228,
+        415232,
+        415236,
+        415240,
+        415244,
+        415248,
+        415252,
+        415256,
+        415260
+      ],
+      "boundary_trace": [
+        "invalidate"
+      ]
+    },
+    {
+      "command": "set 2147483647 2147483647",
+      "target": "_ZN8Presonus10PotControl8setFrameEi",
+      "expected": [
+        2147483647,
+        0,
+        0
+      ],
+      "executed_pcs": [
+        415228,
+        415232,
+        415236,
+        415240,
+        415244,
+        415248,
+        415252
+      ],
+      "boundary_trace": []
+    },
+    {
+      "command": "change 0 0 0 -1",
+      "target": "_ZN8Presonus10PotControl12changeFramesEv",
+      "expected": [
+        1,
+        0,
+        0
+      ],
+      "executed_pcs": [
+        416276,
+        416280,
+        416284,
+        416288,
+        416292,
+        416296,
+        416300,
+        416304,
+        416432,
+        416436,
+        416440,
+        416444,
+        416448
+      ],
+      "boundary_trace": [
+        "getParameter",
+        "setFrame"
+      ]
+    },
+    {
+      "command": "change 0 0 0 0",
+      "target": "_ZN8Presonus10PotControl12changeFramesEv",
+      "expected": [
+        1,
+        0,
+        0
+      ],
+      "executed_pcs": [
+        416276,
+        416280,
+        416284,
+        416288,
+        416292,
+        416296,
+        416300,
+        416304,
+        416432,
+        416436,
+        416440,
+        416444,
+        416448
+      ],
+      "boundary_trace": [
+        "getParameter",
+        "setFrame"
+      ]
+    },
+    {
+      "command": "change 0 0 0 0.009999999",
+      "target": "_ZN8Presonus10PotControl12changeFramesEv",
+      "expected": [
+        1,
+        0,
+        0
+      ],
+      "executed_pcs": [
+        416276,
+        416280,
+        416284,
+        416288,
+        416292,
+        416296,
+        416300,
+        416304,
+        416432,
+        416436,
+        416440,
+        416444,
+        416448
+      ],
+      "boundary_trace": [
+        "getParameter",
+        "setFrame"
+      ]
+    },
+    {
+      "command": "change 0 0 0 0.01",
+      "target": "_ZN8Presonus10PotControl12changeFramesEv",
+      "expected": [
+        1,
+        0,
+        0
+      ],
+      "executed_pcs": [
+        416276,
+        416280,
+        416284,
+        416288,
+        416292,
+        416296,
+        416300,
+        416304,
+        416432,
+        416436,
+        416440,
+        416444,
+        416448
+      ],
+      "boundary_trace": [
+        "getParameter",
+        "setFrame"
+      ]
+    },
+    {
+      "command": "change 0 0 0 0.010000001",
+      "target": "_ZN8Presonus10PotControl12changeFramesEv",
+      "expected": [
+        1,
+        0,
+        0
+      ],
+      "executed_pcs": [
+        416276,
+        416280,
+        416284,
+        416288,
+        416292,
+        416296,
+        416300,
+        416304,
+        416432,
+        416436,
+        416440,
+        416444,
+        416448
+      ],
+      "boundary_trace": [
+        "getParameter",
+        "setFrame"
+      ]
+    },
+    {
+      "command": "change 0 0 0 0.5",
+      "target": "_ZN8Presonus10PotControl12changeFramesEv",
+      "expected": [
+        1,
+        0,
+        0
+      ],
+      "executed_pcs": [
+        416276,
+        416280,
+        416284,
+        416288,
+        416292,
+        416296,
+        416300,
+        416304,
+        416432,
+        416436,
+        416440,
+        416444,
+        416448
+      ],
+      "boundary_trace": [
+        "getParameter",
+        "setFrame"
+      ]
+    },
+    {
+      "command": "change 0 0 0 1",
+      "target": "_ZN8Presonus10PotControl12changeFramesEv",
+      "expected": [
+        1,
+        0,
+        0
+      ],
+      "executed_pcs": [
+        416276,
+        416280,
+        416284,
+        416288,
+        416292,
+        416296,
+        416300,
+        416304,
+        416432,
+        416436,
+        416440,
+        416444,
+        416448
+      ],
+      "boundary_trace": [
+        "getParameter",
+        "setFrame"
+      ]
+    },
+    {
+      "command": "change 0 0 0 1.25",
+      "target": "_ZN8Presonus10PotControl12changeFramesEv",
+      "expected": [
+        1,
+        0,
+        0
+      ],
+      "executed_pcs": [
+        416276,
+        416280,
+        416284,
+        416288,
+        416292,
+        416296,
+        416300,
+        416304,
+        416432,
+        416436,
+        416440,
+        416444,
+        416448
+      ],
+      "boundary_trace": [
+        "getParameter",
+        "setFrame"
+      ]
+    },
+    {
+      "command": "change 0 0 1 -1",
+      "target": "_ZN8Presonus10PotControl12changeFramesEv",
+      "expected": [
+        1,
+        0,
+        0
+      ],
+      "executed_pcs": [
+        416276,
+        416280,
+        416284,
+        416288,
+        416292,
+        416296,
+        416300,
+        416304,
+        416432,
+        416436,
+        416440,
+        416444,
+        416448
+      ],
+      "boundary_trace": [
+        "getParameter",
+        "setFrame"
+      ]
+    },
+    {
+      "command": "change 0 0 1 0",
+      "target": "_ZN8Presonus10PotControl12changeFramesEv",
+      "expected": [
+        1,
+        0,
+        0
+      ],
+      "executed_pcs": [
+        416276,
+        416280,
+        416284,
+        416288,
+        416292,
+        416296,
+        416300,
+        416304,
+        416432,
+        416436,
+        416440,
+        416444,
+        416448
+      ],
+      "boundary_trace": [
+        "getParameter",
+        "setFrame"
+      ]
+    },
+    {
+      "command": "change 0 0 1 0.009999999",
+      "target": "_ZN8Presonus10PotControl12changeFramesEv",
+      "expected": [
+        1,
+        0,
+        0
+      ],
+      "executed_pcs": [
+        416276,
+        416280,
+        416284,
+        416288,
+        416292,
+        416296,
+        416300,
+        416304,
+        416432,
+        416436,
+        416440,
+        416444,
+        416448
+      ],
+      "boundary_trace": [
+        "getParameter",
+        "setFrame"
+      ]
+    },
+    {
+      "command": "change 0 0 1 0.01",
+      "target": "_ZN8Presonus10PotControl12changeFramesEv",
+      "expected": [
+        1,
+        0,
+        0
+      ],
+      "executed_pcs": [
+        416276,
+        416280,
+        416284,
+        416288,
+        416292,
+        416296,
+        416300,
+        416304,
+        416432,
+        416436,
+        416440,
+        416444,
+        416448
+      ],
+      "boundary_trace": [
+        "getParameter",
+        "setFrame"
+      ]
+    },
+    {
+      "command": "change 0 0 1 0.010000001",
+      "target": "_ZN8Presonus10PotControl12changeFramesEv",
+      "expected": [
+        1,
+        0,
+        0
+      ],
+      "executed_pcs": [
+        416276,
+        416280,
+        416284,
+        416288,
+        416292,
+        416296,
+        416300,
+        416304,
+        416432,
+        416436,
+        416440,
+        416444,
+        416448
+      ],
+      "boundary_trace": [
+        "getParameter",
+        "setFrame"
+      ]
+    },
+    {
+      "command": "change 0 0 1 0.5",
+      "target": "_ZN8Presonus10PotControl12changeFramesEv",
+      "expected": [
+        1,
+        0,
+        0
+      ],
+      "executed_pcs": [
+        416276,
+        416280,
+        416284,
+        416288,
+        416292,
+        416296,
+        416300,
+        416304,
+        416432,
+        416436,
+        416440,
+        416444,
+        416448
+      ],
+      "boundary_trace": [
+        "getParameter",
+        "setFrame"
+      ]
+    },
+    {
+      "command": "change 0 0 1 1",
+      "target": "_ZN8Presonus10PotControl12changeFramesEv",
+      "expected": [
+        1,
+        0,
+        0
+      ],
+      "executed_pcs": [
+        416276,
+        416280,
+        416284,
+        416288,
+        416292,
+        416296,
+        416300,
+        416304,
+        416432,
+        416436,
+        416440,
+        416444,
+        416448
+      ],
+      "boundary_trace": [
+        "getParameter",
+        "setFrame"
+      ]
+    },
+    {
+      "command": "change 0 0 1 1.25",
+      "target": "_ZN8Presonus10PotControl12changeFramesEv",
+      "expected": [
+        1,
+        0,
+        0
+      ],
+      "executed_pcs": [
+        416276,
+        416280,
+        416284,
+        416288,
+        416292,
+        416296,
+        416300,
+        416304,
+        416432,
+        416436,
+        416440,
+        416444,
+        416448
+      ],
+      "boundary_trace": [
+        "getParameter",
+        "setFrame"
+      ]
+    },
+    {
+      "command": "change 0 0 2 -1",
+      "target": "_ZN8Presonus10PotControl12changeFramesEv",
+      "expected": [
+        1,
+        0,
+        0
+      ],
+      "executed_pcs": [
+        416276,
+        416280,
+        416284,
+        416288,
+        416292,
+        416296,
+        416300,
+        416304,
+        416432,
+        416436,
+        416440,
+        416444,
+        416448
+      ],
+      "boundary_trace": [
+        "getParameter",
+        "setFrame"
+      ]
+    },
+    {
+      "command": "change 0 0 2 0",
+      "target": "_ZN8Presonus10PotControl12changeFramesEv",
+      "expected": [
+        1,
+        0,
+        0
+      ],
+      "executed_pcs": [
+        416276,
+        416280,
+        416284,
+        416288,
+        416292,
+        416296,
+        416300,
+        416304,
+        416432,
+        416436,
+        416440,
+        416444,
+        416448
+      ],
+      "boundary_trace": [
+        "getParameter",
+        "setFrame"
+      ]
+    },
+    {
+      "command": "change 0 0 2 0.009999999",
+      "target": "_ZN8Presonus10PotControl12changeFramesEv",
+      "expected": [
+        1,
+        0,
+        0
+      ],
+      "executed_pcs": [
+        416276,
+        416280,
+        416284,
+        416288,
+        416292,
+        416296,
+        416300,
+        416304,
+        416432,
+        416436,
+        416440,
+        416444,
+        416448
+      ],
+      "boundary_trace": [
+        "getParameter",
+        "setFrame"
+      ]
+    },
+    {
+      "command": "change 0 0 2 0.01",
+      "target": "_ZN8Presonus10PotControl12changeFramesEv",
+      "expected": [
+        1,
+        0,
+        0
+      ],
+      "executed_pcs": [
+        416276,
+        416280,
+        416284,
+        416288,
+        416292,
+        416296,
+        416300,
+        416304,
+        416432,
+        416436,
+        416440,
+        416444,
+        416448
+      ],
+      "boundary_trace": [
+        "getParameter",
+        "setFrame"
+      ]
+    },
+    {
+      "command": "change 0 0 2 0.010000001",
+      "target": "_ZN8Presonus10PotControl12changeFramesEv",
+      "expected": [
+        1,
+        0,
+        0
+      ],
+      "executed_pcs": [
+        416276,
+        416280,
+        416284,
+        416288,
+        416292,
+        416296,
+        416300,
+        416304,
+        416432,
+        416436,
+        416440,
+        416444,
+        416448
+      ],
+      "boundary_trace": [
+        "getParameter",
+        "setFrame"
+      ]
+    },
+    {
+      "command": "change 0 0 2 0.5",
+      "target": "_ZN8Presonus10PotControl12changeFramesEv",
+      "expected": [
+        1,
+        0,
+        0
+      ],
+      "executed_pcs": [
+        416276,
+        416280,
+        416284,
+        416288,
+        416292,
+        416296,
+        416300,
+        416304,
+        416432,
+        416436,
+        416440,
+        416444,
+        416448
+      ],
+      "boundary_trace": [
+        "getParameter",
+        "setFrame"
+      ]
+    },
+    {
+      "command": "change 0 0 2 1",
+      "target": "_ZN8Presonus10PotControl12changeFramesEv",
+      "expected": [
+        1,
+        0,
+        0
+      ],
+      "executed_pcs": [
+        416276,
+        416280,
+        416284,
+        416288,
+        416292,
+        416296,
+        416300,
+        416304,
+        416432,
+        416436,
+        416440,
+        416444,
+        416448
+      ],
+      "boundary_trace": [
+        "getParameter",
+        "setFrame"
+      ]
+    },
+    {
+      "command": "change 0 0 2 1.25",
+      "target": "_ZN8Presonus10PotControl12changeFramesEv",
+      "expected": [
+        1,
+        0,
+        0
+      ],
+      "executed_pcs": [
+        416276,
+        416280,
+        416284,
+        416288,
+        416292,
+        416296,
+        416300,
+        416304,
+        416432,
+        416436,
+        416440,
+        416444,
+        416448
+      ],
+      "boundary_trace": [
+        "getParameter",
+        "setFrame"
+      ]
+    },
+    {
+      "command": "change 0 0 4 -1",
+      "target": "_ZN8Presonus10PotControl12changeFramesEv",
+      "expected": [
+        1,
+        0,
+        0
+      ],
+      "executed_pcs": [
+        416276,
+        416280,
+        416284,
+        416288,
+        416292,
+        416296,
+        416300,
+        416304,
+        416432,
+        416436,
+        416440,
+        416444,
+        416448
+      ],
+      "boundary_trace": [
+        "getParameter",
+        "setFrame"
+      ]
+    },
+    {
+      "command": "change 0 0 4 0",
+      "target": "_ZN8Presonus10PotControl12changeFramesEv",
+      "expected": [
+        1,
+        0,
+        0
+      ],
+      "executed_pcs": [
+        416276,
+        416280,
+        416284,
+        416288,
+        416292,
+        416296,
+        416300,
+        416304,
+        416432,
+        416436,
+        416440,
+        416444,
+        416448
+      ],
+      "boundary_trace": [
+        "getParameter",
+        "setFrame"
+      ]
+    },
+    {
+      "command": "change 0 0 4 0.009999999",
+      "target": "_ZN8Presonus10PotControl12changeFramesEv",
+      "expected": [
+        1,
+        0,
+        0
+      ],
+      "executed_pcs": [
+        416276,
+        416280,
+        416284,
+        416288,
+        416292,
+        416296,
+        416300,
+        416304,
+        416432,
+        416436,
+        416440,
+        416444,
+        416448
+      ],
+      "boundary_trace": [
+        "getParameter",
+        "setFrame"
+      ]
+    },
+    {
+      "command": "change 0 0 4 0.01",
+      "target": "_ZN8Presonus10PotControl12changeFramesEv",
+      "expected": [
+        1,
+        0,
+        0
+      ],
+      "executed_pcs": [
+        416276,
+        416280,
+        416284,
+        416288,
+        416292,
+        416296,
+        416300,
+        416304,
+        416432,
+        416436,
+        416440,
+        416444,
+        416448
+      ],
+      "boundary_trace": [
+        "getParameter",
+        "setFrame"
+      ]
+    },
+    {
+      "command": "change 0 0 4 0.010000001",
+      "target": "_ZN8Presonus10PotControl12changeFramesEv",
+      "expected": [
+        1,
+        0,
+        0
+      ],
+      "executed_pcs": [
+        416276,
+        416280,
+        416284,
+        416288,
+        416292,
+        416296,
+        416300,
+        416304,
+        416432,
+        416436,
+        416440,
+        416444,
+        416448
+      ],
+      "boundary_trace": [
+        "getParameter",
+        "setFrame"
+      ]
+    },
+    {
+      "command": "change 0 0 4 0.5",
+      "target": "_ZN8Presonus10PotControl12changeFramesEv",
+      "expected": [
+        1,
+        0,
+        0
+      ],
+      "executed_pcs": [
+        416276,
+        416280,
+        416284,
+        416288,
+        416292,
+        416296,
+        416300,
+        416304,
+        416432,
+        416436,
+        416440,
+        416444,
+        416448
+      ],
+      "boundary_trace": [
+        "getParameter",
+        "setFrame"
+      ]
+    },
+    {
+      "command": "change 0 0 4 1",
+      "target": "_ZN8Presonus10PotControl12changeFramesEv",
+      "expected": [
+        1,
+        0,
+        0
+      ],
+      "executed_pcs": [
+        416276,
+        416280,
+        416284,
+        416288,
+        416292,
+        416296,
+        416300,
+        416304,
+        416432,
+        416436,
+        416440,
+        416444,
+        416448
+      ],
+      "boundary_trace": [
+        "getParameter",
+        "setFrame"
+      ]
+    },
+    {
+      "command": "change 0 0 4 1.25",
+      "target": "_ZN8Presonus10PotControl12changeFramesEv",
+      "expected": [
+        1,
+        0,
+        0
+      ],
+      "executed_pcs": [
+        416276,
+        416280,
+        416284,
+        416288,
+        416292,
+        416296,
+        416300,
+        416304,
+        416432,
+        416436,
+        416440,
+        416444,
+        416448
+      ],
+      "boundary_trace": [
+        "getParameter",
+        "setFrame"
+      ]
+    },
+    {
+      "command": "change 0 0 8 -1",
+      "target": "_ZN8Presonus10PotControl12changeFramesEv",
+      "expected": [
+        1,
+        0,
+        0
+      ],
+      "executed_pcs": [
+        416276,
+        416280,
+        416284,
+        416288,
+        416292,
+        416296,
+        416300,
+        416304,
+        416432,
+        416436,
+        416440,
+        416444,
+        416448
+      ],
+      "boundary_trace": [
+        "getParameter",
+        "setFrame"
+      ]
+    },
+    {
+      "command": "change 0 0 8 0",
+      "target": "_ZN8Presonus10PotControl12changeFramesEv",
+      "expected": [
+        1,
+        0,
+        0
+      ],
+      "executed_pcs": [
+        416276,
+        416280,
+        416284,
+        416288,
+        416292,
+        416296,
+        416300,
+        416304,
+        416432,
+        416436,
+        416440,
+        416444,
+        416448
+      ],
+      "boundary_trace": [
+        "getParameter",
+        "setFrame"
+      ]
+    },
+    {
+      "command": "change 0 0 8 0.009999999",
+      "target": "_ZN8Presonus10PotControl12changeFramesEv",
+      "expected": [
+        1,
+        0,
+        0
+      ],
+      "executed_pcs": [
+        416276,
+        416280,
+        416284,
+        416288,
+        416292,
+        416296,
+        416300,
+        416304,
+        416432,
+        416436,
+        416440,
+        416444,
+        416448
+      ],
+      "boundary_trace": [
+        "getParameter",
+        "setFrame"
+      ]
+    },
+    {
+      "command": "change 0 0 8 0.01",
+      "target": "_ZN8Presonus10PotControl12changeFramesEv",
+      "expected": [
+        1,
+        0,
+        0
+      ],
+      "executed_pcs": [
+        416276,
+        416280,
+        416284,
+        416288,
+        416292,
+        416296,
+        416300,
+        416304,
+        416432,
+        416436,
+        416440,
+        416444,
+        416448
+      ],
+      "boundary_trace": [
+        "getParameter",
+        "setFrame"
+      ]
+    },
+    {
+      "command": "change 0 0 8 0.010000001",
+      "target": "_ZN8Presonus10PotControl12changeFramesEv",
+      "expected": [
+        1,
+        0,
+        0
+      ],
+      "executed_pcs": [
+        416276,
+        416280,
+        416284,
+        416288,
+        416292,
+        416296,
+        416300,
+        416304,
+        416432,
+        416436,
+        416440,
+        416444,
+        416448
+      ],
+      "boundary_trace": [
+        "getParameter",
+        "setFrame"
+      ]
+    },
+    {
+      "command": "change 0 0 8 0.5",
+      "target": "_ZN8Presonus10PotControl12changeFramesEv",
+      "expected": [
+        1,
+        0,
+        0
+      ],
+      "executed_pcs": [
+        416276,
+        416280,
+        416284,
+        416288,
+        416292,
+        416296,
+        416300,
+        416304,
+        416432,
+        416436,
+        416440,
+        416444,
+        416448
+      ],
+      "boundary_trace": [
+        "getParameter",
+        "setFrame"
+      ]
+    },
+    {
+      "command": "change 0 0 8 1",
+      "target": "_ZN8Presonus10PotControl12changeFramesEv",
+      "expected": [
+        1,
+        0,
+        0
+      ],
+      "executed_pcs": [
+        416276,
+        416280,
+        416284,
+        416288,
+        416292,
+        416296,
+        416300,
+        416304,
+        416432,
+        416436,
+        416440,
+        416444,
+        416448
+      ],
+      "boundary_trace": [
+        "getParameter",
+        "setFrame"
+      ]
+    },
+    {
+      "command": "change 0 0 8 1.25",
+      "target": "_ZN8Presonus10PotControl12changeFramesEv",
+      "expected": [
+        1,
+        0,
+        0
+      ],
+      "executed_pcs": [
+        416276,
+        416280,
+        416284,
+        416288,
+        416292,
+        416296,
+        416300,
+        416304,
+        416432,
+        416436,
+        416440,
+        416444,
+        416448
+      ],
+      "boundary_trace": [
+        "getParameter",
+        "setFrame"
+      ]
+    },
+    {
+      "command": "change 0 4194304 0 -1",
+      "target": "_ZN8Presonus10PotControl12changeFramesEv",
+      "expected": [
+        1,
+        0,
+        0
+      ],
+      "executed_pcs": [
+        416276,
+        416280,
+        416284,
+        416288,
+        416292,
+        416296,
+        416300,
+        416304,
+        416432,
+        416436,
+        416440,
+        416444,
+        416448
+      ],
+      "boundary_trace": [
+        "getParameter",
+        "setFrame"
+      ]
+    },
+    {
+      "command": "change 0 4194304 0 0",
+      "target": "_ZN8Presonus10PotControl12changeFramesEv",
+      "expected": [
+        1,
+        0,
+        0
+      ],
+      "executed_pcs": [
+        416276,
+        416280,
+        416284,
+        416288,
+        416292,
+        416296,
+        416300,
+        416304,
+        416432,
+        416436,
+        416440,
+        416444,
+        416448
+      ],
+      "boundary_trace": [
+        "getParameter",
+        "setFrame"
+      ]
+    },
+    {
+      "command": "change 0 4194304 0 0.009999999",
+      "target": "_ZN8Presonus10PotControl12changeFramesEv",
+      "expected": [
+        1,
+        0,
+        0
+      ],
+      "executed_pcs": [
+        416276,
+        416280,
+        416284,
+        416288,
+        416292,
+        416296,
+        416300,
+        416304,
+        416432,
+        416436,
+        416440,
+        416444,
+        416448
+      ],
+      "boundary_trace": [
+        "getParameter",
+        "setFrame"
+      ]
+    },
+    {
+      "command": "change 0 4194304 0 0.01",
+      "target": "_ZN8Presonus10PotControl12changeFramesEv",
+      "expected": [
+        1,
+        0,
+        0
+      ],
+      "executed_pcs": [
+        416276,
+        416280,
+        416284,
+        416288,
+        416292,
+        416296,
+        416300,
+        416304,
+        416432,
+        416436,
+        416440,
+        416444,
+        416448
+      ],
+      "boundary_trace": [
+        "getParameter",
+        "setFrame"
+      ]
+    },
+    {
+      "command": "change 0 4194304 0 0.010000001",
+      "target": "_ZN8Presonus10PotControl12changeFramesEv",
+      "expected": [
+        1,
+        0,
+        0
+      ],
+      "executed_pcs": [
+        416276,
+        416280,
+        416284,
+        416288,
+        416292,
+        416296,
+        416300,
+        416304,
+        416432,
+        416436,
+        416440,
+        416444,
+        416448
+      ],
+      "boundary_trace": [
+        "getParameter",
+        "setFrame"
+      ]
+    },
+    {
+      "command": "change 0 4194304 0 0.5",
+      "target": "_ZN8Presonus10PotControl12changeFramesEv",
+      "expected": [
+        1,
+        0,
+        0
+      ],
+      "executed_pcs": [
+        416276,
+        416280,
+        416284,
+        416288,
+        416292,
+        416296,
+        416300,
+        416304,
+        416432,
+        416436,
+        416440,
+        416444,
+        416448
+      ],
+      "boundary_trace": [
+        "getParameter",
+        "setFrame"
+      ]
+    },
+    {
+      "command": "change 0 4194304 0 1",
+      "target": "_ZN8Presonus10PotControl12changeFramesEv",
+      "expected": [
+        1,
+        0,
+        0
+      ],
+      "executed_pcs": [
+        416276,
+        416280,
+        416284,
+        416288,
+        416292,
+        416296,
+        416300,
+        416304,
+        416432,
+        416436,
+        416440,
+        416444,
+        416448
+      ],
+      "boundary_trace": [
+        "getParameter",
+        "setFrame"
+      ]
+    },
+    {
+      "command": "change 0 4194304 0 1.25",
+      "target": "_ZN8Presonus10PotControl12changeFramesEv",
+      "expected": [
+        1,
+        0,
+        0
+      ],
+      "executed_pcs": [
+        416276,
+        416280,
+        416284,
+        416288,
+        416292,
+        416296,
+        416300,
+        416304,
+        416432,
+        416436,
+        416440,
+        416444,
+        416448
+      ],
+      "boundary_trace": [
+        "getParameter",
+        "setFrame"
+      ]
+    },
+    {
+      "command": "change 0 4194304 1 -1",
+      "target": "_ZN8Presonus10PotControl12changeFramesEv",
+      "expected": [
+        1,
+        0,
+        0
+      ],
+      "executed_pcs": [
+        416276,
+        416280,
+        416284,
+        416288,
+        416292,
+        416296,
+        416300,
+        416304,
+        416432,
+        416436,
+        416440,
+        416444,
+        416448
+      ],
+      "boundary_trace": [
+        "getParameter",
+        "setFrame"
+      ]
+    },
+    {
+      "command": "change 0 4194304 1 0",
+      "target": "_ZN8Presonus10PotControl12changeFramesEv",
+      "expected": [
+        1,
+        0,
+        0
+      ],
+      "executed_pcs": [
+        416276,
+        416280,
+        416284,
+        416288,
+        416292,
+        416296,
+        416300,
+        416304,
+        416432,
+        416436,
+        416440,
+        416444,
+        416448
+      ],
+      "boundary_trace": [
+        "getParameter",
+        "setFrame"
+      ]
+    },
+    {
+      "command": "change 0 4194304 1 0.009999999",
+      "target": "_ZN8Presonus10PotControl12changeFramesEv",
+      "expected": [
+        1,
+        0,
+        0
+      ],
+      "executed_pcs": [
+        416276,
+        416280,
+        416284,
+        416288,
+        416292,
+        416296,
+        416300,
+        416304,
+        416432,
+        416436,
+        416440,
+        416444,
+        416448
+      ],
+      "boundary_trace": [
+        "getParameter",
+        "setFrame"
+      ]
+    },
+    {
+      "command": "change 0 4194304 1 0.01",
+      "target": "_ZN8Presonus10PotControl12changeFramesEv",
+      "expected": [
+        1,
+        0,
+        0
+      ],
+      "executed_pcs": [
+        416276,
+        416280,
+        416284,
+        416288,
+        416292,
+        416296,
+        416300,
+        416304,
+        416432,
+        416436,
+        416440,
+        416444,
+        416448
+      ],
+      "boundary_trace": [
+        "getParameter",
+        "setFrame"
+      ]
+    },
+    {
+      "command": "change 0 4194304 1 0.010000001",
+      "target": "_ZN8Presonus10PotControl12changeFramesEv",
+      "expected": [
+        1,
+        0,
+        0
+      ],
+      "executed_pcs": [
+        416276,
+        416280,
+        416284,
+        416288,
+        416292,
+        416296,
+        416300,
+        416304,
+        416432,
+        416436,
+        416440,
+        416444,
+        416448
+      ],
+      "boundary_trace": [
+        "getParameter",
+        "setFrame"
+      ]
+    },
+    {
+      "command": "change 0 4194304 1 0.5",
+      "target": "_ZN8Presonus10PotControl12changeFramesEv",
+      "expected": [
+        1,
+        0,
+        0
+      ],
+      "executed_pcs": [
+        416276,
+        416280,
+        416284,
+        416288,
+        416292,
+        416296,
+        416300,
+        416304,
+        416432,
+        416436,
+        416440,
+        416444,
+        416448
+      ],
+      "boundary_trace": [
+        "getParameter",
+        "setFrame"
+      ]
+    },
+    {
+      "command": "change 0 4194304 1 1",
+      "target": "_ZN8Presonus10PotControl12changeFramesEv",
+      "expected": [
+        1,
+        0,
+        0
+      ],
+      "executed_pcs": [
+        416276,
+        416280,
+        416284,
+        416288,
+        416292,
+        416296,
+        416300,
+        416304,
+        416432,
+        416436,
+        416440,
+        416444,
+        416448
+      ],
+      "boundary_trace": [
+        "getParameter",
+        "setFrame"
+      ]
+    },
+    {
+      "command": "change 0 4194304 1 1.25",
+      "target": "_ZN8Presonus10PotControl12changeFramesEv",
+      "expected": [
+        1,
+        0,
+        0
+      ],
+      "executed_pcs": [
+        416276,
+        416280,
+        416284,
+        416288,
+        416292,
+        416296,
+        416300,
+        416304,
+        416432,
+        416436,
+        416440,
+        416444,
+        416448
+      ],
+      "boundary_trace": [
+        "getParameter",
+        "setFrame"
+      ]
+    },
+    {
+      "command": "change 0 4194304 2 -1",
+      "target": "_ZN8Presonus10PotControl12changeFramesEv",
+      "expected": [
+        1,
+        0,
+        0
+      ],
+      "executed_pcs": [
+        416276,
+        416280,
+        416284,
+        416288,
+        416292,
+        416296,
+        416300,
+        416304,
+        416432,
+        416436,
+        416440,
+        416444,
+        416448
+      ],
+      "boundary_trace": [
+        "getParameter",
+        "setFrame"
+      ]
+    },
+    {
+      "command": "change 0 4194304 2 0",
+      "target": "_ZN8Presonus10PotControl12changeFramesEv",
+      "expected": [
+        1,
+        0,
+        0
+      ],
+      "executed_pcs": [
+        416276,
+        416280,
+        416284,
+        416288,
+        416292,
+        416296,
+        416300,
+        416304,
+        416432,
+        416436,
+        416440,
+        416444,
+        416448
+      ],
+      "boundary_trace": [
+        "getParameter",
+        "setFrame"
+      ]
+    },
+    {
+      "command": "change 0 4194304 2 0.009999999",
+      "target": "_ZN8Presonus10PotControl12changeFramesEv",
+      "expected": [
+        1,
+        0,
+        0
+      ],
+      "executed_pcs": [
+        416276,
+        416280,
+        416284,
+        416288,
+        416292,
+        416296,
+        416300,
+        416304,
+        416432,
+        416436,
+        416440,
+        416444,
+        416448
+      ],
+      "boundary_trace": [
+        "getParameter",
+        "setFrame"
+      ]
+    },
+    {
+      "command": "change 0 4194304 2 0.01",
+      "target": "_ZN8Presonus10PotControl12changeFramesEv",
+      "expected": [
+        1,
+        0,
+        0
+      ],
+      "executed_pcs": [
+        416276,
+        416280,
+        416284,
+        416288,
+        416292,
+        416296,
+        416300,
+        416304,
+        416432,
+        416436,
+        416440,
+        416444,
+        416448
+      ],
+      "boundary_trace": [
+        "getParameter",
+        "setFrame"
+      ]
+    },
+    {
+      "command": "change 0 4194304 2 0.010000001",
+      "target": "_ZN8Presonus10PotControl12changeFramesEv",
+      "expected": [
+        1,
+        0,
+        0
+      ],
+      "executed_pcs": [
+        416276,
+        416280,
+        416284,
+        416288,
+        416292,
+        416296,
+        416300,
+        416304,
+        416432,
+        416436,
+        416440,
+        416444,
+        416448
+      ],
+      "boundary_trace": [
+        "getParameter",
+        "setFrame"
+      ]
+    },
+    {
+      "command": "change 0 4194304 2 0.5",
+      "target": "_ZN8Presonus10PotControl12changeFramesEv",
+      "expected": [
+        1,
+        0,
+        0
+      ],
+      "executed_pcs": [
+        416276,
+        416280,
+        416284,
+        416288,
+        416292,
+        416296,
+        416300,
+        416304,
+        416432,
+        416436,
+        416440,
+        416444,
+        416448
+      ],
+      "boundary_trace": [
+        "getParameter",
+        "setFrame"
+      ]
+    },
+    {
+      "command": "change 0 4194304 2 1",
+      "target": "_ZN8Presonus10PotControl12changeFramesEv",
+      "expected": [
+        1,
+        0,
+        0
+      ],
+      "executed_pcs": [
+        416276,
+        416280,
+        416284,
+        416288,
+        416292,
+        416296,
+        416300,
+        416304,
+        416432,
+        416436,
+        416440,
+        416444,
+        416448
+      ],
+      "boundary_trace": [
+        "getParameter",
+        "setFrame"
+      ]
+    },
+    {
+      "command": "change 0 4194304 2 1.25",
+      "target": "_ZN8Presonus10PotControl12changeFramesEv",
+      "expected": [
+        1,
+        0,
+        0
+      ],
+      "executed_pcs": [
+        416276,
+        416280,
+        416284,
+        416288,
+        416292,
+        416296,
+        416300,
+        416304,
+        416432,
+        416436,
+        416440,
+        416444,
+        416448
+      ],
+      "boundary_trace": [
+        "getParameter",
+        "setFrame"
+      ]
+    },
+    {
+      "command": "change 0 4194304 4 -1",
+      "target": "_ZN8Presonus10PotControl12changeFramesEv",
+      "expected": [
+        1,
+        0,
+        0
+      ],
+      "executed_pcs": [
+        416276,
+        416280,
+        416284,
+        416288,
+        416292,
+        416296,
+        416300,
+        416304,
+        416432,
+        416436,
+        416440,
+        416444,
+        416448
+      ],
+      "boundary_trace": [
+        "getParameter",
+        "setFrame"
+      ]
+    },
+    {
+      "command": "change 0 4194304 4 0",
+      "target": "_ZN8Presonus10PotControl12changeFramesEv",
+      "expected": [
+        1,
+        0,
+        0
+      ],
+      "executed_pcs": [
+        416276,
+        416280,
+        416284,
+        416288,
+        416292,
+        416296,
+        416300,
+        416304,
+        416432,
+        416436,
+        416440,
+        416444,
+        416448
+      ],
+      "boundary_trace": [
+        "getParameter",
+        "setFrame"
+      ]
+    },
+    {
+      "command": "change 0 4194304 4 0.009999999",
+      "target": "_ZN8Presonus10PotControl12changeFramesEv",
+      "expected": [
+        1,
+        0,
+        0
+      ],
+      "executed_pcs": [
+        416276,
+        416280,
+        416284,
+        416288,
+        416292,
+        416296,
+        416300,
+        416304,
+        416432,
+        416436,
+        416440,
+        416444,
+        416448
+      ],
+      "boundary_trace": [
+        "getParameter",
+        "setFrame"
+      ]
+    },
+    {
+      "command": "change 0 4194304 4 0.01",
+      "target": "_ZN8Presonus10PotControl12changeFramesEv",
+      "expected": [
+        1,
+        0,
+        0
+      ],
+      "executed_pcs": [
+        416276,
+        416280,
+        416284,
+        416288,
+        416292,
+        416296,
+        416300,
+        416304,
+        416432,
+        416436,
+        416440,
+        416444,
+        416448
+      ],
+      "boundary_trace": [
+        "getParameter",
+        "setFrame"
+      ]
+    },
+    {
+      "command": "change 0 4194304 4 0.010000001",
+      "target": "_ZN8Presonus10PotControl12changeFramesEv",
+      "expected": [
+        1,
+        0,
+        0
+      ],
+      "executed_pcs": [
+        416276,
+        416280,
+        416284,
+        416288,
+        416292,
+        416296,
+        416300,
+        416304,
+        416432,
+        416436,
+        416440,
+        416444,
+        416448
+      ],
+      "boundary_trace": [
+        "getParameter",
+        "setFrame"
+      ]
+    },
+    {
+      "command": "change 0 4194304 4 0.5",
+      "target": "_ZN8Presonus10PotControl12changeFramesEv",
+      "expected": [
+        1,
+        0,
+        0
+      ],
+      "executed_pcs": [
+        416276,
+        416280,
+        416284,
+        416288,
+        416292,
+        416296,
+        416300,
+        416304,
+        416432,
+        416436,
+        416440,
+        416444,
+        416448
+      ],
+      "boundary_trace": [
+        "getParameter",
+        "setFrame"
+      ]
+    },
+    {
+      "command": "change 0 4194304 4 1",
+      "target": "_ZN8Presonus10PotControl12changeFramesEv",
+      "expected": [
+        1,
+        0,
+        0
+      ],
+      "executed_pcs": [
+        416276,
+        416280,
+        416284,
+        416288,
+        416292,
+        416296,
+        416300,
+        416304,
+        416432,
+        416436,
+        416440,
+        416444,
+        416448
+      ],
+      "boundary_trace": [
+        "getParameter",
+        "setFrame"
+      ]
+    },
+    {
+      "command": "change 0 4194304 4 1.25",
+      "target": "_ZN8Presonus10PotControl12changeFramesEv",
+      "expected": [
+        1,
+        0,
+        0
+      ],
+      "executed_pcs": [
+        416276,
+        416280,
+        416284,
+        416288,
+        416292,
+        416296,
+        416300,
+        416304,
+        416432,
+        416436,
+        416440,
+        416444,
+        416448
+      ],
+      "boundary_trace": [
+        "getParameter",
+        "setFrame"
+      ]
+    },
+    {
+      "command": "change 0 4194304 8 -1",
+      "target": "_ZN8Presonus10PotControl12changeFramesEv",
+      "expected": [
+        1,
+        0,
+        0
+      ],
+      "executed_pcs": [
+        416276,
+        416280,
+        416284,
+        416288,
+        416292,
+        416296,
+        416300,
+        416304,
+        416432,
+        416436,
+        416440,
+        416444,
+        416448
+      ],
+      "boundary_trace": [
+        "getParameter",
+        "setFrame"
+      ]
+    },
+    {
+      "command": "change 0 4194304 8 0",
+      "target": "_ZN8Presonus10PotControl12changeFramesEv",
+      "expected": [
+        1,
+        0,
+        0
+      ],
+      "executed_pcs": [
+        416276,
+        416280,
+        416284,
+        416288,
+        416292,
+        416296,
+        416300,
+        416304,
+        416432,
+        416436,
+        416440,
+        416444,
+        416448
+      ],
+      "boundary_trace": [
+        "getParameter",
+        "setFrame"
+      ]
+    },
+    {
+      "command": "change 0 4194304 8 0.009999999",
+      "target": "_ZN8Presonus10PotControl12changeFramesEv",
+      "expected": [
+        1,
+        0,
+        0
+      ],
+      "executed_pcs": [
+        416276,
+        416280,
+        416284,
+        416288,
+        416292,
+        416296,
+        416300,
+        416304,
+        416432,
+        416436,
+        416440,
+        416444,
+        416448
+      ],
+      "boundary_trace": [
+        "getParameter",
+        "setFrame"
+      ]
+    },
+    {
+      "command": "change 0 4194304 8 0.01",
+      "target": "_ZN8Presonus10PotControl12changeFramesEv",
+      "expected": [
+        1,
+        0,
+        0
+      ],
+      "executed_pcs": [
+        416276,
+        416280,
+        416284,
+        416288,
+        416292,
+        416296,
+        416300,
+        416304,
+        416432,
+        416436,
+        416440,
+        416444,
+        416448
+      ],
+      "boundary_trace": [
+        "getParameter",
+        "setFrame"
+      ]
+    },
+    {
+      "command": "change 0 4194304 8 0.010000001",
+      "target": "_ZN8Presonus10PotControl12changeFramesEv",
+      "expected": [
+        1,
+        0,
+        0
+      ],
+      "executed_pcs": [
+        416276,
+        416280,
+        416284,
+        416288,
+        416292,
+        416296,
+        416300,
+        416304,
+        416432,
+        416436,
+        416440,
+        416444,
+        416448
+      ],
+      "boundary_trace": [
+        "getParameter",
+        "setFrame"
+      ]
+    },
+    {
+      "command": "change 0 4194304 8 0.5",
+      "target": "_ZN8Presonus10PotControl12changeFramesEv",
+      "expected": [
+        1,
+        0,
+        0
+      ],
+      "executed_pcs": [
+        416276,
+        416280,
+        416284,
+        416288,
+        416292,
+        416296,
+        416300,
+        416304,
+        416432,
+        416436,
+        416440,
+        416444,
+        416448
+      ],
+      "boundary_trace": [
+        "getParameter",
+        "setFrame"
+      ]
+    },
+    {
+      "command": "change 0 4194304 8 1",
+      "target": "_ZN8Presonus10PotControl12changeFramesEv",
+      "expected": [
+        1,
+        0,
+        0
+      ],
+      "executed_pcs": [
+        416276,
+        416280,
+        416284,
+        416288,
+        416292,
+        416296,
+        416300,
+        416304,
+        416432,
+        416436,
+        416440,
+        416444,
+        416448
+      ],
+      "boundary_trace": [
+        "getParameter",
+        "setFrame"
+      ]
+    },
+    {
+      "command": "change 0 4194304 8 1.25",
+      "target": "_ZN8Presonus10PotControl12changeFramesEv",
+      "expected": [
+        1,
+        0,
+        0
+      ],
+      "executed_pcs": [
+        416276,
+        416280,
+        416284,
+        416288,
+        416292,
+        416296,
+        416300,
+        416304,
+        416432,
+        416436,
+        416440,
+        416444,
+        416448
+      ],
+      "boundary_trace": [
+        "getParameter",
+        "setFrame"
+      ]
+    },
+    {
+      "command": "change 1 0 0 -1",
+      "target": "_ZN8Presonus10PotControl12changeFramesEv",
+      "expected": [
+        1,
+        1,
+        1
+      ],
+      "executed_pcs": [
+        416276,
+        416280,
+        416284,
+        416288,
+        416292,
+        416296,
+        416300,
+        416304,
+        416308,
+        416312,
+        416316,
+        416320,
+        416324,
+        416328,
+        416332,
+        416380,
+        416384,
+        416388,
+        416392,
+        416396,
+        416400,
+        416404,
+        416408,
+        416412,
+        416416,
+        416420,
+        416424,
+        416428
+      ],
+      "boundary_trace": [
+        "getParameter",
+        "getNormalized",
+        "setFrame"
+      ]
+    },
+    {
+      "command": "change 1 0 0 0",
+      "target": "_ZN8Presonus10PotControl12changeFramesEv",
+      "expected": [
+        1,
+        0,
+        1
+      ],
+      "executed_pcs": [
+        416276,
+        416280,
+        416284,
+        416288,
+        416292,
+        416296,
+        416300,
+        416304,
+        416308,
+        416312,
+        416316,
+        416320,
+        416324,
+        416328,
+        416332,
+        416380,
+        416384,
+        416388,
+        416392,
+        416396,
+        416400,
+        416404,
+        416408,
+        416412,
+        416416,
+        416420,
+        416424,
+        416428
+      ],
+      "boundary_trace": [
+        "getParameter",
+        "getNormalized",
+        "setFrame"
+      ]
+    },
+    {
+      "command": "change 1 0 0 0.009999999",
+      "target": "_ZN8Presonus10PotControl12changeFramesEv",
+      "expected": [
+        1,
+        0,
+        1
+      ],
+      "executed_pcs": [
+        416276,
+        416280,
+        416284,
+        416288,
+        416292,
+        416296,
+        416300,
+        416304,
+        416308,
+        416312,
+        416316,
+        416320,
+        416324,
+        416328,
+        416332,
+        416380,
+        416384,
+        416388,
+        416392,
+        416396,
+        416400,
+        416404,
+        416408,
+        416412,
+        416416,
+        416420,
+        416424,
+        416428
+      ],
+      "boundary_trace": [
+        "getParameter",
+        "getNormalized",
+        "setFrame"
+      ]
+    },
+    {
+      "command": "change 1 0 0 0.01",
+      "target": "_ZN8Presonus10PotControl12changeFramesEv",
+      "expected": [
+        1,
+        0,
+        1
+      ],
+      "executed_pcs": [
+        416276,
+        416280,
+        416284,
+        416288,
+        416292,
+        416296,
+        416300,
+        416304,
+        416308,
+        416312,
+        416316,
+        416320,
+        416324,
+        416328,
+        416332,
+        416380,
+        416384,
+        416388,
+        416392,
+        416396,
+        416400,
+        416404,
+        416408,
+        416412,
+        416416,
+        416420,
+        416424,
+        416428
+      ],
+      "boundary_trace": [
+        "getParameter",
+        "getNormalized",
+        "setFrame"
+      ]
+    },
+    {
+      "command": "change 1 0 0 0.010000001",
+      "target": "_ZN8Presonus10PotControl12changeFramesEv",
+      "expected": [
+        1,
+        0,
+        1
+      ],
+      "executed_pcs": [
+        416276,
+        416280,
+        416284,
+        416288,
+        416292,
+        416296,
+        416300,
+        416304,
+        416308,
+        416312,
+        416316,
+        416320,
+        416324,
+        416328,
+        416332,
+        416380,
+        416384,
+        416388,
+        416392,
+        416396,
+        416400,
+        416404,
+        416408,
+        416412,
+        416416,
+        416420,
+        416424,
+        416428
+      ],
+      "boundary_trace": [
+        "getParameter",
+        "getNormalized",
+        "setFrame"
+      ]
+    },
+    {
+      "command": "change 1 0 0 0.5",
+      "target": "_ZN8Presonus10PotControl12changeFramesEv",
+      "expected": [
+        1,
+        0,
+        1
+      ],
+      "executed_pcs": [
+        416276,
+        416280,
+        416284,
+        416288,
+        416292,
+        416296,
+        416300,
+        416304,
+        416308,
+        416312,
+        416316,
+        416320,
+        416324,
+        416328,
+        416332,
+        416380,
+        416384,
+        416388,
+        416392,
+        416396,
+        416400,
+        416404,
+        416408,
+        416412,
+        416416,
+        416420,
+        416424,
+        416428
+      ],
+      "boundary_trace": [
+        "getParameter",
+        "getNormalized",
+        "setFrame"
+      ]
+    },
+    {
+      "command": "change 1 0 0 1",
+      "target": "_ZN8Presonus10PotControl12changeFramesEv",
+      "expected": [
+        1,
+        -1,
+        1
+      ],
+      "executed_pcs": [
+        416276,
+        416280,
+        416284,
+        416288,
+        416292,
+        416296,
+        416300,
+        416304,
+        416308,
+        416312,
+        416316,
+        416320,
+        416324,
+        416328,
+        416332,
+        416380,
+        416384,
+        416388,
+        416392,
+        416396,
+        416400,
+        416404,
+        416408,
+        416412,
+        416416,
+        416420,
+        416424,
+        416428
+      ],
+      "boundary_trace": [
+        "getParameter",
+        "getNormalized",
+        "setFrame"
+      ]
+    },
+    {
+      "command": "change 1 0 0 1.25",
+      "target": "_ZN8Presonus10PotControl12changeFramesEv",
+      "expected": [
+        1,
+        -1,
+        1
+      ],
+      "executed_pcs": [
+        416276,
+        416280,
+        416284,
+        416288,
+        416292,
+        416296,
+        416300,
+        416304,
+        416308,
+        416312,
+        416316,
+        416320,
+        416324,
+        416328,
+        416332,
+        416380,
+        416384,
+        416388,
+        416392,
+        416396,
+        416400,
+        416404,
+        416408,
+        416412,
+        416416,
+        416420,
+        416424,
+        416428
+      ],
+      "boundary_trace": [
+        "getParameter",
+        "getNormalized",
+        "setFrame"
+      ]
+    },
+    {
+      "command": "change 1 0 1 -1",
+      "target": "_ZN8Presonus10PotControl12changeFramesEv",
+      "expected": [
+        1,
+        0,
+        1
+      ],
+      "executed_pcs": [
+        416276,
+        416280,
+        416284,
+        416288,
+        416292,
+        416296,
+        416300,
+        416304,
+        416308,
+        416312,
+        416316,
+        416320,
+        416324,
+        416328,
+        416332,
+        416380,
+        416384,
+        416388,
+        416392,
+        416396,
+        416400,
+        416404,
+        416408,
+        416412,
+        416416,
+        416420,
+        416424,
+        416428
+      ],
+      "boundary_trace": [
+        "getParameter",
+        "getNormalized",
+        "setFrame"
+      ]
+    },
+    {
+      "command": "change 1 0 1 0",
+      "target": "_ZN8Presonus10PotControl12changeFramesEv",
+      "expected": [
+        1,
+        0,
+        1
+      ],
+      "executed_pcs": [
+        416276,
+        416280,
+        416284,
+        416288,
+        416292,
+        416296,
+        416300,
+        416304,
+        416308,
+        416312,
+        416316,
+        416320,
+        416324,
+        416328,
+        416332,
+        416380,
+        416384,
+        416388,
+        416392,
+        416396,
+        416400,
+        416404,
+        416408,
+        416412,
+        416416,
+        416420,
+        416424,
+        416428
+      ],
+      "boundary_trace": [
+        "getParameter",
+        "getNormalized",
+        "setFrame"
+      ]
+    },
+    {
+      "command": "change 1 0 1 0.009999999",
+      "target": "_ZN8Presonus10PotControl12changeFramesEv",
+      "expected": [
+        1,
+        0,
+        1
+      ],
+      "executed_pcs": [
+        416276,
+        416280,
+        416284,
+        416288,
+        416292,
+        416296,
+        416300,
+        416304,
+        416308,
+        416312,
+        416316,
+        416320,
+        416324,
+        416328,
+        416332,
+        416380,
+        416384,
+        416388,
+        416392,
+        416396,
+        416400,
+        416404,
+        416408,
+        416412,
+        416416,
+        416420,
+        416424,
+        416428
+      ],
+      "boundary_trace": [
+        "getParameter",
+        "getNormalized",
+        "setFrame"
+      ]
+    },
+    {
+      "command": "change 1 0 1 0.01",
+      "target": "_ZN8Presonus10PotControl12changeFramesEv",
+      "expected": [
+        1,
+        0,
+        1
+      ],
+      "executed_pcs": [
+        416276,
+        416280,
+        416284,
+        416288,
+        416292,
+        416296,
+        416300,
+        416304,
+        416308,
+        416312,
+        416316,
+        416320,
+        416324,
+        416328,
+        416332,
+        416380,
+        416384,
+        416388,
+        416392,
+        416396,
+        416400,
+        416404,
+        416408,
+        416412,
+        416416,
+        416420,
+        416424,
+        416428
+      ],
+      "boundary_trace": [
+        "getParameter",
+        "getNormalized",
+        "setFrame"
+      ]
+    },
+    {
+      "command": "change 1 0 1 0.010000001",
+      "target": "_ZN8Presonus10PotControl12changeFramesEv",
+      "expected": [
+        1,
+        0,
+        1
+      ],
+      "executed_pcs": [
+        416276,
+        416280,
+        416284,
+        416288,
+        416292,
+        416296,
+        416300,
+        416304,
+        416308,
+        416312,
+        416316,
+        416320,
+        416324,
+        416328,
+        416332,
+        416380,
+        416384,
+        416388,
+        416392,
+        416396,
+        416400,
+        416404,
+        416408,
+        416412,
+        416416,
+        416420,
+        416424,
+        416428
+      ],
+      "boundary_trace": [
+        "getParameter",
+        "getNormalized",
+        "setFrame"
+      ]
+    },
+    {
+      "command": "change 1 0 1 0.5",
+      "target": "_ZN8Presonus10PotControl12changeFramesEv",
+      "expected": [
+        1,
+        0,
+        1
+      ],
+      "executed_pcs": [
+        416276,
+        416280,
+        416284,
+        416288,
+        416292,
+        416296,
+        416300,
+        416304,
+        416308,
+        416312,
+        416316,
+        416320,
+        416324,
+        416328,
+        416332,
+        416380,
+        416384,
+        416388,
+        416392,
+        416396,
+        416400,
+        416404,
+        416408,
+        416412,
+        416416,
+        416420,
+        416424,
+        416428
+      ],
+      "boundary_trace": [
+        "getParameter",
+        "getNormalized",
+        "setFrame"
+      ]
+    },
+    {
+      "command": "change 1 0 1 1",
+      "target": "_ZN8Presonus10PotControl12changeFramesEv",
+      "expected": [
+        1,
+        0,
+        1
+      ],
+      "executed_pcs": [
+        416276,
+        416280,
+        416284,
+        416288,
+        416292,
+        416296,
+        416300,
+        416304,
+        416308,
+        416312,
+        416316,
+        416320,
+        416324,
+        416328,
+        416332,
+        416380,
+        416384,
+        416388,
+        416392,
+        416396,
+        416400,
+        416404,
+        416408,
+        416412,
+        416416,
+        416420,
+        416424,
+        416428
+      ],
+      "boundary_trace": [
+        "getParameter",
+        "getNormalized",
+        "setFrame"
+      ]
+    },
+    {
+      "command": "change 1 0 1 1.25",
+      "target": "_ZN8Presonus10PotControl12changeFramesEv",
+      "expected": [
+        1,
+        0,
+        1
+      ],
+      "executed_pcs": [
+        416276,
+        416280,
+        416284,
+        416288,
+        416292,
+        416296,
+        416300,
+        416304,
+        416308,
+        416312,
+        416316,
+        416320,
+        416324,
+        416328,
+        416332,
+        416380,
+        416384,
+        416388,
+        416392,
+        416396,
+        416400,
+        416404,
+        416408,
+        416412,
+        416416,
+        416420,
+        416424,
+        416428
+      ],
+      "boundary_trace": [
+        "getParameter",
+        "getNormalized",
+        "setFrame"
+      ]
+    },
+    {
+      "command": "change 1 0 2 -1",
+      "target": "_ZN8Presonus10PotControl12changeFramesEv",
+      "expected": [
+        1,
+        -1,
+        1
+      ],
+      "executed_pcs": [
+        416276,
+        416280,
+        416284,
+        416288,
+        416292,
+        416296,
+        416300,
+        416304,
+        416308,
+        416312,
+        416316,
+        416320,
+        416324,
+        416328,
+        416332,
+        416380,
+        416384,
+        416388,
+        416392,
+        416396,
+        416400,
+        416404,
+        416408,
+        416412,
+        416416,
+        416420,
+        416424,
+        416428
+      ],
+      "boundary_trace": [
+        "getParameter",
+        "getNormalized",
+        "setFrame"
+      ]
+    },
+    {
+      "command": "change 1 0 2 0",
+      "target": "_ZN8Presonus10PotControl12changeFramesEv",
+      "expected": [
+        1,
+        0,
+        1
+      ],
+      "executed_pcs": [
+        416276,
+        416280,
+        416284,
+        416288,
+        416292,
+        416296,
+        416300,
+        416304,
+        416308,
+        416312,
+        416316,
+        416320,
+        416324,
+        416328,
+        416332,
+        416380,
+        416384,
+        416388,
+        416392,
+        416396,
+        416400,
+        416404,
+        416408,
+        416412,
+        416416,
+        416420,
+        416424,
+        416428
+      ],
+      "boundary_trace": [
+        "getParameter",
+        "getNormalized",
+        "setFrame"
+      ]
+    },
+    {
+      "command": "change 1 0 2 0.009999999",
+      "target": "_ZN8Presonus10PotControl12changeFramesEv",
+      "expected": [
+        1,
+        0,
+        1
+      ],
+      "executed_pcs": [
+        416276,
+        416280,
+        416284,
+        416288,
+        416292,
+        416296,
+        416300,
+        416304,
+        416308,
+        416312,
+        416316,
+        416320,
+        416324,
+        416328,
+        416332,
+        416380,
+        416384,
+        416388,
+        416392,
+        416396,
+        416400,
+        416404,
+        416408,
+        416412,
+        416416,
+        416420,
+        416424,
+        416428
+      ],
+      "boundary_trace": [
+        "getParameter",
+        "getNormalized",
+        "setFrame"
+      ]
+    },
+    {
+      "command": "change 1 0 2 0.01",
+      "target": "_ZN8Presonus10PotControl12changeFramesEv",
+      "expected": [
+        1,
+        0,
+        1
+      ],
+      "executed_pcs": [
+        416276,
+        416280,
+        416284,
+        416288,
+        416292,
+        416296,
+        416300,
+        416304,
+        416308,
+        416312,
+        416316,
+        416320,
+        416324,
+        416328,
+        416332,
+        416380,
+        416384,
+        416388,
+        416392,
+        416396,
+        416400,
+        416404,
+        416408,
+        416412,
+        416416,
+        416420,
+        416424,
+        416428
+      ],
+      "boundary_trace": [
+        "getParameter",
+        "getNormalized",
+        "setFrame"
+      ]
+    },
+    {
+      "command": "change 1 0 2 0.010000001",
+      "target": "_ZN8Presonus10PotControl12changeFramesEv",
+      "expected": [
+        1,
+        0,
+        1
+      ],
+      "executed_pcs": [
+        416276,
+        416280,
+        416284,
+        416288,
+        416292,
+        416296,
+        416300,
+        416304,
+        416308,
+        416312,
+        416316,
+        416320,
+        416324,
+        416328,
+        416332,
+        416380,
+        416384,
+        416388,
+        416392,
+        416396,
+        416400,
+        416404,
+        416408,
+        416412,
+        416416,
+        416420,
+        416424,
+        416428
+      ],
+      "boundary_trace": [
+        "getParameter",
+        "getNormalized",
+        "setFrame"
+      ]
+    },
+    {
+      "command": "change 1 0 2 0.5",
+      "target": "_ZN8Presonus10PotControl12changeFramesEv",
+      "expected": [
+        1,
+        0,
+        1
+      ],
+      "executed_pcs": [
+        416276,
+        416280,
+        416284,
+        416288,
+        416292,
+        416296,
+        416300,
+        416304,
+        416308,
+        416312,
+        416316,
+        416320,
+        416324,
+        416328,
+        416332,
+        416380,
+        416384,
+        416388,
+        416392,
+        416396,
+        416400,
+        416404,
+        416408,
+        416412,
+        416416,
+        416420,
+        416424,
+        416428
+      ],
+      "boundary_trace": [
+        "getParameter",
+        "getNormalized",
+        "setFrame"
+      ]
+    },
+    {
+      "command": "change 1 0 2 1",
+      "target": "_ZN8Presonus10PotControl12changeFramesEv",
+      "expected": [
+        1,
+        1,
+        1
+      ],
+      "executed_pcs": [
+        416276,
+        416280,
+        416284,
+        416288,
+        416292,
+        416296,
+        416300,
+        416304,
+        416308,
+        416312,
+        416316,
+        416320,
+        416324,
+        416328,
+        416332,
+        416380,
+        416384,
+        416388,
+        416392,
+        416396,
+        416400,
+        416404,
+        416408,
+        416412,
+        416416,
+        416420,
+        416424,
+        416428
+      ],
+      "boundary_trace": [
+        "getParameter",
+        "getNormalized",
+        "setFrame"
+      ]
+    },
+    {
+      "command": "change 1 0 2 1.25",
+      "target": "_ZN8Presonus10PotControl12changeFramesEv",
+      "expected": [
+        1,
+        1,
+        1
+      ],
+      "executed_pcs": [
+        416276,
+        416280,
+        416284,
+        416288,
+        416292,
+        416296,
+        416300,
+        416304,
+        416308,
+        416312,
+        416316,
+        416320,
+        416324,
+        416328,
+        416332,
+        416380,
+        416384,
+        416388,
+        416392,
+        416396,
+        416400,
+        416404,
+        416408,
+        416412,
+        416416,
+        416420,
+        416424,
+        416428
+      ],
+      "boundary_trace": [
+        "getParameter",
+        "getNormalized",
+        "setFrame"
+      ]
+    },
+    {
+      "command": "change 1 0 4 -1",
+      "target": "_ZN8Presonus10PotControl12changeFramesEv",
+      "expected": [
+        1,
+        -3,
+        1
+      ],
+      "executed_pcs": [
+        416276,
+        416280,
+        416284,
+        416288,
+        416292,
+        416296,
+        416300,
+        416304,
+        416308,
+        416312,
+        416316,
+        416320,
+        416324,
+        416328,
+        416332,
+        416380,
+        416384,
+        416388,
+        416392,
+        416396,
+        416400,
+        416404,
+        416408,
+        416412,
+        416416,
+        416420,
+        416424,
+        416428
+      ],
+      "boundary_trace": [
+        "getParameter",
+        "getNormalized",
+        "setFrame"
+      ]
+    },
+    {
+      "command": "change 1 0 4 0",
+      "target": "_ZN8Presonus10PotControl12changeFramesEv",
+      "expected": [
+        1,
+        0,
+        1
+      ],
+      "executed_pcs": [
+        416276,
+        416280,
+        416284,
+        416288,
+        416292,
+        416296,
+        416300,
+        416304,
+        416308,
+        416312,
+        416316,
+        416320,
+        416324,
+        416328,
+        416332,
+        416380,
+        416384,
+        416388,
+        416392,
+        416396,
+        416400,
+        416404,
+        416408,
+        416412,
+        416416,
+        416420,
+        416424,
+        416428
+      ],
+      "boundary_trace": [
+        "getParameter",
+        "getNormalized",
+        "setFrame"
+      ]
+    },
+    {
+      "command": "change 1 0 4 0.009999999",
+      "target": "_ZN8Presonus10PotControl12changeFramesEv",
+      "expected": [
+        1,
+        0,
+        1
+      ],
+      "executed_pcs": [
+        416276,
+        416280,
+        416284,
+        416288,
+        416292,
+        416296,
+        416300,
+        416304,
+        416308,
+        416312,
+        416316,
+        416320,
+        416324,
+        416328,
+        416332,
+        416380,
+        416384,
+        416388,
+        416392,
+        416396,
+        416400,
+        416404,
+        416408,
+        416412,
+        416416,
+        416420,
+        416424,
+        416428
+      ],
+      "boundary_trace": [
+        "getParameter",
+        "getNormalized",
+        "setFrame"
+      ]
+    },
+    {
+      "command": "change 1 0 4 0.01",
+      "target": "_ZN8Presonus10PotControl12changeFramesEv",
+      "expected": [
+        1,
+        0,
+        1
+      ],
+      "executed_pcs": [
+        416276,
+        416280,
+        416284,
+        416288,
+        416292,
+        416296,
+        416300,
+        416304,
+        416308,
+        416312,
+        416316,
+        416320,
+        416324,
+        416328,
+        416332,
+        416380,
+        416384,
+        416388,
+        416392,
+        416396,
+        416400,
+        416404,
+        416408,
+        416412,
+        416416,
+        416420,
+        416424,
+        416428
+      ],
+      "boundary_trace": [
+        "getParameter",
+        "getNormalized",
+        "setFrame"
+      ]
+    },
+    {
+      "command": "change 1 0 4 0.010000001",
+      "target": "_ZN8Presonus10PotControl12changeFramesEv",
+      "expected": [
+        1,
+        0,
+        1
+      ],
+      "executed_pcs": [
+        416276,
+        416280,
+        416284,
+        416288,
+        416292,
+        416296,
+        416300,
+        416304,
+        416308,
+        416312,
+        416316,
+        416320,
+        416324,
+        416328,
+        416332,
+        416380,
+        416384,
+        416388,
+        416392,
+        416396,
+        416400,
+        416404,
+        416408,
+        416412,
+        416416,
+        416420,
+        416424,
+        416428
+      ],
+      "boundary_trace": [
+        "getParameter",
+        "getNormalized",
+        "setFrame"
+      ]
+    },
+    {
+      "command": "change 1 0 4 0.5",
+      "target": "_ZN8Presonus10PotControl12changeFramesEv",
+      "expected": [
+        1,
+        1,
+        1
+      ],
+      "executed_pcs": [
+        416276,
+        416280,
+        416284,
+        416288,
+        416292,
+        416296,
+        416300,
+        416304,
+        416308,
+        416312,
+        416316,
+        416320,
+        416324,
+        416328,
+        416332,
+        416380,
+        416384,
+        416388,
+        416392,
+        416396,
+        416400,
+        416404,
+        416408,
+        416412,
+        416416,
+        416420,
+        416424,
+        416428
+      ],
+      "boundary_trace": [
+        "getParameter",
+        "getNormalized",
+        "setFrame"
+      ]
+    },
+    {
+      "command": "change 1 0 4 1",
+      "target": "_ZN8Presonus10PotControl12changeFramesEv",
+      "expected": [
+        1,
+        3,
+        1
+      ],
+      "executed_pcs": [
+        416276,
+        416280,
+        416284,
+        416288,
+        416292,
+        416296,
+        416300,
+        416304,
+        416308,
+        416312,
+        416316,
+        416320,
+        416324,
+        416328,
+        416332,
+        416380,
+        416384,
+        416388,
+        416392,
+        416396,
+        416400,
+        416404,
+        416408,
+        416412,
+        416416,
+        416420,
+        416424,
+        416428
+      ],
+      "boundary_trace": [
+        "getParameter",
+        "getNormalized",
+        "setFrame"
+      ]
+    },
+    {
+      "command": "change 1 0 4 1.25",
+      "target": "_ZN8Presonus10PotControl12changeFramesEv",
+      "expected": [
+        1,
+        3,
+        1
+      ],
+      "executed_pcs": [
+        416276,
+        416280,
+        416284,
+        416288,
+        416292,
+        416296,
+        416300,
+        416304,
+        416308,
+        416312,
+        416316,
+        416320,
+        416324,
+        416328,
+        416332,
+        416380,
+        416384,
+        416388,
+        416392,
+        416396,
+        416400,
+        416404,
+        416408,
+        416412,
+        416416,
+        416420,
+        416424,
+        416428
+      ],
+      "boundary_trace": [
+        "getParameter",
+        "getNormalized",
+        "setFrame"
+      ]
+    },
+    {
+      "command": "change 1 0 8 -1",
+      "target": "_ZN8Presonus10PotControl12changeFramesEv",
+      "expected": [
+        1,
+        -7,
+        1
+      ],
+      "executed_pcs": [
+        416276,
+        416280,
+        416284,
+        416288,
+        416292,
+        416296,
+        416300,
+        416304,
+        416308,
+        416312,
+        416316,
+        416320,
+        416324,
+        416328,
+        416332,
+        416380,
+        416384,
+        416388,
+        416392,
+        416396,
+        416400,
+        416404,
+        416408,
+        416412,
+        416416,
+        416420,
+        416424,
+        416428
+      ],
+      "boundary_trace": [
+        "getParameter",
+        "getNormalized",
+        "setFrame"
+      ]
+    },
+    {
+      "command": "change 1 0 8 0",
+      "target": "_ZN8Presonus10PotControl12changeFramesEv",
+      "expected": [
+        1,
+        0,
+        1
+      ],
+      "executed_pcs": [
+        416276,
+        416280,
+        416284,
+        416288,
+        416292,
+        416296,
+        416300,
+        416304,
+        416308,
+        416312,
+        416316,
+        416320,
+        416324,
+        416328,
+        416332,
+        416380,
+        416384,
+        416388,
+        416392,
+        416396,
+        416400,
+        416404,
+        416408,
+        416412,
+        416416,
+        416420,
+        416424,
+        416428
+      ],
+      "boundary_trace": [
+        "getParameter",
+        "getNormalized",
+        "setFrame"
+      ]
+    },
+    {
+      "command": "change 1 0 8 0.009999999",
+      "target": "_ZN8Presonus10PotControl12changeFramesEv",
+      "expected": [
+        1,
+        0,
+        1
+      ],
+      "executed_pcs": [
+        416276,
+        416280,
+        416284,
+        416288,
+        416292,
+        416296,
+        416300,
+        416304,
+        416308,
+        416312,
+        416316,
+        416320,
+        416324,
+        416328,
+        416332,
+        416380,
+        416384,
+        416388,
+        416392,
+        416396,
+        416400,
+        416404,
+        416408,
+        416412,
+        416416,
+        416420,
+        416424,
+        416428
+      ],
+      "boundary_trace": [
+        "getParameter",
+        "getNormalized",
+        "setFrame"
+      ]
+    },
+    {
+      "command": "change 1 0 8 0.01",
+      "target": "_ZN8Presonus10PotControl12changeFramesEv",
+      "expected": [
+        1,
+        0,
+        1
+      ],
+      "executed_pcs": [
+        416276,
+        416280,
+        416284,
+        416288,
+        416292,
+        416296,
+        416300,
+        416304,
+        416308,
+        416312,
+        416316,
+        416320,
+        416324,
+        416328,
+        416332,
+        416380,
+        416384,
+        416388,
+        416392,
+        416396,
+        416400,
+        416404,
+        416408,
+        416412,
+        416416,
+        416420,
+        416424,
+        416428
+      ],
+      "boundary_trace": [
+        "getParameter",
+        "getNormalized",
+        "setFrame"
+      ]
+    },
+    {
+      "command": "change 1 0 8 0.010000001",
+      "target": "_ZN8Presonus10PotControl12changeFramesEv",
+      "expected": [
+        1,
+        0,
+        1
+      ],
+      "executed_pcs": [
+        416276,
+        416280,
+        416284,
+        416288,
+        416292,
+        416296,
+        416300,
+        416304,
+        416308,
+        416312,
+        416316,
+        416320,
+        416324,
+        416328,
+        416332,
+        416380,
+        416384,
+        416388,
+        416392,
+        416396,
+        416400,
+        416404,
+        416408,
+        416412,
+        416416,
+        416420,
+        416424,
+        416428
+      ],
+      "boundary_trace": [
+        "getParameter",
+        "getNormalized",
+        "setFrame"
+      ]
+    },
+    {
+      "command": "change 1 0 8 0.5",
+      "target": "_ZN8Presonus10PotControl12changeFramesEv",
+      "expected": [
+        1,
+        3,
+        1
+      ],
+      "executed_pcs": [
+        416276,
+        416280,
+        416284,
+        416288,
+        416292,
+        416296,
+        416300,
+        416304,
+        416308,
+        416312,
+        416316,
+        416320,
+        416324,
+        416328,
+        416332,
+        416380,
+        416384,
+        416388,
+        416392,
+        416396,
+        416400,
+        416404,
+        416408,
+        416412,
+        416416,
+        416420,
+        416424,
+        416428
+      ],
+      "boundary_trace": [
+        "getParameter",
+        "getNormalized",
+        "setFrame"
+      ]
+    },
+    {
+      "command": "change 1 0 8 1",
+      "target": "_ZN8Presonus10PotControl12changeFramesEv",
+      "expected": [
+        1,
+        7,
+        1
+      ],
+      "executed_pcs": [
+        416276,
+        416280,
+        416284,
+        416288,
+        416292,
+        416296,
+        416300,
+        416304,
+        416308,
+        416312,
+        416316,
+        416320,
+        416324,
+        416328,
+        416332,
+        416380,
+        416384,
+        416388,
+        416392,
+        416396,
+        416400,
+        416404,
+        416408,
+        416412,
+        416416,
+        416420,
+        416424,
+        416428
+      ],
+      "boundary_trace": [
+        "getParameter",
+        "getNormalized",
+        "setFrame"
+      ]
+    },
+    {
+      "command": "change 1 0 8 1.25",
+      "target": "_ZN8Presonus10PotControl12changeFramesEv",
+      "expected": [
+        1,
+        8,
+        1
+      ],
+      "executed_pcs": [
+        416276,
+        416280,
+        416284,
+        416288,
+        416292,
+        416296,
+        416300,
+        416304,
+        416308,
+        416312,
+        416316,
+        416320,
+        416324,
+        416328,
+        416332,
+        416380,
+        416384,
+        416388,
+        416392,
+        416396,
+        416400,
+        416404,
+        416408,
+        416412,
+        416416,
+        416420,
+        416424,
+        416428
+      ],
+      "boundary_trace": [
+        "getParameter",
+        "getNormalized",
+        "setFrame"
+      ]
+    },
+    {
+      "command": "change 1 4194304 0 -1",
+      "target": "_ZN8Presonus10PotControl12changeFramesEv",
+      "expected": [
+        1,
+        0,
+        1
+      ],
+      "executed_pcs": [
+        416276,
+        416280,
+        416284,
+        416288,
+        416292,
+        416296,
+        416300,
+        416304,
+        416308,
+        416312,
+        416316,
+        416320,
+        416324,
+        416328,
+        416332,
+        416336,
+        416340,
+        416344,
+        416348,
+        416352,
+        416356,
+        416360,
+        416364,
+        416368,
+        416372,
+        416376
+      ],
+      "boundary_trace": [
+        "getParameter",
+        "getNormalized",
+        "setFrame"
+      ]
+    },
+    {
+      "command": "change 1 4194304 0 0",
+      "target": "_ZN8Presonus10PotControl12changeFramesEv",
+      "expected": [
+        1,
+        0,
+        1
+      ],
+      "executed_pcs": [
+        416276,
+        416280,
+        416284,
+        416288,
+        416292,
+        416296,
+        416300,
+        416304,
+        416308,
+        416312,
+        416316,
+        416320,
+        416324,
+        416328,
+        416332,
+        416336,
+        416340,
+        416344,
+        416348,
+        416352,
+        416356,
+        416360,
+        416364,
+        416368,
+        416372,
+        416376
+      ],
+      "boundary_trace": [
+        "getParameter",
+        "getNormalized",
+        "setFrame"
+      ]
+    },
+    {
+      "command": "change 1 4194304 0 0.009999999",
+      "target": "_ZN8Presonus10PotControl12changeFramesEv",
+      "expected": [
+        1,
+        0,
+        1
+      ],
+      "executed_pcs": [
+        416276,
+        416280,
+        416284,
+        416288,
+        416292,
+        416296,
+        416300,
+        416304,
+        416308,
+        416312,
+        416316,
+        416320,
+        416324,
+        416328,
+        416332,
+        416336,
+        416340,
+        416344,
+        416348,
+        416352,
+        416356,
+        416360,
+        416364,
+        416368,
+        416372,
+        416376
+      ],
+      "boundary_trace": [
+        "getParameter",
+        "getNormalized",
+        "setFrame"
+      ]
+    },
+    {
+      "command": "change 1 4194304 0 0.01",
+      "target": "_ZN8Presonus10PotControl12changeFramesEv",
+      "expected": [
+        1,
+        0,
+        1
+      ],
+      "executed_pcs": [
+        416276,
+        416280,
+        416284,
+        416288,
+        416292,
+        416296,
+        416300,
+        416304,
+        416308,
+        416312,
+        416316,
+        416320,
+        416324,
+        416328,
+        416332,
+        416336,
+        416340,
+        416344,
+        416348,
+        416352,
+        416356,
+        416360,
+        416364,
+        416368,
+        416372,
+        416376
+      ],
+      "boundary_trace": [
+        "getParameter",
+        "getNormalized",
+        "setFrame"
+      ]
+    },
+    {
+      "command": "change 1 4194304 0 0.010000001",
+      "target": "_ZN8Presonus10PotControl12changeFramesEv",
+      "expected": [
+        1,
+        -1,
+        1
+      ],
+      "executed_pcs": [
+        416276,
+        416280,
+        416284,
+        416288,
+        416292,
+        416296,
+        416300,
+        416304,
+        416308,
+        416312,
+        416316,
+        416320,
+        416324,
+        416328,
+        416332,
+        416336,
+        416340,
+        416344,
+        416348,
+        416352,
+        416356,
+        416360,
+        416364,
+        416368,
+        416372,
+        416376
+      ],
+      "boundary_trace": [
+        "getParameter",
+        "getNormalized",
+        "setFrame"
+      ]
+    },
+    {
+      "command": "change 1 4194304 0 0.5",
+      "target": "_ZN8Presonus10PotControl12changeFramesEv",
+      "expected": [
+        1,
+        -1,
+        1
+      ],
+      "executed_pcs": [
+        416276,
+        416280,
+        416284,
+        416288,
+        416292,
+        416296,
+        416300,
+        416304,
+        416308,
+        416312,
+        416316,
+        416320,
+        416324,
+        416328,
+        416332,
+        416336,
+        416340,
+        416344,
+        416348,
+        416352,
+        416356,
+        416360,
+        416364,
+        416368,
+        416372,
+        416376
+      ],
+      "boundary_trace": [
+        "getParameter",
+        "getNormalized",
+        "setFrame"
+      ]
+    },
+    {
+      "command": "change 1 4194304 0 1",
+      "target": "_ZN8Presonus10PotControl12changeFramesEv",
+      "expected": [
+        1,
+        -1,
+        1
+      ],
+      "executed_pcs": [
+        416276,
+        416280,
+        416284,
+        416288,
+        416292,
+        416296,
+        416300,
+        416304,
+        416308,
+        416312,
+        416316,
+        416320,
+        416324,
+        416328,
+        416332,
+        416336,
+        416340,
+        416344,
+        416348,
+        416352,
+        416356,
+        416360,
+        416364,
+        416368,
+        416372,
+        416376
+      ],
+      "boundary_trace": [
+        "getParameter",
+        "getNormalized",
+        "setFrame"
+      ]
+    },
+    {
+      "command": "change 1 4194304 0 1.25",
+      "target": "_ZN8Presonus10PotControl12changeFramesEv",
+      "expected": [
+        1,
+        -1,
+        1
+      ],
+      "executed_pcs": [
+        416276,
+        416280,
+        416284,
+        416288,
+        416292,
+        416296,
+        416300,
+        416304,
+        416308,
+        416312,
+        416316,
+        416320,
+        416324,
+        416328,
+        416332,
+        416336,
+        416340,
+        416344,
+        416348,
+        416352,
+        416356,
+        416360,
+        416364,
+        416368,
+        416372,
+        416376
+      ],
+      "boundary_trace": [
+        "getParameter",
+        "getNormalized",
+        "setFrame"
+      ]
+    },
+    {
+      "command": "change 1 4194304 1 -1",
+      "target": "_ZN8Presonus10PotControl12changeFramesEv",
+      "expected": [
+        1,
+        0,
+        1
+      ],
+      "executed_pcs": [
+        416276,
+        416280,
+        416284,
+        416288,
+        416292,
+        416296,
+        416300,
+        416304,
+        416308,
+        416312,
+        416316,
+        416320,
+        416324,
+        416328,
+        416332,
+        416336,
+        416340,
+        416344,
+        416348,
+        416352,
+        416356,
+        416360,
+        416364,
+        416368,
+        416372,
+        416376
+      ],
+      "boundary_trace": [
+        "getParameter",
+        "getNormalized",
+        "setFrame"
+      ]
+    },
+    {
+      "command": "change 1 4194304 1 0",
+      "target": "_ZN8Presonus10PotControl12changeFramesEv",
+      "expected": [
+        1,
+        0,
+        1
+      ],
+      "executed_pcs": [
+        416276,
+        416280,
+        416284,
+        416288,
+        416292,
+        416296,
+        416300,
+        416304,
+        416308,
+        416312,
+        416316,
+        416320,
+        416324,
+        416328,
+        416332,
+        416336,
+        416340,
+        416344,
+        416348,
+        416352,
+        416356,
+        416360,
+        416364,
+        416368,
+        416372,
+        416376
+      ],
+      "boundary_trace": [
+        "getParameter",
+        "getNormalized",
+        "setFrame"
+      ]
+    },
+    {
+      "command": "change 1 4194304 1 0.009999999",
+      "target": "_ZN8Presonus10PotControl12changeFramesEv",
+      "expected": [
+        1,
+        0,
+        1
+      ],
+      "executed_pcs": [
+        416276,
+        416280,
+        416284,
+        416288,
+        416292,
+        416296,
+        416300,
+        416304,
+        416308,
+        416312,
+        416316,
+        416320,
+        416324,
+        416328,
+        416332,
+        416336,
+        416340,
+        416344,
+        416348,
+        416352,
+        416356,
+        416360,
+        416364,
+        416368,
+        416372,
+        416376
+      ],
+      "boundary_trace": [
+        "getParameter",
+        "getNormalized",
+        "setFrame"
+      ]
+    },
+    {
+      "command": "change 1 4194304 1 0.01",
+      "target": "_ZN8Presonus10PotControl12changeFramesEv",
+      "expected": [
+        1,
+        0,
+        1
+      ],
+      "executed_pcs": [
+        416276,
+        416280,
+        416284,
+        416288,
+        416292,
+        416296,
+        416300,
+        416304,
+        416308,
+        416312,
+        416316,
+        416320,
+        416324,
+        416328,
+        416332,
+        416336,
+        416340,
+        416344,
+        416348,
+        416352,
+        416356,
+        416360,
+        416364,
+        416368,
+        416372,
+        416376
+      ],
+      "boundary_trace": [
+        "getParameter",
+        "getNormalized",
+        "setFrame"
+      ]
+    },
+    {
+      "command": "change 1 4194304 1 0.010000001",
+      "target": "_ZN8Presonus10PotControl12changeFramesEv",
+      "expected": [
+        1,
+        0,
+        1
+      ],
+      "executed_pcs": [
+        416276,
+        416280,
+        416284,
+        416288,
+        416292,
+        416296,
+        416300,
+        416304,
+        416308,
+        416312,
+        416316,
+        416320,
+        416324,
+        416328,
+        416332,
+        416336,
+        416340,
+        416344,
+        416348,
+        416352,
+        416356,
+        416360,
+        416364,
+        416368,
+        416372,
+        416376
+      ],
+      "boundary_trace": [
+        "getParameter",
+        "getNormalized",
+        "setFrame"
+      ]
+    },
+    {
+      "command": "change 1 4194304 1 0.5",
+      "target": "_ZN8Presonus10PotControl12changeFramesEv",
+      "expected": [
+        1,
+        0,
+        1
+      ],
+      "executed_pcs": [
+        416276,
+        416280,
+        416284,
+        416288,
+        416292,
+        416296,
+        416300,
+        416304,
+        416308,
+        416312,
+        416316,
+        416320,
+        416324,
+        416328,
+        416332,
+        416336,
+        416340,
+        416344,
+        416348,
+        416352,
+        416356,
+        416360,
+        416364,
+        416368,
+        416372,
+        416376
+      ],
+      "boundary_trace": [
+        "getParameter",
+        "getNormalized",
+        "setFrame"
+      ]
+    },
+    {
+      "command": "change 1 4194304 1 1",
+      "target": "_ZN8Presonus10PotControl12changeFramesEv",
+      "expected": [
+        1,
+        0,
+        1
+      ],
+      "executed_pcs": [
+        416276,
+        416280,
+        416284,
+        416288,
+        416292,
+        416296,
+        416300,
+        416304,
+        416308,
+        416312,
+        416316,
+        416320,
+        416324,
+        416328,
+        416332,
+        416336,
+        416340,
+        416344,
+        416348,
+        416352,
+        416356,
+        416360,
+        416364,
+        416368,
+        416372,
+        416376
+      ],
+      "boundary_trace": [
+        "getParameter",
+        "getNormalized",
+        "setFrame"
+      ]
+    },
+    {
+      "command": "change 1 4194304 1 1.25",
+      "target": "_ZN8Presonus10PotControl12changeFramesEv",
+      "expected": [
+        1,
+        0,
+        1
+      ],
+      "executed_pcs": [
+        416276,
+        416280,
+        416284,
+        416288,
+        416292,
+        416296,
+        416300,
+        416304,
+        416308,
+        416312,
+        416316,
+        416320,
+        416324,
+        416328,
+        416332,
+        416336,
+        416340,
+        416344,
+        416348,
+        416352,
+        416356,
+        416360,
+        416364,
+        416368,
+        416372,
+        416376
+      ],
+      "boundary_trace": [
+        "getParameter",
+        "getNormalized",
+        "setFrame"
+      ]
+    },
+    {
+      "command": "change 1 4194304 2 -1",
+      "target": "_ZN8Presonus10PotControl12changeFramesEv",
+      "expected": [
+        1,
+        0,
+        1
+      ],
+      "executed_pcs": [
+        416276,
+        416280,
+        416284,
+        416288,
+        416292,
+        416296,
+        416300,
+        416304,
+        416308,
+        416312,
+        416316,
+        416320,
+        416324,
+        416328,
+        416332,
+        416336,
+        416340,
+        416344,
+        416348,
+        416352,
+        416356,
+        416360,
+        416364,
+        416368,
+        416372,
+        416376
+      ],
+      "boundary_trace": [
+        "getParameter",
+        "getNormalized",
+        "setFrame"
+      ]
+    },
+    {
+      "command": "change 1 4194304 2 0",
+      "target": "_ZN8Presonus10PotControl12changeFramesEv",
+      "expected": [
+        1,
+        0,
+        1
+      ],
+      "executed_pcs": [
+        416276,
+        416280,
+        416284,
+        416288,
+        416292,
+        416296,
+        416300,
+        416304,
+        416308,
+        416312,
+        416316,
+        416320,
+        416324,
+        416328,
+        416332,
+        416336,
+        416340,
+        416344,
+        416348,
+        416352,
+        416356,
+        416360,
+        416364,
+        416368,
+        416372,
+        416376
+      ],
+      "boundary_trace": [
+        "getParameter",
+        "getNormalized",
+        "setFrame"
+      ]
+    },
+    {
+      "command": "change 1 4194304 2 0.009999999",
+      "target": "_ZN8Presonus10PotControl12changeFramesEv",
+      "expected": [
+        1,
+        0,
+        1
+      ],
+      "executed_pcs": [
+        416276,
+        416280,
+        416284,
+        416288,
+        416292,
+        416296,
+        416300,
+        416304,
+        416308,
+        416312,
+        416316,
+        416320,
+        416324,
+        416328,
+        416332,
+        416336,
+        416340,
+        416344,
+        416348,
+        416352,
+        416356,
+        416360,
+        416364,
+        416368,
+        416372,
+        416376
+      ],
+      "boundary_trace": [
+        "getParameter",
+        "getNormalized",
+        "setFrame"
+      ]
+    },
+    {
+      "command": "change 1 4194304 2 0.01",
+      "target": "_ZN8Presonus10PotControl12changeFramesEv",
+      "expected": [
+        1,
+        0,
+        1
+      ],
+      "executed_pcs": [
+        416276,
+        416280,
+        416284,
+        416288,
+        416292,
+        416296,
+        416300,
+        416304,
+        416308,
+        416312,
+        416316,
+        416320,
+        416324,
+        416328,
+        416332,
+        416336,
+        416340,
+        416344,
+        416348,
+        416352,
+        416356,
+        416360,
+        416364,
+        416368,
+        416372,
+        416376
+      ],
+      "boundary_trace": [
+        "getParameter",
+        "getNormalized",
+        "setFrame"
+      ]
+    },
+    {
+      "command": "change 1 4194304 2 0.010000001",
+      "target": "_ZN8Presonus10PotControl12changeFramesEv",
+      "expected": [
+        1,
+        1,
+        1
+      ],
+      "executed_pcs": [
+        416276,
+        416280,
+        416284,
+        416288,
+        416292,
+        416296,
+        416300,
+        416304,
+        416308,
+        416312,
+        416316,
+        416320,
+        416324,
+        416328,
+        416332,
+        416336,
+        416340,
+        416344,
+        416348,
+        416352,
+        416356,
+        416360,
+        416364,
+        416368,
+        416372,
+        416376
+      ],
+      "boundary_trace": [
+        "getParameter",
+        "getNormalized",
+        "setFrame"
+      ]
+    },
+    {
+      "command": "change 1 4194304 2 0.5",
+      "target": "_ZN8Presonus10PotControl12changeFramesEv",
+      "expected": [
+        1,
+        1,
+        1
+      ],
+      "executed_pcs": [
+        416276,
+        416280,
+        416284,
+        416288,
+        416292,
+        416296,
+        416300,
+        416304,
+        416308,
+        416312,
+        416316,
+        416320,
+        416324,
+        416328,
+        416332,
+        416336,
+        416340,
+        416344,
+        416348,
+        416352,
+        416356,
+        416360,
+        416364,
+        416368,
+        416372,
+        416376
+      ],
+      "boundary_trace": [
+        "getParameter",
+        "getNormalized",
+        "setFrame"
+      ]
+    },
+    {
+      "command": "change 1 4194304 2 1",
+      "target": "_ZN8Presonus10PotControl12changeFramesEv",
+      "expected": [
+        1,
+        1,
+        1
+      ],
+      "executed_pcs": [
+        416276,
+        416280,
+        416284,
+        416288,
+        416292,
+        416296,
+        416300,
+        416304,
+        416308,
+        416312,
+        416316,
+        416320,
+        416324,
+        416328,
+        416332,
+        416336,
+        416340,
+        416344,
+        416348,
+        416352,
+        416356,
+        416360,
+        416364,
+        416368,
+        416372,
+        416376
+      ],
+      "boundary_trace": [
+        "getParameter",
+        "getNormalized",
+        "setFrame"
+      ]
+    },
+    {
+      "command": "change 1 4194304 2 1.25",
+      "target": "_ZN8Presonus10PotControl12changeFramesEv",
+      "expected": [
+        1,
+        1,
+        1
+      ],
+      "executed_pcs": [
+        416276,
+        416280,
+        416284,
+        416288,
+        416292,
+        416296,
+        416300,
+        416304,
+        416308,
+        416312,
+        416316,
+        416320,
+        416324,
+        416328,
+        416332,
+        416336,
+        416340,
+        416344,
+        416348,
+        416352,
+        416356,
+        416360,
+        416364,
+        416368,
+        416372,
+        416376
+      ],
+      "boundary_trace": [
+        "getParameter",
+        "getNormalized",
+        "setFrame"
+      ]
+    },
+    {
+      "command": "change 1 4194304 4 -1",
+      "target": "_ZN8Presonus10PotControl12changeFramesEv",
+      "expected": [
+        1,
+        0,
+        1
+      ],
+      "executed_pcs": [
+        416276,
+        416280,
+        416284,
+        416288,
+        416292,
+        416296,
+        416300,
+        416304,
+        416308,
+        416312,
+        416316,
+        416320,
+        416324,
+        416328,
+        416332,
+        416336,
+        416340,
+        416344,
+        416348,
+        416352,
+        416356,
+        416360,
+        416364,
+        416368,
+        416372,
+        416376
+      ],
+      "boundary_trace": [
+        "getParameter",
+        "getNormalized",
+        "setFrame"
+      ]
+    },
+    {
+      "command": "change 1 4194304 4 0",
+      "target": "_ZN8Presonus10PotControl12changeFramesEv",
+      "expected": [
+        1,
+        0,
+        1
+      ],
+      "executed_pcs": [
+        416276,
+        416280,
+        416284,
+        416288,
+        416292,
+        416296,
+        416300,
+        416304,
+        416308,
+        416312,
+        416316,
+        416320,
+        416324,
+        416328,
+        416332,
+        416336,
+        416340,
+        416344,
+        416348,
+        416352,
+        416356,
+        416360,
+        416364,
+        416368,
+        416372,
+        416376
+      ],
+      "boundary_trace": [
+        "getParameter",
+        "getNormalized",
+        "setFrame"
+      ]
+    },
+    {
+      "command": "change 1 4194304 4 0.009999999",
+      "target": "_ZN8Presonus10PotControl12changeFramesEv",
+      "expected": [
+        1,
+        0,
+        1
+      ],
+      "executed_pcs": [
+        416276,
+        416280,
+        416284,
+        416288,
+        416292,
+        416296,
+        416300,
+        416304,
+        416308,
+        416312,
+        416316,
+        416320,
+        416324,
+        416328,
+        416332,
+        416336,
+        416340,
+        416344,
+        416348,
+        416352,
+        416356,
+        416360,
+        416364,
+        416368,
+        416372,
+        416376
+      ],
+      "boundary_trace": [
+        "getParameter",
+        "getNormalized",
+        "setFrame"
+      ]
+    },
+    {
+      "command": "change 1 4194304 4 0.01",
+      "target": "_ZN8Presonus10PotControl12changeFramesEv",
+      "expected": [
+        1,
+        0,
+        1
+      ],
+      "executed_pcs": [
+        416276,
+        416280,
+        416284,
+        416288,
+        416292,
+        416296,
+        416300,
+        416304,
+        416308,
+        416312,
+        416316,
+        416320,
+        416324,
+        416328,
+        416332,
+        416336,
+        416340,
+        416344,
+        416348,
+        416352,
+        416356,
+        416360,
+        416364,
+        416368,
+        416372,
+        416376
+      ],
+      "boundary_trace": [
+        "getParameter",
+        "getNormalized",
+        "setFrame"
+      ]
+    },
+    {
+      "command": "change 1 4194304 4 0.010000001",
+      "target": "_ZN8Presonus10PotControl12changeFramesEv",
+      "expected": [
+        1,
+        3,
+        1
+      ],
+      "executed_pcs": [
+        416276,
+        416280,
+        416284,
+        416288,
+        416292,
+        416296,
+        416300,
+        416304,
+        416308,
+        416312,
+        416316,
+        416320,
+        416324,
+        416328,
+        416332,
+        416336,
+        416340,
+        416344,
+        416348,
+        416352,
+        416356,
+        416360,
+        416364,
+        416368,
+        416372,
+        416376
+      ],
+      "boundary_trace": [
+        "getParameter",
+        "getNormalized",
+        "setFrame"
+      ]
+    },
+    {
+      "command": "change 1 4194304 4 0.5",
+      "target": "_ZN8Presonus10PotControl12changeFramesEv",
+      "expected": [
+        1,
+        3,
+        1
+      ],
+      "executed_pcs": [
+        416276,
+        416280,
+        416284,
+        416288,
+        416292,
+        416296,
+        416300,
+        416304,
+        416308,
+        416312,
+        416316,
+        416320,
+        416324,
+        416328,
+        416332,
+        416336,
+        416340,
+        416344,
+        416348,
+        416352,
+        416356,
+        416360,
+        416364,
+        416368,
+        416372,
+        416376
+      ],
+      "boundary_trace": [
+        "getParameter",
+        "getNormalized",
+        "setFrame"
+      ]
+    },
+    {
+      "command": "change 1 4194304 4 1",
+      "target": "_ZN8Presonus10PotControl12changeFramesEv",
+      "expected": [
+        1,
+        3,
+        1
+      ],
+      "executed_pcs": [
+        416276,
+        416280,
+        416284,
+        416288,
+        416292,
+        416296,
+        416300,
+        416304,
+        416308,
+        416312,
+        416316,
+        416320,
+        416324,
+        416328,
+        416332,
+        416336,
+        416340,
+        416344,
+        416348,
+        416352,
+        416356,
+        416360,
+        416364,
+        416368,
+        416372,
+        416376
+      ],
+      "boundary_trace": [
+        "getParameter",
+        "getNormalized",
+        "setFrame"
+      ]
+    },
+    {
+      "command": "change 1 4194304 4 1.25",
+      "target": "_ZN8Presonus10PotControl12changeFramesEv",
+      "expected": [
+        1,
+        3,
+        1
+      ],
+      "executed_pcs": [
+        416276,
+        416280,
+        416284,
+        416288,
+        416292,
+        416296,
+        416300,
+        416304,
+        416308,
+        416312,
+        416316,
+        416320,
+        416324,
+        416328,
+        416332,
+        416336,
+        416340,
+        416344,
+        416348,
+        416352,
+        416356,
+        416360,
+        416364,
+        416368,
+        416372,
+        416376
+      ],
+      "boundary_trace": [
+        "getParameter",
+        "getNormalized",
+        "setFrame"
+      ]
+    },
+    {
+      "command": "change 1 4194304 8 -1",
+      "target": "_ZN8Presonus10PotControl12changeFramesEv",
+      "expected": [
+        1,
+        0,
+        1
+      ],
+      "executed_pcs": [
+        416276,
+        416280,
+        416284,
+        416288,
+        416292,
+        416296,
+        416300,
+        416304,
+        416308,
+        416312,
+        416316,
+        416320,
+        416324,
+        416328,
+        416332,
+        416336,
+        416340,
+        416344,
+        416348,
+        416352,
+        416356,
+        416360,
+        416364,
+        416368,
+        416372,
+        416376
+      ],
+      "boundary_trace": [
+        "getParameter",
+        "getNormalized",
+        "setFrame"
+      ]
+    },
+    {
+      "command": "change 1 4194304 8 0",
+      "target": "_ZN8Presonus10PotControl12changeFramesEv",
+      "expected": [
+        1,
+        0,
+        1
+      ],
+      "executed_pcs": [
+        416276,
+        416280,
+        416284,
+        416288,
+        416292,
+        416296,
+        416300,
+        416304,
+        416308,
+        416312,
+        416316,
+        416320,
+        416324,
+        416328,
+        416332,
+        416336,
+        416340,
+        416344,
+        416348,
+        416352,
+        416356,
+        416360,
+        416364,
+        416368,
+        416372,
+        416376
+      ],
+      "boundary_trace": [
+        "getParameter",
+        "getNormalized",
+        "setFrame"
+      ]
+    },
+    {
+      "command": "change 1 4194304 8 0.009999999",
+      "target": "_ZN8Presonus10PotControl12changeFramesEv",
+      "expected": [
+        1,
+        0,
+        1
+      ],
+      "executed_pcs": [
+        416276,
+        416280,
+        416284,
+        416288,
+        416292,
+        416296,
+        416300,
+        416304,
+        416308,
+        416312,
+        416316,
+        416320,
+        416324,
+        416328,
+        416332,
+        416336,
+        416340,
+        416344,
+        416348,
+        416352,
+        416356,
+        416360,
+        416364,
+        416368,
+        416372,
+        416376
+      ],
+      "boundary_trace": [
+        "getParameter",
+        "getNormalized",
+        "setFrame"
+      ]
+    },
+    {
+      "command": "change 1 4194304 8 0.01",
+      "target": "_ZN8Presonus10PotControl12changeFramesEv",
+      "expected": [
+        1,
+        0,
+        1
+      ],
+      "executed_pcs": [
+        416276,
+        416280,
+        416284,
+        416288,
+        416292,
+        416296,
+        416300,
+        416304,
+        416308,
+        416312,
+        416316,
+        416320,
+        416324,
+        416328,
+        416332,
+        416336,
+        416340,
+        416344,
+        416348,
+        416352,
+        416356,
+        416360,
+        416364,
+        416368,
+        416372,
+        416376
+      ],
+      "boundary_trace": [
+        "getParameter",
+        "getNormalized",
+        "setFrame"
+      ]
+    },
+    {
+      "command": "change 1 4194304 8 0.010000001",
+      "target": "_ZN8Presonus10PotControl12changeFramesEv",
+      "expected": [
+        1,
+        7,
+        1
+      ],
+      "executed_pcs": [
+        416276,
+        416280,
+        416284,
+        416288,
+        416292,
+        416296,
+        416300,
+        416304,
+        416308,
+        416312,
+        416316,
+        416320,
+        416324,
+        416328,
+        416332,
+        416336,
+        416340,
+        416344,
+        416348,
+        416352,
+        416356,
+        416360,
+        416364,
+        416368,
+        416372,
+        416376
+      ],
+      "boundary_trace": [
+        "getParameter",
+        "getNormalized",
+        "setFrame"
+      ]
+    },
+    {
+      "command": "change 1 4194304 8 0.5",
+      "target": "_ZN8Presonus10PotControl12changeFramesEv",
+      "expected": [
+        1,
+        7,
+        1
+      ],
+      "executed_pcs": [
+        416276,
+        416280,
+        416284,
+        416288,
+        416292,
+        416296,
+        416300,
+        416304,
+        416308,
+        416312,
+        416316,
+        416320,
+        416324,
+        416328,
+        416332,
+        416336,
+        416340,
+        416344,
+        416348,
+        416352,
+        416356,
+        416360,
+        416364,
+        416368,
+        416372,
+        416376
+      ],
+      "boundary_trace": [
+        "getParameter",
+        "getNormalized",
+        "setFrame"
+      ]
+    },
+    {
+      "command": "change 1 4194304 8 1",
+      "target": "_ZN8Presonus10PotControl12changeFramesEv",
+      "expected": [
+        1,
+        7,
+        1
+      ],
+      "executed_pcs": [
+        416276,
+        416280,
+        416284,
+        416288,
+        416292,
+        416296,
+        416300,
+        416304,
+        416308,
+        416312,
+        416316,
+        416320,
+        416324,
+        416328,
+        416332,
+        416336,
+        416340,
+        416344,
+        416348,
+        416352,
+        416356,
+        416360,
+        416364,
+        416368,
+        416372,
+        416376
+      ],
+      "boundary_trace": [
+        "getParameter",
+        "getNormalized",
+        "setFrame"
+      ]
+    },
+    {
+      "command": "change 1 4194304 8 1.25",
+      "target": "_ZN8Presonus10PotControl12changeFramesEv",
+      "expected": [
+        1,
+        7,
+        1
+      ],
+      "executed_pcs": [
+        416276,
+        416280,
+        416284,
+        416288,
+        416292,
+        416296,
+        416300,
+        416304,
+        416308,
+        416312,
+        416316,
+        416320,
+        416324,
+        416328,
+        416332,
+        416336,
+        416340,
+        416344,
+        416348,
+        416352,
+        416356,
+        416360,
+        416364,
+        416368,
+        416372,
+        416376
+      ],
+      "boundary_trace": [
+        "getParameter",
+        "getNormalized",
+        "setFrame"
+      ]
+    },
+    {
+      "command": "destroy 0 0",
+      "target": "_ZN8Presonus10PotControlD0Ev",
+      "expected": [
+        1,
+        1,
+        0,
+        0,
+        0
+      ],
+      "executed_pcs": [
+        433132,
+        433136,
+        433140,
+        433144,
+        433148,
+        433152,
+        433156,
+        433160,
+        433164,
+        433168,
+        433172,
+        433176,
+        433180,
+        433184,
+        433188,
+        433192,
+        433196,
+        433200,
+        433204,
+        433208,
+        433212,
+        433216,
+        433220,
+        433224,
+        433228,
+        433232,
+        433236,
+        433240,
+        433244,
+        433248,
+        433252,
+        433256,
+        433260,
+        433264,
+        433268,
+        433272,
+        433276,
+        433280
+      ],
+      "boundary_trace": [
+        "ControlD2_boundary_after_release",
+        "operator_delete_boundary"
+      ]
+    },
+    {
+      "command": "destroy 0 1",
+      "target": "_ZN8Presonus10PotControlD0Ev",
+      "expected": [
+        1,
+        1,
+        0,
+        0,
+        0
+      ],
+      "executed_pcs": [
+        433132,
+        433136,
+        433140,
+        433144,
+        433148,
+        433152,
+        433156,
+        433160,
+        433164,
+        433168,
+        433172,
+        433176,
+        433180,
+        433184,
+        433188,
+        433192,
+        433196,
+        433200,
+        433204,
+        433208,
+        433212,
+        433216,
+        433220,
+        433224,
+        433228,
+        433232,
+        433236,
+        433240,
+        433244,
+        433248,
+        433252,
+        433256,
+        433260,
+        433264,
+        433268,
+        433272,
+        433276,
+        433280
+      ],
+      "boundary_trace": [
+        "ControlD2_boundary_after_release",
+        "operator_delete_boundary"
+      ]
+    },
+    {
+      "command": "destroy 0 2",
+      "target": "_ZN8Presonus10PotControlD0Ev",
+      "expected": [
+        1,
+        1,
+        0,
+        0,
+        0
+      ],
+      "executed_pcs": [
+        433132,
+        433136,
+        433140,
+        433144,
+        433148,
+        433152,
+        433156,
+        433160,
+        433164,
+        433168,
+        433172,
+        433176,
+        433180,
+        433184,
+        433188,
+        433192,
+        433196,
+        433200,
+        433204,
+        433208,
+        433212,
+        433216,
+        433220,
+        433224,
+        433228,
+        433232,
+        433236,
+        433240,
+        433244,
+        433248,
+        433252,
+        433256,
+        433260,
+        433264,
+        433268,
+        433272,
+        433276,
+        433280
+      ],
+      "boundary_trace": [
+        "ControlD2_boundary_after_release",
+        "operator_delete_boundary"
+      ]
+    },
+    {
+      "command": "destroy 1 0",
+      "target": "_ZN8Presonus10PotControlD1Ev",
+      "expected": [
+        0,
+        1,
+        0,
+        0,
+        0
+      ],
+      "executed_pcs": [
+        433288,
+        433292,
+        433296,
+        433300,
+        433304,
+        433308,
+        433312,
+        433316,
+        433320,
+        433324,
+        433328,
+        433332,
+        433336,
+        433340,
+        433344,
+        433348,
+        433352,
+        433356,
+        433360,
+        433364,
+        433368,
+        433372,
+        433376,
+        433380,
+        433384,
+        433388,
+        433392,
+        433396,
+        433400,
+        433404,
+        433408,
+        433412,
+        433416,
+        433420,
+        433424,
+        433428
+      ],
+      "boundary_trace": [
+        "ControlD2_boundary_after_release"
+      ]
+    },
+    {
+      "command": "destroy 1 1",
+      "target": "_ZN8Presonus10PotControlD1Ev",
+      "expected": [
+        0,
+        1,
+        0,
+        0,
+        0
+      ],
+      "executed_pcs": [
+        433288,
+        433292,
+        433296,
+        433300,
+        433304,
+        433308,
+        433312,
+        433316,
+        433320,
+        433324,
+        433328,
+        433332,
+        433336,
+        433340,
+        433344,
+        433348,
+        433352,
+        433356,
+        433360,
+        433364,
+        433368,
+        433372,
+        433376,
+        433380,
+        433384,
+        433388,
+        433392,
+        433396,
+        433400,
+        433404,
+        433408,
+        433412,
+        433416,
+        433420,
+        433424,
+        433428
+      ],
+      "boundary_trace": [
+        "ControlD2_boundary_after_release"
+      ]
+    },
+    {
+      "command": "destroy 1 2",
+      "target": "_ZN8Presonus10PotControlD1Ev",
+      "expected": [
+        0,
+        1,
+        0,
+        0,
+        0
+      ],
+      "executed_pcs": [
+        433288,
+        433292,
+        433296,
+        433300,
+        433304,
+        433308,
+        433312,
+        433316,
+        433320,
+        433324,
+        433328,
+        433332,
+        433336,
+        433340,
+        433344,
+        433348,
+        433352,
+        433356,
+        433360,
+        433364,
+        433368,
+        433372,
+        433376,
+        433380,
+        433384,
+        433388,
+        433392,
+        433396,
+        433400,
+        433404,
+        433408,
+        433412,
+        433416,
+        433420,
+        433424,
+        433428
+      ],
+      "boundary_trace": [
+        "ControlD2_boundary_after_release"
+      ]
+    },
+    {
+      "command": "destroy 2 0",
+      "target": "_ZN8Presonus10PotControlD2Ev",
+      "expected": [
+        0,
+        1,
+        0,
+        0,
+        0
+      ],
+      "executed_pcs": [
+        433436,
+        433440,
+        433444,
+        433448,
+        433452,
+        433456,
+        433460,
+        433464,
+        433468,
+        433472,
+        433476,
+        433480,
+        433484,
+        433488,
+        433492,
+        433496,
+        433500,
+        433504,
+        433508,
+        433512,
+        433516,
+        433520,
+        433524,
+        433528,
+        433532,
+        433536,
+        433540,
+        433544,
+        433548,
+        433552,
+        433556,
+        433560,
+        433564,
+        433568,
+        433572,
+        433576
+      ],
+      "boundary_trace": [
+        "ControlD2_boundary_after_release"
+      ]
+    },
+    {
+      "command": "destroy 2 1",
+      "target": "_ZN8Presonus10PotControlD2Ev",
+      "expected": [
+        0,
+        1,
+        0,
+        0,
+        0
+      ],
+      "executed_pcs": [
+        433436,
+        433440,
+        433444,
+        433448,
+        433452,
+        433456,
+        433460,
+        433464,
+        433468,
+        433472,
+        433476,
+        433480,
+        433484,
+        433488,
+        433492,
+        433496,
+        433500,
+        433504,
+        433508,
+        433512,
+        433516,
+        433520,
+        433524,
+        433528,
+        433532,
+        433536,
+        433540,
+        433544,
+        433548,
+        433552,
+        433556,
+        433560,
+        433564,
+        433568,
+        433572,
+        433576
+      ],
+      "boundary_trace": [
+        "ControlD2_boundary_after_release"
+      ]
+    },
+    {
+      "command": "destroy 2 2",
+      "target": "_ZN8Presonus10PotControlD2Ev",
+      "expected": [
+        0,
+        1,
+        0,
+        0,
+        0
+      ],
+      "executed_pcs": [
+        433436,
+        433440,
+        433444,
+        433448,
+        433452,
+        433456,
+        433460,
+        433464,
+        433468,
+        433472,
+        433476,
+        433480,
+        433484,
+        433488,
+        433492,
+        433496,
+        433500,
+        433504,
+        433508,
+        433512,
+        433516,
+        433520,
+        433524,
+        433528,
+        433532,
+        433536,
+        433540,
+        433544,
+        433548,
+        433552,
+        433556,
+        433560,
+        433564,
+        433568,
+        433572,
+        433576
+      ],
+      "boundary_trace": [
+        "ControlD2_boundary_after_release"
+      ]
+    }
+  ],
+  "limitations": [
+    "App instructions only; all Core boundaries intercepted, math helpers modeled for bounded finite binary32 inputs.",
+    "Constructor base options 0 is pinned CCL provider adaptation, not recovered original base behavior.",
+    "Destructor oracle verifies release before base and D0 delete boundary; actual C++ provider/deallocator observation is separate."
+  ]
+}

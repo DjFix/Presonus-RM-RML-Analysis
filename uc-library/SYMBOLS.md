@@ -66,10 +66,12 @@ Core — все записи библиотечной политики, вклю
 
 | Исходники | Определение в сборке | Следующий шаг | ELF-идентичностей | Имен с этой отметкой |
 |---|---|---|---:|---:|
+| source_files_observed | definition_observed | extend_validation | 22 | 22 |
 | unknown | not_observed_in_checked_archives | inspect_implementation_presence | 4718 | 3116 |
 | candidate_source_observed | not_observed_in_checked_archives | integrate_candidate | 247 | 145 |
 | unknown | not_observed_in_checked_archives | refresh_historical_evidence | 4 | 4 |
-| source_files_observed | definition_observed | review_existing | 406 | 309 |
+| source_files_observed | definition_observed | repair_existing_implementation | 3 | 3 |
+| source_files_observed | definition_observed | review_existing | 381 | 284 |
 
 Только непринятые прикладные символы. Это наблюдения наличия, а не семантическая приёмка. Перед исполнением проверяются хеши, дата наблюдения и текущий владелец. unknown не означает отсутствие кода. Имена в разных строках могут пересекаться по ELF.
 
