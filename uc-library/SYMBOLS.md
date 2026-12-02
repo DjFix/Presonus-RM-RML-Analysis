@@ -62,6 +62,17 @@ Core — все записи библиотечной политики, вклю
 
 Это детализация pending, не дополнительный объём. Одно имя может иметь разные отметки в разных ELF. return_type_unresolved означает недостаток доступных доказательств исходного возвращаемого типа; прочие ограничения сохраняются.
 
+### Наличие реализации и следующий шаг (SQLite)
+
+| Исходники | Определение в сборке | Следующий шаг | ELF-идентичностей | Имен с этой отметкой |
+|---|---|---|---:|---:|
+| unknown | not_observed_in_checked_archives | inspect_implementation_presence | 4718 | 3116 |
+| candidate_source_observed | not_observed_in_checked_archives | integrate_candidate | 247 | 145 |
+| unknown | not_observed_in_checked_archives | refresh_historical_evidence | 4 | 4 |
+| source_files_observed | definition_observed | review_existing | 406 | 309 |
+
+Только непринятые прикладные символы. Это наблюдения наличия, а не семантическая приёмка. Перед исполнением проверяются хеши, дата наблюдения и текущий владелец. unknown не означает отсутствие кода. Имена в разных строках могут пересекаться по ELF.
+
 Detailed original-range evidence: [CS18AI functions](tracking/client-functions.md), [RM/RML functions](tracking/server-functions.md), [CS18AI data](tracking/client-data.md), [RM/RML data](tracking/server-data.md).
 
 ## Partial portable C++ evidence

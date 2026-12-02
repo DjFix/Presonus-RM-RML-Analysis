@@ -142,3 +142,31 @@ class DeclarationAssessment(Base):
     portable_return = Column(Text, nullable=False)
     evidence_json = Column(Text, nullable=False)
     assessed_at = Column(Text, nullable=False)
+
+
+class ImplementationRun(Base):
+    __tablename__ = 'implementation_runs'
+    id = Column(Text, primary_key=True)
+    observed_at = Column(Text, nullable=False)
+    report_path = Column(Text, nullable=False)
+    report_sha256 = Column(Text, nullable=False)
+    coverage_json = Column(Text, nullable=False)
+
+
+class ImplementationObservation(Base):
+    __tablename__ = 'implementation_observations'
+    run_id = Column(Text, ForeignKey('implementation_runs.id'), primary_key=True)
+    elf = Column(Text, primary_key=True)
+    mangled = Column(Text, primary_key=True)
+    source_presence = Column(Text, nullable=False)
+    build_presence = Column(Text, nullable=False)
+    next_action = Column(Text, nullable=False)
+    reason = Column(Text, nullable=False)
+    evidence_json = Column(Text, nullable=False)
+
+
+class ImplementationBinding(Base):
+    __tablename__ = 'implementation_bindings'
+    run_id = Column(Text, ForeignKey('implementation_runs.id'), primary_key=True)
+    path = Column(Text, primary_key=True)
+    sha256 = Column(Text, nullable=False)

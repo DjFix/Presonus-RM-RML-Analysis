@@ -920,3 +920,20 @@ or context compaction, together with the publisher polling cadence above.
   change. Do not repeat reconstruction of its accepted implementation merely
   because the exact historical return type is unavailable. Generate counts with
   the canonical SQL statistics reporter, including its declaration breakdown.
+
+## Implementation presence is separate from admission — 2026-12-02
+
+- Query `symbol_implementation_status` in operational SQLite for source/build
+  observations, admission, declaration status, next action, observation time and
+  current owner. Import fresh audits through `tools/registry/implementation_presence.py`;
+  its Alembic 0005 tables retain append-only observations and exact file hashes.
+- `unknown` is not absence of implementation. `definition_observed` and
+  `candidate_source_observed` are not behavior or ABI validation. Check bound
+  evidence freshness and existing live ownership before executing the next action.
+  Existing implementations go to review/integration, never repeated reconstruction
+  merely because they have no readiness record. Preserve older observations as
+  history when a new audit supersedes them.
+- Report new production code, existing-code acceptance and parked blockers
+  separately. Generate the implementation queue breakdown through the canonical
+  SQLite statistics reporter. Do not treat unknown or stale observations as proof
+  that a function must be written, or as permission to release an owned claim.

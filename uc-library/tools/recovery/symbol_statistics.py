@@ -241,6 +241,13 @@ def markdown(report):
         for row in report['declaration_statuses']:
             lines.append(f"| {row['declaration_status']} | {row['identities']} | {row['names']} |")
         lines += ['', 'Это детализация pending, не дополнительный объём. Одно имя может иметь разные отметки в разных ELF. return_type_unresolved означает недостаток доступных доказательств исходного возвращаемого типа; прочие ограничения сохраняются.']
+    if 'implementation_queue' in report:
+        lines += ['', '## Наличие реализации и следующий шаг (SQLite)', '',
+                  '| Исходники | Определение в сборке | Следующий шаг | ELF-идентичностей | Имен с этой отметкой |',
+                  '|---|---|---|---:|---:|']
+        for row in report['implementation_queue']:
+            lines.append(f"| {row['source_presence']} | {row['build_presence']} | {row['next_action']} | {row['identities']} | {row['names']} |")
+        lines += ['', 'Только непринятые прикладные символы. Это наблюдения наличия, а не семантическая приёмка. Перед исполнением проверяются хеши, дата наблюдения и текущий владелец. unknown не означает отсутствие кода. Имена в разных строках могут пересекаться по ELF.']
     return '\n'.join(lines) + '\n'
 
 
@@ -249,6 +256,8 @@ def build_report(database):
     result = aggregate(rows, vendors)
     from declaration_status import summary
     result['declaration_statuses'] = summary(database)
+    from implementation_presence import summary as implementation_summary
+    result['implementation_queue'] = implementation_summary(database)
     result.update(observed_utc=datetime.datetime.now(datetime.timezone.utc).isoformat(),
                   registry=str(database), provider_provenance=provenance,
                   freshness_checked=False,

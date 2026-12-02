@@ -378,3 +378,36 @@ pending methods share one cause. The input schema is the reviewed
 Without `--audit`, the operator reports the current SQL status counts.
 `symbol_statistics.py report --update-symbols` includes these counts as a
 breakdown within pending, never as additional reconstructed symbols.
+
+## Implementation presence and queue (revision 0005)
+
+`symbol_implementation_status` exposes independent `source_presence`,
+`build_presence`, `admission_status`, `declaration_status`, `next_action`,
+`observed_at`, and current task ownership for every catalogued ELF function.
+`unknown` is not proof of missing source. Names found in archives establish
+compiled definitions, not behavioral equivalence or readiness. A source mapping
+by archive-member basename remains a candidate mapping where ambiguous.
+
+Observations and their file hashes are stored through ORM mappings in append-only
+`implementation_runs`, `implementation_observations`, `implementation_bindings`.
+The current view selects the latest observation per original identity and joins
+live admission and ownership. It never resets assignments or changes ready/pending.
+An observation records a point-in-time check: SQL cannot inspect filesystem
+freshness. Refresh/revalidate bindings before acting; a timestamp alone is not
+proof that the files remain current.
+
+```sh
+uc-library/.venv/bin/python uc-library/tools/registry/implementation_presence.py --report REPORT.json
+uc-library/.venv/bin/python uc-library/tools/registry/implementation_presence.py --report REPORT.json --apply
+uc-library/.venv/bin/python uc-library/tools/registry/implementation_presence.py
+```
+
+Import checks the source snapshot, actual archive definitions, handoff original
+identities, source hashes and catalog identity inside a guarded transaction.
+It preserves incomplete legacy-format search coverage. Unknown originals go to
+`inspect_implementation_presence`, compiled results to `review_existing`, retained
+source deliveries to `integrate_candidate`, and stale-only deliveries to
+`refresh_historical_evidence`. These are next-action suggestions; a live owner
+must be inspected before any assignment change. No automatic reconstruction or
+admission follows from an observation. Generate totals with the standard
+`symbol_statistics.py report --update-symbols` command.

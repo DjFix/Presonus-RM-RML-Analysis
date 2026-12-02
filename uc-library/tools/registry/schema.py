@@ -12,7 +12,7 @@ from alembic.operations import Operations
 import orm
 import registry as reg
 
-REVISIONS=('0001_adopt','0002_workflow_indexes','0003_provider_definitions','0004_declaration_status')
+REVISIONS=('0001_adopt','0002_workflow_indexes','0003_provider_definitions','0004_declaration_status','0005_implementation_presence')
 CURRENT=REVISIONS[-1]
 REQUIRED={'schema_info','provenance','registries','source_sets','source_versions','source_members','records','record_sets','workflow_info','work_state','stages','requests','journal','evidence_checks'}
 
@@ -156,6 +156,48 @@ def upgrade(db,backup=None,apply=False,fail_after=None,reuse_backup=False):
                     a.reason,a.portable_return,a.evidence_json,a.assessed_at
                     FROM records r LEFT JOIN declaration_assessments a
                     ON a.record_id=r.id AND a.proof_sha256=json_extract(r.metadata,'$.validation_sha256')""")
+                connection.exec_driver_sql('UPDATE alembic_version SET version_num=?',(step,))
+            elif step=='0005_implementation_presence':
+                op.create_table('implementation_runs',
+                    Column('id',Text,primary_key=True),Column('observed_at',Text,nullable=False),
+                    Column('report_path',Text,nullable=False),Column('report_sha256',Text,nullable=False),
+                    Column('coverage_json',Text,nullable=False))
+                op.create_table('implementation_observations',
+                    Column('run_id',Text,ForeignKey('implementation_runs.id'),primary_key=True),
+                    Column('elf',Text,primary_key=True),Column('mangled',Text,primary_key=True),
+                    Column('source_presence',Text,nullable=False),Column('build_presence',Text,nullable=False),
+                    Column('next_action',Text,nullable=False),Column('reason',Text,nullable=False),
+                    Column('evidence_json',Text,nullable=False))
+                op.create_index('implementation_original_lookup','implementation_observations',['elf','mangled','run_id'])
+                op.create_table('implementation_bindings',
+                    Column('run_id',Text,ForeignKey('implementation_runs.id'),primary_key=True),
+                    Column('path',Text,primary_key=True),Column('sha256',Text,nullable=False))
+                for table in ('implementation_runs','implementation_observations','implementation_bindings'):
+                    for action in ('UPDATE','DELETE'):
+                        op.execute(f"CREATE TRIGGER {table}_no_{action.lower()} BEFORE {action} ON {table} BEGIN SELECT RAISE(ABORT,'append-only implementation history'); END")
+                op.execute("""CREATE VIEW symbol_implementation_status AS
+                    WITH latest AS (
+                      SELECT o.*,u.observed_at,u.rowid AS observation_sequence
+                      FROM implementation_observations o JOIN implementation_runs u ON u.id=o.run_id
+                      WHERE NOT EXISTS (SELECT 1 FROM implementation_observations newer
+                        JOIN implementation_runs nu ON nu.id=newer.run_id
+                        WHERE newer.elf=o.elf AND newer.mangled=o.mangled AND nu.rowid>u.rowid))
+                    SELECT c.anchor,c.elf,c.mangled,c.demangled,c.role,c.policy,
+                      coalesce(o.source_presence,'unknown') AS source_presence,
+                      coalesce(o.build_presence,'unknown') AS build_presence,
+                      coalesce(r.status,'not_admitted') AS admission_status,
+                      coalesce(d.declaration_status,'not_assessed') AS declaration_status,
+                      CASE WHEN r.status='ready' THEN 'none'
+                           WHEN r.status='pending' THEN 'review_declaration'
+                           WHEN c.policy IN ('core-deferred','core-source-provided') OR EXISTS
+                             (SELECT 1 FROM provider_definitions p WHERE p.elf=c.elf AND p.mangled=c.mangled AND p.address=c.address)
+                             THEN 'use_source_provider'
+                           ELSE coalesce(o.next_action,'inspect_implementation_presence') END AS next_action,
+                      o.reason,o.run_id,o.observed_at,t.state AS task_state,t.owner,t.batch
+                    FROM catalog_symbols c LEFT JOIN latest o ON o.elf=c.elf AND o.mangled=c.mangled
+                    LEFT JOIN records r ON r.elf=c.elf AND r.mangled=c.mangled
+                    LEFT JOIN symbol_declaration_status d ON d.id=r.id
+                    LEFT JOIN catalog_tasks t ON t.anchor=c.anchor WHERE c.kind='STT_FUNC'""")
                 connection.exec_driver_sql('UPDATE alembic_version SET version_num=?',(step,))
             connection.exec_driver_sql('INSERT INTO migration_journal(revision,applied_at,backup_sha256,previous_fingerprint) VALUES (?,?,?,?)',(step,datetime.datetime.now(datetime.timezone.utc).isoformat(),reg.digest(backup),reg.encode(baseline_fingerprint)))
             if fail_after==step:raise RuntimeError('Injected migration failure for rollback test')
