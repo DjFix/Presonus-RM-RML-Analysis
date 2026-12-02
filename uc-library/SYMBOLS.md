@@ -66,17 +66,25 @@ Core — все записи библиотечной политики, вклю
 
 | Исходники | Определение в сборке | Следующий шаг | ELF-идентичностей | Имен с этой отметкой |
 |---|---|---|---:|---:|
+| source_files_observed | definition_observed | active_existing_validation_extension | 3 | 3 |
+| source_files_observed | definition_observed | contract_provider_research_then_body_gap_repair | 2 | 2 |
 | source_files_observed | definition_observed | extend_existing_variant_validation_pending_authorization | 1 | 1 |
 | source_files_observed | definition_observed | extend_validation | 12 | 12 |
+| source_files_observed | definition_observed | extend_validation_and_contract_provider_research | 3 | 3 |
 | unknown | not_observed_in_checked_archives | inspect_implementation_presence | 4718 | 3116 |
 | candidate_source_observed | not_observed_in_checked_archives | integrate_candidate | 247 | 145 |
+| source_files_observed | definition_observed | integrate_existing_local_validation | 4 | 3 |
 | source_files_observed | definition_observed | investigate_existing_base_lifecycle_contract | 6 | 6 |
 | source_files_observed | definition_observed | investigate_existing_constructor_contract | 8 | 4 |
+| source_files_observed | definition_observed | repair_existing_body_after_contract_context | 3 | 3 |
 | source_files_observed | definition_observed | repair_existing_implementation | 3 | 3 |
 | source_files_observed | definition_observed | repair_existing_lifecycle_body | 18 | 9 |
+| source_files_observed | definition_observed | repair_existing_lifecycle_body_after_contract_provider_research | 6 | 6 |
 | source_files_observed | definition_observed | repair_existing_lifecycle_body_after_owned_contract | 12 | 12 |
+| source_files_observed | definition_observed | resolve_base_ownership_body_gap_then_extend_exact_variant_validation | 2 | 2 |
+| source_files_observed | definition_observed | resolve_lifecycle_provider_contract_then_implement_missing_cleanup_and_extend_exact_variant_validation | 3 | 3 |
 | candidate_source_observed | not_observed_in_checked_archives | review_candidate_dependencies | 3 | 3 |
-| source_files_observed | definition_observed | review_existing | 226 | 191 |
+| source_files_observed | definition_observed | review_existing | 200 | 166 |
 
 Только непринятые прикладные символы. Это наблюдения наличия, а не семантическая приёмка. Перед исполнением проверяются хеши, дата наблюдения и текущий владелец. unknown не означает отсутствие кода. Имена в разных строках могут пересекаться по ELF.
 
