@@ -68,8 +68,8 @@ Core — все записи библиотечной политики, вклю
 |---|---|---|---:|---:|
 | source_files_observed | definition_observed | extend_validation | 22 | 22 |
 | unknown | not_observed_in_checked_archives | inspect_implementation_presence | 4718 | 3116 |
-| candidate_source_observed | not_observed_in_checked_archives | integrate_candidate | 247 | 145 |
-| unknown | not_observed_in_checked_archives | refresh_historical_evidence | 4 | 4 |
+| candidate_source_observed | not_observed_in_checked_archives | integrate_candidate | 248 | 146 |
+| unknown | not_observed_in_checked_archives | refresh_historical_evidence | 3 | 3 |
 | source_files_observed | definition_observed | repair_existing_implementation | 3 | 3 |
 | source_files_observed | definition_observed | review_existing | 381 | 284 |
 
