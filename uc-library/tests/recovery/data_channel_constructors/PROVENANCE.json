@@ -1,0 +1,29 @@
+{
+  "accepted_handoff": "evidence/recovery/2026-12-03/compiled-next-queue04/reviews/data_channel_constructors/successor02/HANDOFF-schema03.json",
+  "handoff_sha256": "c5fcec29b7ab635d2ee6db714e78c009c6bd4311fe7e272f3197e47eaa6f4f1d",
+  "receipt": "temp/recovery-work/implementation-presence-20261202/accept-data-channel2-schema03/acceptance.json",
+  "receipt_sha256": "f0f820e5177b69b2cd0fb8fd8a13702dec68ae73c415f20619f80ca8d508c646",
+  "packet_manifest": "evidence/recovery/2026-12-03/compiled-next-queue04/packets/data_channel_constructors/MANIFEST.json",
+  "packet_sha256": "de641b018c2576a073650a217f0c47269b5bc9b05972bef83d35b578018ecb9c",
+  "copies": [
+    {
+      "source": "evidence/recovery/2026-12-03/compiled-next-queue04/reviews/data_channel_constructors/successor02/Replay.cpp",
+      "destination": "uc-library/tests/recovery/data_channel_constructors/Replay.cpp",
+      "sha256": "e83fe58ba241a7eb9cd23a949e877e056f05ef7b2567560d05e68d1ffc6bd438",
+      "equivalence": "byte-identical accepted bytes"
+    },
+    {
+      "source": "evidence/recovery/2026-12-03/compiled-next-queue04/reviews/data_channel_constructors/successor02/check.py",
+      "destination": "uc-library/tests/recovery/data_channel_constructors/check.py",
+      "sha256": "edf59e6a8f1ff7f2e9fdb0380e06fcd0b4d59a0b2a0e10ec9bdb8dda7a5aa47b",
+      "equivalence": "byte-identical accepted bytes"
+    },
+    {
+      "source": "evidence/recovery/2026-12-03/compiled-next-queue04/reviews/data_channel_constructors/successor02/fixtures.json",
+      "destination": "uc-library/tests/recovery/data_channel_constructors/fixtures.json",
+      "sha256": "40f6e9e9340725b0af7f5aa62c5ee18bfaf5b041ace213fd0149e43ba94ceec4",
+      "equivalence": "byte-identical accepted bytes"
+    }
+  ],
+  "adapter_changes": "None; explicit --packet uses maintained targets directory with exact historical TASK.json bytes. Historical paths preserve producer provenance; runtime reads targets original ELF metadata only."
+}

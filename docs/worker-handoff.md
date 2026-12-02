@@ -61,6 +61,13 @@ missing required depfiles or inputs fail validation, never silently disappear
 from the closure. Bind SDK Core headers to matching pinned upstream source.
 Check exact defined symbols and the executed call entry, including explicit
 alias attribution; substring matches alone are insufficient.
+A compile check that produces a new object must also link the executable used
+by subsequent symbol and replay checks from that object. Record the link argv,
+working directory, input/archive hashes, link map and executable hash; replaying
+a previously linked executable is not evidence for the newly compiled object.
+A bare successful `nm` invocation is not a symbol gate: assert the exact defined
+identity and call relocation/entry. Include system headers in dependency capture
+(`-MD`, not only `-MMD`) and fail on an unbound required dependency.
 
 Separate compilation, native execution, host replay and sealing. Sealing reads
 hash-bound successful receipts for the same inputs instead of rerunning their

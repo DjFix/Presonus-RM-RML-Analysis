@@ -34,18 +34,18 @@ Current counts come exclusively from the operational SQLite registry. Markdown a
 
 | Бинарь | Всего | Готовы | Объявления уточняются | Восстановлено | Core | libpng | zlib | Не принято без библиотек | Из них частично |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| CS18AI surface 13840 | 8062 | 828 | 1876 | 2704 | 2376 | 409 | 67 | 2506 | 0 |
-| RM/RML mixer 13731 | 7336 | 861 | 2040 | 2901 | 1598 | 0 | 67 | 2770 | 0 |
-| Итого (сумма бинарей) | 15398 | 1689 | 3916 | 5605 | 3974 | 409 | 134 | 5276 | 0 |
+| CS18AI surface 13840 | 8062 | 837 | 1876 | 2713 | 2376 | 409 | 67 | 2497 | 0 |
+| RM/RML mixer 13731 | 7336 | 874 | 2040 | 2914 | 1598 | 0 | 67 | 2757 | 0 |
+| Итого (сумма бинарей) | 15398 | 1711 | 3916 | 5627 | 3974 | 409 | 134 | 5254 | 0 |
 
 ### Непересекающиеся группы исходных mangled-имён
 
 | Бинарь | Всего | Готовы | Объявления уточняются | Восстановлено | Core | libpng | zlib | Не принято без библиотек | Из них частично |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
 | CS18AI surface 13840 (только в этом бинаре) | 3063 | 119 | 862 | 981 | 932 | 409 | 0 | 741 | 0 |
-| RM/RML mixer 13731 (только в этом бинаре) | 2337 | 155 | 1031 | 1186 | 154 | 0 | 0 | 997 | 0 |
-| Общие символы | 4999 | 705 | 1006 | 1711 | 1444 | 0 | 67 | 1777 | 16 |
-| Итого уникальных имён | 10399 | 979 | 2899 | 3878 | 2530 | 409 | 67 | 3515 | 16 |
+| RM/RML mixer 13731 (только в этом бинаре) | 2337 | 159 | 1031 | 1190 | 154 | 0 | 0 | 993 | 0 |
+| Общие символы | 4999 | 714 | 1006 | 1720 | 1444 | 0 | 67 | 1768 | 16 |
+| Итого уникальных имён | 10399 | 992 | 2899 | 3891 | 2530 | 409 | 67 | 3502 | 16 |
 
 «Не принято» означает отсутствие принятой ready/pending записи, а не отсутствие исходного кода. Наличие реализации и очередь приёмки проверяются отдельно.
 
@@ -66,14 +66,17 @@ Core — все записи библиотечной политики, вклю
 
 | Исходники | Определение в сборке | Следующий шаг | ELF-идентичностей | Имен с этой отметкой |
 |---|---|---|---:|---:|
+| source_files_observed | definition_observed | extend_existing_variant_validation_pending_authorization | 1 | 1 |
 | source_files_observed | definition_observed | extend_validation | 12 | 12 |
 | unknown | not_observed_in_checked_archives | inspect_implementation_presence | 4718 | 3116 |
 | candidate_source_observed | not_observed_in_checked_archives | integrate_candidate | 247 | 145 |
+| source_files_observed | definition_observed | investigate_existing_base_lifecycle_contract | 6 | 6 |
 | source_files_observed | definition_observed | investigate_existing_constructor_contract | 8 | 4 |
 | source_files_observed | definition_observed | repair_existing_implementation | 3 | 3 |
 | source_files_observed | definition_observed | repair_existing_lifecycle_body | 18 | 9 |
+| source_files_observed | definition_observed | repair_existing_lifecycle_body_after_owned_contract | 12 | 12 |
 | candidate_source_observed | not_observed_in_checked_archives | review_candidate_dependencies | 3 | 3 |
-| source_files_observed | definition_observed | review_existing | 267 | 223 |
+| source_files_observed | definition_observed | review_existing | 226 | 191 |
 
 Только непринятые прикладные символы. Это наблюдения наличия, а не семантическая приёмка. Перед исполнением проверяются хеши, дата наблюдения и текущий владелец. unknown не означает отсутствие кода. Имена в разных строках могут пересекаться по ELF.
 

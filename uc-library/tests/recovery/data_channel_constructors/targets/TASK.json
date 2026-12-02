@@ -1,0 +1,60 @@
+{
+  "mode": "review_existing_result",
+  "group": "data_channel_constructors",
+  "model": "gpt-6.1-sol",
+  "targets": [
+    {
+      "elf": "9320c53b9bccf379a823ce4b24822b29eae4f5558f9221925c935adfc7a16f07",
+      "mangled": "_ZN8Presonus2UC11DataChannelC1ERNS0_11PacketQueueES3_",
+      "demangled": "Presonus::UC::DataChannel::DataChannel(Presonus::UC::PacketQueue&, Presonus::UC::PacketQueue&)",
+      "role": "server",
+      "firmware": "RM/RML mixer 13731",
+      "address": 1065416,
+      "size": 36,
+      "group": "data_channel_constructors",
+      "section": ".text",
+      "file_offset": 1032648,
+      "sha256": "e387a16fcbde8c3a275031cafd15eab2d7bd2d71d7c6d01de20237b1a07d2753",
+      "binary": "evidence/recovery/2026-12-03/compiled-next-queue04/native/data_channel_constructors/9320c53b9b-001041c8-d07f5921d8.bin",
+      "asm": "evidence/recovery/2026-12-03/compiled-next-queue04/native/data_channel_constructors/9320c53b9b-001041c8-d07f5921d8.asm",
+      "independent_objdump_bytes_verified": true
+    },
+    {
+      "elf": "9320c53b9bccf379a823ce4b24822b29eae4f5558f9221925c935adfc7a16f07",
+      "mangled": "_ZN8Presonus2UC11DataChannelC2ERNS0_11PacketQueueES3_",
+      "demangled": "Presonus::UC::DataChannel::DataChannel(Presonus::UC::PacketQueue&, Presonus::UC::PacketQueue&)",
+      "role": "server",
+      "firmware": "RM/RML mixer 13731",
+      "address": 1065380,
+      "size": 36,
+      "group": "data_channel_constructors",
+      "section": ".text",
+      "file_offset": 1032612,
+      "sha256": "e387a16fcbde8c3a275031cafd15eab2d7bd2d71d7c6d01de20237b1a07d2753",
+      "binary": "evidence/recovery/2026-12-03/compiled-next-queue04/native/data_channel_constructors/9320c53b9b-001041a4-26c8f24cbf.bin",
+      "asm": "evidence/recovery/2026-12-03/compiled-next-queue04/native/data_channel_constructors/9320c53b9b-001041a4-26c8f24cbf.asm",
+      "independent_objdump_bytes_verified": true
+    }
+  ],
+  "owned_outputs": "evidence/recovery/2026-12-03/compiled-next-queue04/reviews/data_channel_constructors",
+  "required_output": "evidence/recovery/2026-12-03/compiled-next-queue04/reviews/data_channel_constructors/REVIEW.json",
+  "prohibited": [
+    "canonical src/include/tests/tools/CMake changes",
+    "SQLite/claim/owner/readiness writes",
+    "graph/ranking",
+    "reconstruction",
+    "builds/tests/formatter execution",
+    "shared archive linking",
+    "external networks/hardware"
+  ],
+  "build_barrier": "Root controls shared build. No archive hash/nm/link while canonical build active; this review authorizes no links/builds even after barrier. Request separate permission/scheduling for future validation.",
+  "frozen_input_policy": "SOURCE_SLICES carries baseline. Current bindings must be checked; ask Root for changed/missing context, no silent replacement.",
+  "read_scope": [
+    "third_party/ccl-framework/core/public/coreintrusivelist.h",
+    "third_party/ccl-framework/core/system/corethread.h",
+    "uc-library/include/presonus/uc/DataChannel.hpp",
+    "uc-library/include/presonus/uc/DicePacketQueue.hpp",
+    "uc-library/src/Presonus/UC/DataChannel.cpp"
+  ],
+  "no_reconstruction_handoff": true
+}

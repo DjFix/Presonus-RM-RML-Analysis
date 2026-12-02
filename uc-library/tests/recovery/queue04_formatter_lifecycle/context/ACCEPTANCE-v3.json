@@ -1,0 +1,150 @@
+{
+  "version": 1,
+  "task_id": "review_queue04_formatter_lifecycle",
+  "handoff_sha256": "52db9fd211b143be820b92ddbf0095bfa3e07a4e7a064873d3c12dec2b0f7ea7",
+  "checks": [
+    {
+      "kind": "format",
+      "argv": [
+        "uc-library/.venv/bin/python",
+        "-B",
+        "evidence/recovery/2026-12-03/compiled-next-queue04/reviews/formatter_lifecycle/proposal01/check_v3.py",
+        "format",
+        "--out",
+        "temp/test-work/queue04-formatter-lifecycle-accept03",
+        "--packet",
+        "evidence/recovery/2026-12-03/compiled-next-queue04/packets/formatter_lifecycle",
+        "--fixtures",
+        "evidence/recovery/2026-12-03/compiled-next-queue04/reviews/formatter_lifecycle/proposal01/fixtures.json",
+        "--expansion",
+        "evidence/recovery/2026-12-03/compiled-next-queue04/expansions01/SYMBOL-IDENTITIES.json"
+      ],
+      "start_utc": "2026-12-02T23:07:42.051221+00:00",
+      "returncode": 0,
+      "seconds": 0.2645363793708384
+    },
+    {
+      "kind": "replay",
+      "argv": [
+        "uc-library/.venv/bin/python",
+        "-B",
+        "evidence/recovery/2026-12-03/compiled-next-queue04/reviews/formatter_lifecycle/proposal01/check_v3.py",
+        "native",
+        "--out",
+        "temp/test-work/queue04-formatter-lifecycle-accept03",
+        "--packet",
+        "evidence/recovery/2026-12-03/compiled-next-queue04/packets/formatter_lifecycle",
+        "--fixtures",
+        "evidence/recovery/2026-12-03/compiled-next-queue04/reviews/formatter_lifecycle/proposal01/fixtures.json",
+        "--expansion",
+        "evidence/recovery/2026-12-03/compiled-next-queue04/expansions01/SYMBOL-IDENTITIES.json"
+      ],
+      "start_utc": "2026-12-02T23:07:42.315763+00:00",
+      "returncode": 0,
+      "seconds": 15.044790480285883
+    },
+    {
+      "kind": "compile",
+      "argv": [
+        "uc-library/.venv/bin/python",
+        "-B",
+        "evidence/recovery/2026-12-03/compiled-next-queue04/reviews/formatter_lifecycle/proposal01/check_v3.py",
+        "compile",
+        "--out",
+        "temp/test-work/queue04-formatter-lifecycle-accept03",
+        "--packet",
+        "evidence/recovery/2026-12-03/compiled-next-queue04/packets/formatter_lifecycle",
+        "--fixtures",
+        "evidence/recovery/2026-12-03/compiled-next-queue04/reviews/formatter_lifecycle/proposal01/fixtures.json",
+        "--expansion",
+        "evidence/recovery/2026-12-03/compiled-next-queue04/expansions01/SYMBOL-IDENTITIES.json"
+      ],
+      "start_utc": "2026-12-02T23:07:57.360571+00:00",
+      "returncode": 0,
+      "seconds": 1.1662969919852912
+    },
+    {
+      "kind": "symbols",
+      "argv": [
+        "uc-library/.venv/bin/python",
+        "-B",
+        "evidence/recovery/2026-12-03/compiled-next-queue04/reviews/formatter_lifecycle/proposal01/check_v3.py",
+        "symbols",
+        "--out",
+        "temp/test-work/queue04-formatter-lifecycle-accept03",
+        "--packet",
+        "evidence/recovery/2026-12-03/compiled-next-queue04/packets/formatter_lifecycle",
+        "--fixtures",
+        "evidence/recovery/2026-12-03/compiled-next-queue04/reviews/formatter_lifecycle/proposal01/fixtures.json",
+        "--expansion",
+        "evidence/recovery/2026-12-03/compiled-next-queue04/expansions01/SYMBOL-IDENTITIES.json"
+      ],
+      "start_utc": "2026-12-02T23:07:58.526891+00:00",
+      "returncode": 0,
+      "seconds": 0.31467148708179593
+    },
+    {
+      "kind": "replay",
+      "argv": [
+        "uc-library/.venv/bin/python",
+        "-B",
+        "evidence/recovery/2026-12-03/compiled-next-queue04/reviews/formatter_lifecycle/proposal01/check_v3.py",
+        "replay",
+        "--out",
+        "temp/test-work/queue04-formatter-lifecycle-accept03",
+        "--packet",
+        "evidence/recovery/2026-12-03/compiled-next-queue04/packets/formatter_lifecycle",
+        "--fixtures",
+        "evidence/recovery/2026-12-03/compiled-next-queue04/reviews/formatter_lifecycle/proposal01/fixtures.json",
+        "--expansion",
+        "evidence/recovery/2026-12-03/compiled-next-queue04/expansions01/SYMBOL-IDENTITIES.json"
+      ],
+      "start_utc": "2026-12-02T23:07:58.841581+00:00",
+      "returncode": 0,
+      "seconds": 0.3145743701606989
+    },
+    {
+      "kind": "replay",
+      "argv": [
+        "uc-library/.venv/bin/python",
+        "-B",
+        "evidence/recovery/2026-12-03/compiled-next-queue04/reviews/formatter_lifecycle/proposal01/check_v3.py",
+        "closure",
+        "--out",
+        "temp/test-work/queue04-formatter-lifecycle-accept03",
+        "--packet",
+        "evidence/recovery/2026-12-03/compiled-next-queue04/packets/formatter_lifecycle",
+        "--fixtures",
+        "evidence/recovery/2026-12-03/compiled-next-queue04/reviews/formatter_lifecycle/proposal01/fixtures.json",
+        "--expansion",
+        "evidence/recovery/2026-12-03/compiled-next-queue04/expansions01/SYMBOL-IDENTITIES.json"
+      ],
+      "start_utc": "2026-12-02T23:07:59.156190+00:00",
+      "returncode": 0,
+      "seconds": 1.366673250682652
+    },
+    {
+      "kind": "replay",
+      "argv": [
+        "uc-library/.venv/bin/python",
+        "-B",
+        "evidence/recovery/2026-12-03/compiled-next-queue04/reviews/formatter_lifecycle/proposal01/check_v3.py",
+        "seal",
+        "--out",
+        "temp/test-work/queue04-formatter-lifecycle-accept03",
+        "--packet",
+        "evidence/recovery/2026-12-03/compiled-next-queue04/packets/formatter_lifecycle",
+        "--fixtures",
+        "evidence/recovery/2026-12-03/compiled-next-queue04/reviews/formatter_lifecycle/proposal01/fixtures.json",
+        "--expansion",
+        "evidence/recovery/2026-12-03/compiled-next-queue04/expansions01/SYMBOL-IDENTITIES.json"
+      ],
+      "start_utc": "2026-12-02T23:08:00.522879+00:00",
+      "returncode": 0,
+      "seconds": 0.6148422062397003
+    }
+  ],
+  "local_acceptance_passed": true,
+  "readiness_admitted": false,
+  "seconds": 19.133929612115026
+}

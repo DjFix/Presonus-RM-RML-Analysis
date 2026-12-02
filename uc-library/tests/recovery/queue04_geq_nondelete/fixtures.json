@@ -1,0 +1,179 @@
+{
+  "variants": [
+    {
+      "elf_sha256": "9320c53b9bccf379a823ce4b24822b29eae4f5558f9221925c935adfc7a16f07",
+      "range_sha256": "227e8b440e1db5b2362a2c8edbaaf61f378a94f00cc9fbd483bc3c760dba191c",
+      "section": ".text",
+      "address": 248700,
+      "size": 96,
+      "offset": 215932,
+      "mangled": "_ZN8Presonus5Mixer12GEQComponentD1Ev",
+      "dsp_target": {
+        "mangled": "_ZN8Presonus12DspComponentD2Ev",
+        "address": 536880
+      },
+      "plt_bindings": {
+        "_ZdlPv": {
+          "entry": 44048,
+          "index": 91,
+          "got": 4536376,
+          "plt_sha256": "a07345cb45a0a1810dc3eaa4b96fe370e87d039a8f1306431ed34072673d0605"
+        },
+        "__cxa_end_cleanup": {
+          "entry": 44240,
+          "index": 107,
+          "got": 4536440,
+          "plt_sha256": "a4e228e858bd6edfd330303c3226ba36debabf06e42e7620f2c589e48b7284f6"
+        }
+      },
+      "cases": [
+        {
+          "mode": "null",
+          "calls": [
+            [
+              "dsp_cleanup",
+              11272192
+            ]
+          ],
+          "provider_events": [
+            3
+          ],
+          "deallocated": false,
+          "guest_receiver": 11272192
+        },
+        {
+          "mode": "present",
+          "calls": [
+            [
+              "property_release",
+              11542528
+            ],
+            [
+              "dsp_cleanup",
+              11272192
+            ]
+          ],
+          "provider_events": [
+            1,
+            2,
+            3
+          ],
+          "deallocated": false,
+          "guest_receiver": 11272192
+        },
+        {
+          "mode": "modeled-unwind",
+          "calls": [
+            [
+              "property_release",
+              11542528
+            ],
+            [
+              "dsp_cleanup",
+              11272192
+            ],
+            [
+              "end_cleanup",
+              11554816
+            ]
+          ],
+          "provider_events": [
+            1,
+            2,
+            3
+          ],
+          "deallocated": false,
+          "guest_receiver": 11272192
+        }
+      ]
+    },
+    {
+      "elf_sha256": "9320c53b9bccf379a823ce4b24822b29eae4f5558f9221925c935adfc7a16f07",
+      "range_sha256": "c598eb9b34a7cd43ba84b8e91439d8b4e9faae5365fec43d4a9cbfc1cad4633f",
+      "section": ".text",
+      "address": 248796,
+      "size": 96,
+      "offset": 216028,
+      "mangled": "_ZN8Presonus5Mixer12GEQComponentD2Ev",
+      "dsp_target": {
+        "mangled": "_ZN8Presonus12DspComponentD2Ev",
+        "address": 536880
+      },
+      "plt_bindings": {
+        "_ZdlPv": {
+          "entry": 44048,
+          "index": 91,
+          "got": 4536376,
+          "plt_sha256": "a07345cb45a0a1810dc3eaa4b96fe370e87d039a8f1306431ed34072673d0605"
+        },
+        "__cxa_end_cleanup": {
+          "entry": 44240,
+          "index": 107,
+          "got": 4536440,
+          "plt_sha256": "a4e228e858bd6edfd330303c3226ba36debabf06e42e7620f2c589e48b7284f6"
+        }
+      },
+      "cases": [
+        {
+          "mode": "null",
+          "calls": [
+            [
+              "dsp_cleanup",
+              11272192
+            ]
+          ],
+          "provider_events": [
+            3
+          ],
+          "deallocated": false,
+          "guest_receiver": 11272192
+        },
+        {
+          "mode": "present",
+          "calls": [
+            [
+              "property_release",
+              11542528
+            ],
+            [
+              "dsp_cleanup",
+              11272192
+            ]
+          ],
+          "provider_events": [
+            1,
+            2,
+            3
+          ],
+          "deallocated": false,
+          "guest_receiver": 11272192
+        },
+        {
+          "mode": "modeled-unwind",
+          "calls": [
+            [
+              "property_release",
+              11542528
+            ],
+            [
+              "dsp_cleanup",
+              11272192
+            ],
+            [
+              "end_cleanup",
+              11554816
+            ]
+          ],
+          "provider_events": [
+            1,
+            2,
+            3
+          ],
+          "deallocated": false,
+          "guest_receiver": 11272192
+        }
+      ]
+    }
+  ],
+  "scope": "Original ARM target instructions only; Dsp/Core/provider boundary intercepted; real host provider observations; modeled continuation is not real exception unwinding."
+}
