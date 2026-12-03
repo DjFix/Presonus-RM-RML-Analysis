@@ -1,0 +1,1190 @@
+{
+  "task_id": "sqlite_channel_group_filter_existing_c1ei",
+  "type": "review_existing_result",
+  "new_reconstruction_credit": 0,
+  "context_sha256": "5d1500038677b36cabb4563d86ab7d0a390f32b46e3a4e7784b7c1f8d64f41b3",
+  "reviewed_intake": [
+    {
+      "path": "temp/recovery-work/rolling-c001-20261124/selection/independent-class-intake-1900/CHANNEL_GROUP_FILTER_C1Ei_ROLE_EQUIVALENCE.json",
+      "sha256": "1f7048b6361e8bb4fa588a3b467f01d310bffbc29f264457bbfde5e532c2ca1e"
+    },
+    {
+      "path": "temp/recovery-work/rolling-c001-20261124/selection/rolling-owner-selection-current/sqlite-only-cycle02/next-wave/CHANNEL_GROUP_FILTER_DIRECT_EVIDENCE.json",
+      "sha256": "c34b6a7bf7e24e8ff0ee7d8a5d233d6f17e184b9affe6292a4bf7b8423903abe"
+    },
+    {
+      "path": "temp/recovery-work/rolling-c001-20261124/acceptance/sqlite-only-custody/HISTORICAL-RESERVATION-IMPORT.json",
+      "sha256": "a209014a66e0852f03a728315ce4b84e1a0380a6bb4b431a34c54f942f69c3ae"
+    }
+  ],
+  "provider_sources": {
+    "third_party/ccl-framework/core/public/corevector.h": "49634ef286112cfa48357391a3cdddbee86e76cfe5e820b6b74c6ec913aeed32",
+    "uc-library/include/presonus/ChannelGroupFilter.hpp": "e5a3615b928053e7a2dd2cdd3e9c99c076b80ed0a23f45d9a165a7330d353b02",
+    "uc-library/src/Presonus/ChannelGroupFilter.cpp": "5472596bc71146043b624108d75ae09f421aff2101d79f3c10cf94c796b12428"
+  },
+  "allocator_fixture": "GCC -fcheck-new only at the direct pinned CCL resize bridge. Native allocation refusal is a controlled provider input. Canonical host construction uses throwing new[].",
+  "fixture_sha256": "c9a6314278e74213e72990b94f0707d2513c8c1582635c15c12c1d1a95814418",
+  "fixture": "uc-library/tests/recovery/sqlite_channel_group_filter_existing_c1ei/fixtures.json",
+  "original_identities": [
+    {
+      "address": 378064,
+      "anchor": "bfc5d797272041fc4b54fd5cd0577c89e4487da1ec58037206469a19b1f1354a",
+      "elf": "304c6cd1f7b4319c4f82ceaa241ab59736a0a6a8495dc2a980d855ec5aa449a0",
+      "firmware": "CS18AI surface 13840",
+      "mangled": "_ZN8Presonus18ChannelGroupFilterC1Ei",
+      "range_sha256": "0bb3b4134045969098f1f480941b5152f0b0c4fcff86962d24cc343a75e6fdd4",
+      "role": "client",
+      "section": 12,
+      "size": 180
+    },
+    {
+      "address": 57256,
+      "anchor": "4a3b91093384aa0bb297a9dbadd05f85385ab98f256ed34f14ac39ccebfdf92d",
+      "elf": "9320c53b9bccf379a823ce4b24822b29eae4f5558f9221925c935adfc7a16f07",
+      "firmware": "RM/RML mixer 13731",
+      "mangled": "_ZN8Presonus18ChannelGroupFilterC1Ei",
+      "range_sha256": "7ed8d4f7f42d60f0258bdc80a1588d69953179b753645b6e29510fecaa8417a2",
+      "role": "server",
+      "section": 12,
+      "size": 180
+    }
+  ],
+  "constructor_domain_conclusion": "Matches cover the tested nonnegative counts when allocation succeeds or is unnecessary. A negative count changes the original total to -1 but raises length_error in the incumbent. This review establishes neither call-site admissibility nor impossibility of negative counts. With provider refusal the original returns an empty vector while the host throwing allocator propagates bad_alloc. No full behavior match is claimed.",
+  "native_case_counts": {
+    "client": 16,
+    "server": 16
+  },
+  "symbols": {
+    "rebuilt": {
+      "object_sha256": "ac0c9736461540c5938fd6ee252867a2decfb7fe0e9750fa922ef5386392dbe7",
+      "argv": [
+        "nm",
+        "--defined-only",
+        "temp/recovery-work/channel-filter-review/sqlite_channel_group_filter_existing_c1ei/ChannelGroupFilter.o"
+      ],
+      "matches": {
+        "_ZN8Presonus18ChannelGroupFilterC1Ei": [
+          "0000000000000210 T _ZN8Presonus18ChannelGroupFilterC1Ei"
+        ],
+        "_ZN8Presonus18ChannelGroupFilterC2Ei": [
+          "0000000000000210 T _ZN8Presonus18ChannelGroupFilterC2Ei"
+        ],
+        "_ZN8Presonus18ChannelGroupFilter10setVisibleEib": [
+          "0000000000000000 T _ZN8Presonus18ChannelGroupFilter10setVisibleEib"
+        ]
+      },
+      "ctor_alias": true
+    },
+    "client": {
+      "archive": "/home/rs/projects/opencs/ai-line-analysis/temp/core-upstream/root-integration-01/libpresonus_cs18_components.a",
+      "extract_argv": [
+        "ar",
+        "p",
+        "/home/rs/projects/opencs/ai-line-analysis/temp/core-upstream/root-integration-01/libpresonus_cs18_components.a",
+        "ChannelGroupFilter.cpp.o"
+      ],
+      "member_sha256": "ac0c9736461540c5938fd6ee252867a2decfb7fe0e9750fa922ef5386392dbe7",
+      "argv": [
+        "nm",
+        "--defined-only",
+        "temp/recovery-work/channel-filter-review/sqlite_channel_group_filter_existing_c1ei/cs18-ChannelGroupFilter.o"
+      ],
+      "matches": {
+        "_ZN8Presonus18ChannelGroupFilterC1Ei": [
+          "0000000000000210 T _ZN8Presonus18ChannelGroupFilterC1Ei"
+        ],
+        "_ZN8Presonus18ChannelGroupFilterC2Ei": [
+          "0000000000000210 T _ZN8Presonus18ChannelGroupFilterC2Ei"
+        ],
+        "_ZN8Presonus18ChannelGroupFilter10setVisibleEib": [
+          "0000000000000000 T _ZN8Presonus18ChannelGroupFilter10setVisibleEib"
+        ]
+      },
+      "ctor_alias": true
+    },
+    "server": {
+      "archive": "/home/rs/projects/opencs/ai-line-analysis/temp/core-upstream/root-integration-01/libpresonus_rm_components.a",
+      "extract_argv": [
+        "ar",
+        "p",
+        "/home/rs/projects/opencs/ai-line-analysis/temp/core-upstream/root-integration-01/libpresonus_rm_components.a",
+        "ChannelGroupFilter.cpp.o"
+      ],
+      "member_sha256": "ac0c9736461540c5938fd6ee252867a2decfb7fe0e9750fa922ef5386392dbe7",
+      "argv": [
+        "nm",
+        "--defined-only",
+        "temp/recovery-work/channel-filter-review/sqlite_channel_group_filter_existing_c1ei/rm-ChannelGroupFilter.o"
+      ],
+      "matches": {
+        "_ZN8Presonus18ChannelGroupFilterC1Ei": [
+          "0000000000000210 T _ZN8Presonus18ChannelGroupFilterC1Ei"
+        ],
+        "_ZN8Presonus18ChannelGroupFilterC2Ei": [
+          "0000000000000210 T _ZN8Presonus18ChannelGroupFilterC2Ei"
+        ],
+        "_ZN8Presonus18ChannelGroupFilter10setVisibleEib": [
+          "0000000000000000 T _ZN8Presonus18ChannelGroupFilter10setVisibleEib"
+        ]
+      },
+      "ctor_alias": true
+    }
+  },
+  "portable": {
+    "rebuilt": {
+      "complete": {
+        "executable_sha256": "8af184585c722628c42c26803921449b859a8aca2f487255f4899467d6a682c8",
+        "mode": "complete",
+        "cases": 32,
+        "matching_cases": 22,
+        "controlled_allocator_refusal_differences": [
+          {
+            "original_elf_sha256": "304c6cd1f7b4319c4f82ceaa241ab59736a0a6a8495dc2a980d855ec5aa449a0",
+            "original_role": "client",
+            "original_mangled": "_ZN8Presonus18ChannelGroupFilterC1Ei",
+            "host_entry": "complete",
+            "input": [
+              1,
+              1
+            ],
+            "host": "bad_alloc 1 1",
+            "native": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "original_elf_sha256": "304c6cd1f7b4319c4f82ceaa241ab59736a0a6a8495dc2a980d855ec5aa449a0",
+            "original_role": "client",
+            "original_mangled": "_ZN8Presonus18ChannelGroupFilterC1Ei",
+            "host_entry": "complete",
+            "input": [
+              5,
+              1
+            ],
+            "host": "bad_alloc 1 1",
+            "native": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "original_elf_sha256": "304c6cd1f7b4319c4f82ceaa241ab59736a0a6a8495dc2a980d855ec5aa449a0",
+            "original_role": "client",
+            "original_mangled": "_ZN8Presonus18ChannelGroupFilterC1Ei",
+            "host_entry": "complete",
+            "input": [
+              6,
+              1
+            ],
+            "host": "bad_alloc 1 1",
+            "native": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "original_elf_sha256": "304c6cd1f7b4319c4f82ceaa241ab59736a0a6a8495dc2a980d855ec5aa449a0",
+            "original_role": "client",
+            "original_mangled": "_ZN8Presonus18ChannelGroupFilterC1Ei",
+            "host_entry": "complete",
+            "input": [
+              11,
+              1
+            ],
+            "host": "bad_alloc 1 1",
+            "native": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "original_elf_sha256": "9320c53b9bccf379a823ce4b24822b29eae4f5558f9221925c935adfc7a16f07",
+            "original_role": "server",
+            "original_mangled": "_ZN8Presonus18ChannelGroupFilterC1Ei",
+            "host_entry": "complete",
+            "input": [
+              1,
+              1
+            ],
+            "host": "bad_alloc 1 1",
+            "native": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "original_elf_sha256": "9320c53b9bccf379a823ce4b24822b29eae4f5558f9221925c935adfc7a16f07",
+            "original_role": "server",
+            "original_mangled": "_ZN8Presonus18ChannelGroupFilterC1Ei",
+            "host_entry": "complete",
+            "input": [
+              5,
+              1
+            ],
+            "host": "bad_alloc 1 1",
+            "native": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "original_elf_sha256": "9320c53b9bccf379a823ce4b24822b29eae4f5558f9221925c935adfc7a16f07",
+            "original_role": "server",
+            "original_mangled": "_ZN8Presonus18ChannelGroupFilterC1Ei",
+            "host_entry": "complete",
+            "input": [
+              6,
+              1
+            ],
+            "host": "bad_alloc 1 1",
+            "native": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "original_elf_sha256": "9320c53b9bccf379a823ce4b24822b29eae4f5558f9221925c935adfc7a16f07",
+            "original_role": "server",
+            "original_mangled": "_ZN8Presonus18ChannelGroupFilterC1Ei",
+            "host_entry": "complete",
+            "input": [
+              11,
+              1
+            ],
+            "host": "bad_alloc 1 1",
+            "native": [
+              0,
+              0,
+              0
+            ]
+          }
+        ],
+        "negative_count_differences_outside_source_port_domain": [
+          {
+            "original_elf_sha256": "304c6cd1f7b4319c4f82ceaa241ab59736a0a6a8495dc2a980d855ec5aa449a0",
+            "original_role": "client",
+            "original_mangled": "_ZN8Presonus18ChannelGroupFilterC1Ei",
+            "host_entry": "complete",
+            "input": [
+              -1,
+              0
+            ],
+            "host": "length_error 0 1",
+            "native": [
+              -1,
+              0,
+              0
+            ]
+          },
+          {
+            "original_elf_sha256": "9320c53b9bccf379a823ce4b24822b29eae4f5558f9221925c935adfc7a16f07",
+            "original_role": "server",
+            "original_mangled": "_ZN8Presonus18ChannelGroupFilterC1Ei",
+            "host_entry": "complete",
+            "input": [
+              -1,
+              0
+            ],
+            "host": "length_error 0 1",
+            "native": [
+              -1,
+              0,
+              0
+            ]
+          }
+        ]
+      },
+      "base": {
+        "executable_sha256": "8af184585c722628c42c26803921449b859a8aca2f487255f4899467d6a682c8",
+        "mode": "base",
+        "cases": 32,
+        "matching_cases": 22,
+        "controlled_allocator_refusal_differences": [
+          {
+            "original_elf_sha256": "304c6cd1f7b4319c4f82ceaa241ab59736a0a6a8495dc2a980d855ec5aa449a0",
+            "original_role": "client",
+            "original_mangled": "_ZN8Presonus18ChannelGroupFilterC1Ei",
+            "host_entry": "base",
+            "input": [
+              1,
+              1
+            ],
+            "host": "bad_alloc 1 1",
+            "native": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "original_elf_sha256": "304c6cd1f7b4319c4f82ceaa241ab59736a0a6a8495dc2a980d855ec5aa449a0",
+            "original_role": "client",
+            "original_mangled": "_ZN8Presonus18ChannelGroupFilterC1Ei",
+            "host_entry": "base",
+            "input": [
+              5,
+              1
+            ],
+            "host": "bad_alloc 1 1",
+            "native": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "original_elf_sha256": "304c6cd1f7b4319c4f82ceaa241ab59736a0a6a8495dc2a980d855ec5aa449a0",
+            "original_role": "client",
+            "original_mangled": "_ZN8Presonus18ChannelGroupFilterC1Ei",
+            "host_entry": "base",
+            "input": [
+              6,
+              1
+            ],
+            "host": "bad_alloc 1 1",
+            "native": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "original_elf_sha256": "304c6cd1f7b4319c4f82ceaa241ab59736a0a6a8495dc2a980d855ec5aa449a0",
+            "original_role": "client",
+            "original_mangled": "_ZN8Presonus18ChannelGroupFilterC1Ei",
+            "host_entry": "base",
+            "input": [
+              11,
+              1
+            ],
+            "host": "bad_alloc 1 1",
+            "native": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "original_elf_sha256": "9320c53b9bccf379a823ce4b24822b29eae4f5558f9221925c935adfc7a16f07",
+            "original_role": "server",
+            "original_mangled": "_ZN8Presonus18ChannelGroupFilterC1Ei",
+            "host_entry": "base",
+            "input": [
+              1,
+              1
+            ],
+            "host": "bad_alloc 1 1",
+            "native": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "original_elf_sha256": "9320c53b9bccf379a823ce4b24822b29eae4f5558f9221925c935adfc7a16f07",
+            "original_role": "server",
+            "original_mangled": "_ZN8Presonus18ChannelGroupFilterC1Ei",
+            "host_entry": "base",
+            "input": [
+              5,
+              1
+            ],
+            "host": "bad_alloc 1 1",
+            "native": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "original_elf_sha256": "9320c53b9bccf379a823ce4b24822b29eae4f5558f9221925c935adfc7a16f07",
+            "original_role": "server",
+            "original_mangled": "_ZN8Presonus18ChannelGroupFilterC1Ei",
+            "host_entry": "base",
+            "input": [
+              6,
+              1
+            ],
+            "host": "bad_alloc 1 1",
+            "native": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "original_elf_sha256": "9320c53b9bccf379a823ce4b24822b29eae4f5558f9221925c935adfc7a16f07",
+            "original_role": "server",
+            "original_mangled": "_ZN8Presonus18ChannelGroupFilterC1Ei",
+            "host_entry": "base",
+            "input": [
+              11,
+              1
+            ],
+            "host": "bad_alloc 1 1",
+            "native": [
+              0,
+              0,
+              0
+            ]
+          }
+        ],
+        "negative_count_differences_outside_source_port_domain": [
+          {
+            "original_elf_sha256": "304c6cd1f7b4319c4f82ceaa241ab59736a0a6a8495dc2a980d855ec5aa449a0",
+            "original_role": "client",
+            "original_mangled": "_ZN8Presonus18ChannelGroupFilterC1Ei",
+            "host_entry": "base",
+            "input": [
+              -1,
+              0
+            ],
+            "host": "length_error 0 1",
+            "native": [
+              -1,
+              0,
+              0
+            ]
+          },
+          {
+            "original_elf_sha256": "9320c53b9bccf379a823ce4b24822b29eae4f5558f9221925c935adfc7a16f07",
+            "original_role": "server",
+            "original_mangled": "_ZN8Presonus18ChannelGroupFilterC1Ei",
+            "host_entry": "base",
+            "input": [
+              -1,
+              0
+            ],
+            "host": "length_error 0 1",
+            "native": [
+              -1,
+              0,
+              0
+            ]
+          }
+        ]
+      }
+    },
+    "client": {
+      "complete": {
+        "executable_sha256": "8af184585c722628c42c26803921449b859a8aca2f487255f4899467d6a682c8",
+        "mode": "complete",
+        "cases": 32,
+        "matching_cases": 22,
+        "controlled_allocator_refusal_differences": [
+          {
+            "original_elf_sha256": "304c6cd1f7b4319c4f82ceaa241ab59736a0a6a8495dc2a980d855ec5aa449a0",
+            "original_role": "client",
+            "original_mangled": "_ZN8Presonus18ChannelGroupFilterC1Ei",
+            "host_entry": "complete",
+            "input": [
+              1,
+              1
+            ],
+            "host": "bad_alloc 1 1",
+            "native": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "original_elf_sha256": "304c6cd1f7b4319c4f82ceaa241ab59736a0a6a8495dc2a980d855ec5aa449a0",
+            "original_role": "client",
+            "original_mangled": "_ZN8Presonus18ChannelGroupFilterC1Ei",
+            "host_entry": "complete",
+            "input": [
+              5,
+              1
+            ],
+            "host": "bad_alloc 1 1",
+            "native": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "original_elf_sha256": "304c6cd1f7b4319c4f82ceaa241ab59736a0a6a8495dc2a980d855ec5aa449a0",
+            "original_role": "client",
+            "original_mangled": "_ZN8Presonus18ChannelGroupFilterC1Ei",
+            "host_entry": "complete",
+            "input": [
+              6,
+              1
+            ],
+            "host": "bad_alloc 1 1",
+            "native": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "original_elf_sha256": "304c6cd1f7b4319c4f82ceaa241ab59736a0a6a8495dc2a980d855ec5aa449a0",
+            "original_role": "client",
+            "original_mangled": "_ZN8Presonus18ChannelGroupFilterC1Ei",
+            "host_entry": "complete",
+            "input": [
+              11,
+              1
+            ],
+            "host": "bad_alloc 1 1",
+            "native": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "original_elf_sha256": "9320c53b9bccf379a823ce4b24822b29eae4f5558f9221925c935adfc7a16f07",
+            "original_role": "server",
+            "original_mangled": "_ZN8Presonus18ChannelGroupFilterC1Ei",
+            "host_entry": "complete",
+            "input": [
+              1,
+              1
+            ],
+            "host": "bad_alloc 1 1",
+            "native": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "original_elf_sha256": "9320c53b9bccf379a823ce4b24822b29eae4f5558f9221925c935adfc7a16f07",
+            "original_role": "server",
+            "original_mangled": "_ZN8Presonus18ChannelGroupFilterC1Ei",
+            "host_entry": "complete",
+            "input": [
+              5,
+              1
+            ],
+            "host": "bad_alloc 1 1",
+            "native": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "original_elf_sha256": "9320c53b9bccf379a823ce4b24822b29eae4f5558f9221925c935adfc7a16f07",
+            "original_role": "server",
+            "original_mangled": "_ZN8Presonus18ChannelGroupFilterC1Ei",
+            "host_entry": "complete",
+            "input": [
+              6,
+              1
+            ],
+            "host": "bad_alloc 1 1",
+            "native": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "original_elf_sha256": "9320c53b9bccf379a823ce4b24822b29eae4f5558f9221925c935adfc7a16f07",
+            "original_role": "server",
+            "original_mangled": "_ZN8Presonus18ChannelGroupFilterC1Ei",
+            "host_entry": "complete",
+            "input": [
+              11,
+              1
+            ],
+            "host": "bad_alloc 1 1",
+            "native": [
+              0,
+              0,
+              0
+            ]
+          }
+        ],
+        "negative_count_differences_outside_source_port_domain": [
+          {
+            "original_elf_sha256": "304c6cd1f7b4319c4f82ceaa241ab59736a0a6a8495dc2a980d855ec5aa449a0",
+            "original_role": "client",
+            "original_mangled": "_ZN8Presonus18ChannelGroupFilterC1Ei",
+            "host_entry": "complete",
+            "input": [
+              -1,
+              0
+            ],
+            "host": "length_error 0 1",
+            "native": [
+              -1,
+              0,
+              0
+            ]
+          },
+          {
+            "original_elf_sha256": "9320c53b9bccf379a823ce4b24822b29eae4f5558f9221925c935adfc7a16f07",
+            "original_role": "server",
+            "original_mangled": "_ZN8Presonus18ChannelGroupFilterC1Ei",
+            "host_entry": "complete",
+            "input": [
+              -1,
+              0
+            ],
+            "host": "length_error 0 1",
+            "native": [
+              -1,
+              0,
+              0
+            ]
+          }
+        ]
+      },
+      "base": {
+        "executable_sha256": "8af184585c722628c42c26803921449b859a8aca2f487255f4899467d6a682c8",
+        "mode": "base",
+        "cases": 32,
+        "matching_cases": 22,
+        "controlled_allocator_refusal_differences": [
+          {
+            "original_elf_sha256": "304c6cd1f7b4319c4f82ceaa241ab59736a0a6a8495dc2a980d855ec5aa449a0",
+            "original_role": "client",
+            "original_mangled": "_ZN8Presonus18ChannelGroupFilterC1Ei",
+            "host_entry": "base",
+            "input": [
+              1,
+              1
+            ],
+            "host": "bad_alloc 1 1",
+            "native": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "original_elf_sha256": "304c6cd1f7b4319c4f82ceaa241ab59736a0a6a8495dc2a980d855ec5aa449a0",
+            "original_role": "client",
+            "original_mangled": "_ZN8Presonus18ChannelGroupFilterC1Ei",
+            "host_entry": "base",
+            "input": [
+              5,
+              1
+            ],
+            "host": "bad_alloc 1 1",
+            "native": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "original_elf_sha256": "304c6cd1f7b4319c4f82ceaa241ab59736a0a6a8495dc2a980d855ec5aa449a0",
+            "original_role": "client",
+            "original_mangled": "_ZN8Presonus18ChannelGroupFilterC1Ei",
+            "host_entry": "base",
+            "input": [
+              6,
+              1
+            ],
+            "host": "bad_alloc 1 1",
+            "native": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "original_elf_sha256": "304c6cd1f7b4319c4f82ceaa241ab59736a0a6a8495dc2a980d855ec5aa449a0",
+            "original_role": "client",
+            "original_mangled": "_ZN8Presonus18ChannelGroupFilterC1Ei",
+            "host_entry": "base",
+            "input": [
+              11,
+              1
+            ],
+            "host": "bad_alloc 1 1",
+            "native": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "original_elf_sha256": "9320c53b9bccf379a823ce4b24822b29eae4f5558f9221925c935adfc7a16f07",
+            "original_role": "server",
+            "original_mangled": "_ZN8Presonus18ChannelGroupFilterC1Ei",
+            "host_entry": "base",
+            "input": [
+              1,
+              1
+            ],
+            "host": "bad_alloc 1 1",
+            "native": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "original_elf_sha256": "9320c53b9bccf379a823ce4b24822b29eae4f5558f9221925c935adfc7a16f07",
+            "original_role": "server",
+            "original_mangled": "_ZN8Presonus18ChannelGroupFilterC1Ei",
+            "host_entry": "base",
+            "input": [
+              5,
+              1
+            ],
+            "host": "bad_alloc 1 1",
+            "native": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "original_elf_sha256": "9320c53b9bccf379a823ce4b24822b29eae4f5558f9221925c935adfc7a16f07",
+            "original_role": "server",
+            "original_mangled": "_ZN8Presonus18ChannelGroupFilterC1Ei",
+            "host_entry": "base",
+            "input": [
+              6,
+              1
+            ],
+            "host": "bad_alloc 1 1",
+            "native": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "original_elf_sha256": "9320c53b9bccf379a823ce4b24822b29eae4f5558f9221925c935adfc7a16f07",
+            "original_role": "server",
+            "original_mangled": "_ZN8Presonus18ChannelGroupFilterC1Ei",
+            "host_entry": "base",
+            "input": [
+              11,
+              1
+            ],
+            "host": "bad_alloc 1 1",
+            "native": [
+              0,
+              0,
+              0
+            ]
+          }
+        ],
+        "negative_count_differences_outside_source_port_domain": [
+          {
+            "original_elf_sha256": "304c6cd1f7b4319c4f82ceaa241ab59736a0a6a8495dc2a980d855ec5aa449a0",
+            "original_role": "client",
+            "original_mangled": "_ZN8Presonus18ChannelGroupFilterC1Ei",
+            "host_entry": "base",
+            "input": [
+              -1,
+              0
+            ],
+            "host": "length_error 0 1",
+            "native": [
+              -1,
+              0,
+              0
+            ]
+          },
+          {
+            "original_elf_sha256": "9320c53b9bccf379a823ce4b24822b29eae4f5558f9221925c935adfc7a16f07",
+            "original_role": "server",
+            "original_mangled": "_ZN8Presonus18ChannelGroupFilterC1Ei",
+            "host_entry": "base",
+            "input": [
+              -1,
+              0
+            ],
+            "host": "length_error 0 1",
+            "native": [
+              -1,
+              0,
+              0
+            ]
+          }
+        ]
+      }
+    },
+    "server": {
+      "complete": {
+        "executable_sha256": "894d9186d9e4d86f6fb28418cf0244be498f53b8763163082d3f78519ab5fcf8",
+        "mode": "complete",
+        "cases": 32,
+        "matching_cases": 22,
+        "controlled_allocator_refusal_differences": [
+          {
+            "original_elf_sha256": "304c6cd1f7b4319c4f82ceaa241ab59736a0a6a8495dc2a980d855ec5aa449a0",
+            "original_role": "client",
+            "original_mangled": "_ZN8Presonus18ChannelGroupFilterC1Ei",
+            "host_entry": "complete",
+            "input": [
+              1,
+              1
+            ],
+            "host": "bad_alloc 1 1",
+            "native": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "original_elf_sha256": "304c6cd1f7b4319c4f82ceaa241ab59736a0a6a8495dc2a980d855ec5aa449a0",
+            "original_role": "client",
+            "original_mangled": "_ZN8Presonus18ChannelGroupFilterC1Ei",
+            "host_entry": "complete",
+            "input": [
+              5,
+              1
+            ],
+            "host": "bad_alloc 1 1",
+            "native": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "original_elf_sha256": "304c6cd1f7b4319c4f82ceaa241ab59736a0a6a8495dc2a980d855ec5aa449a0",
+            "original_role": "client",
+            "original_mangled": "_ZN8Presonus18ChannelGroupFilterC1Ei",
+            "host_entry": "complete",
+            "input": [
+              6,
+              1
+            ],
+            "host": "bad_alloc 1 1",
+            "native": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "original_elf_sha256": "304c6cd1f7b4319c4f82ceaa241ab59736a0a6a8495dc2a980d855ec5aa449a0",
+            "original_role": "client",
+            "original_mangled": "_ZN8Presonus18ChannelGroupFilterC1Ei",
+            "host_entry": "complete",
+            "input": [
+              11,
+              1
+            ],
+            "host": "bad_alloc 1 1",
+            "native": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "original_elf_sha256": "9320c53b9bccf379a823ce4b24822b29eae4f5558f9221925c935adfc7a16f07",
+            "original_role": "server",
+            "original_mangled": "_ZN8Presonus18ChannelGroupFilterC1Ei",
+            "host_entry": "complete",
+            "input": [
+              1,
+              1
+            ],
+            "host": "bad_alloc 1 1",
+            "native": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "original_elf_sha256": "9320c53b9bccf379a823ce4b24822b29eae4f5558f9221925c935adfc7a16f07",
+            "original_role": "server",
+            "original_mangled": "_ZN8Presonus18ChannelGroupFilterC1Ei",
+            "host_entry": "complete",
+            "input": [
+              5,
+              1
+            ],
+            "host": "bad_alloc 1 1",
+            "native": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "original_elf_sha256": "9320c53b9bccf379a823ce4b24822b29eae4f5558f9221925c935adfc7a16f07",
+            "original_role": "server",
+            "original_mangled": "_ZN8Presonus18ChannelGroupFilterC1Ei",
+            "host_entry": "complete",
+            "input": [
+              6,
+              1
+            ],
+            "host": "bad_alloc 1 1",
+            "native": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "original_elf_sha256": "9320c53b9bccf379a823ce4b24822b29eae4f5558f9221925c935adfc7a16f07",
+            "original_role": "server",
+            "original_mangled": "_ZN8Presonus18ChannelGroupFilterC1Ei",
+            "host_entry": "complete",
+            "input": [
+              11,
+              1
+            ],
+            "host": "bad_alloc 1 1",
+            "native": [
+              0,
+              0,
+              0
+            ]
+          }
+        ],
+        "negative_count_differences_outside_source_port_domain": [
+          {
+            "original_elf_sha256": "304c6cd1f7b4319c4f82ceaa241ab59736a0a6a8495dc2a980d855ec5aa449a0",
+            "original_role": "client",
+            "original_mangled": "_ZN8Presonus18ChannelGroupFilterC1Ei",
+            "host_entry": "complete",
+            "input": [
+              -1,
+              0
+            ],
+            "host": "length_error 0 1",
+            "native": [
+              -1,
+              0,
+              0
+            ]
+          },
+          {
+            "original_elf_sha256": "9320c53b9bccf379a823ce4b24822b29eae4f5558f9221925c935adfc7a16f07",
+            "original_role": "server",
+            "original_mangled": "_ZN8Presonus18ChannelGroupFilterC1Ei",
+            "host_entry": "complete",
+            "input": [
+              -1,
+              0
+            ],
+            "host": "length_error 0 1",
+            "native": [
+              -1,
+              0,
+              0
+            ]
+          }
+        ]
+      },
+      "base": {
+        "executable_sha256": "894d9186d9e4d86f6fb28418cf0244be498f53b8763163082d3f78519ab5fcf8",
+        "mode": "base",
+        "cases": 32,
+        "matching_cases": 22,
+        "controlled_allocator_refusal_differences": [
+          {
+            "original_elf_sha256": "304c6cd1f7b4319c4f82ceaa241ab59736a0a6a8495dc2a980d855ec5aa449a0",
+            "original_role": "client",
+            "original_mangled": "_ZN8Presonus18ChannelGroupFilterC1Ei",
+            "host_entry": "base",
+            "input": [
+              1,
+              1
+            ],
+            "host": "bad_alloc 1 1",
+            "native": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "original_elf_sha256": "304c6cd1f7b4319c4f82ceaa241ab59736a0a6a8495dc2a980d855ec5aa449a0",
+            "original_role": "client",
+            "original_mangled": "_ZN8Presonus18ChannelGroupFilterC1Ei",
+            "host_entry": "base",
+            "input": [
+              5,
+              1
+            ],
+            "host": "bad_alloc 1 1",
+            "native": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "original_elf_sha256": "304c6cd1f7b4319c4f82ceaa241ab59736a0a6a8495dc2a980d855ec5aa449a0",
+            "original_role": "client",
+            "original_mangled": "_ZN8Presonus18ChannelGroupFilterC1Ei",
+            "host_entry": "base",
+            "input": [
+              6,
+              1
+            ],
+            "host": "bad_alloc 1 1",
+            "native": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "original_elf_sha256": "304c6cd1f7b4319c4f82ceaa241ab59736a0a6a8495dc2a980d855ec5aa449a0",
+            "original_role": "client",
+            "original_mangled": "_ZN8Presonus18ChannelGroupFilterC1Ei",
+            "host_entry": "base",
+            "input": [
+              11,
+              1
+            ],
+            "host": "bad_alloc 1 1",
+            "native": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "original_elf_sha256": "9320c53b9bccf379a823ce4b24822b29eae4f5558f9221925c935adfc7a16f07",
+            "original_role": "server",
+            "original_mangled": "_ZN8Presonus18ChannelGroupFilterC1Ei",
+            "host_entry": "base",
+            "input": [
+              1,
+              1
+            ],
+            "host": "bad_alloc 1 1",
+            "native": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "original_elf_sha256": "9320c53b9bccf379a823ce4b24822b29eae4f5558f9221925c935adfc7a16f07",
+            "original_role": "server",
+            "original_mangled": "_ZN8Presonus18ChannelGroupFilterC1Ei",
+            "host_entry": "base",
+            "input": [
+              5,
+              1
+            ],
+            "host": "bad_alloc 1 1",
+            "native": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "original_elf_sha256": "9320c53b9bccf379a823ce4b24822b29eae4f5558f9221925c935adfc7a16f07",
+            "original_role": "server",
+            "original_mangled": "_ZN8Presonus18ChannelGroupFilterC1Ei",
+            "host_entry": "base",
+            "input": [
+              6,
+              1
+            ],
+            "host": "bad_alloc 1 1",
+            "native": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "original_elf_sha256": "9320c53b9bccf379a823ce4b24822b29eae4f5558f9221925c935adfc7a16f07",
+            "original_role": "server",
+            "original_mangled": "_ZN8Presonus18ChannelGroupFilterC1Ei",
+            "host_entry": "base",
+            "input": [
+              11,
+              1
+            ],
+            "host": "bad_alloc 1 1",
+            "native": [
+              0,
+              0,
+              0
+            ]
+          }
+        ],
+        "negative_count_differences_outside_source_port_domain": [
+          {
+            "original_elf_sha256": "304c6cd1f7b4319c4f82ceaa241ab59736a0a6a8495dc2a980d855ec5aa449a0",
+            "original_role": "client",
+            "original_mangled": "_ZN8Presonus18ChannelGroupFilterC1Ei",
+            "host_entry": "base",
+            "input": [
+              -1,
+              0
+            ],
+            "host": "length_error 0 1",
+            "native": [
+              -1,
+              0,
+              0
+            ]
+          },
+          {
+            "original_elf_sha256": "9320c53b9bccf379a823ce4b24822b29eae4f5558f9221925c935adfc7a16f07",
+            "original_role": "server",
+            "original_mangled": "_ZN8Presonus18ChannelGroupFilterC1Ei",
+            "host_entry": "base",
+            "input": [
+              -1,
+              0
+            ],
+            "host": "length_error 0 1",
+            "native": [
+              -1,
+              0,
+              0
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "validation_domain": "For valid constructor counts compare zero, one, full five, six, and capacity rounding with actual pinned CCL bool vector. Independently cover range/variant and allocation refusal behavior with explicit domain limits.",
+  "formatter_version": "clang-format version 23.1.3",
+  "format_argv": [
+    "uc-library/.venv/bin/clang-format",
+    "--style=file",
+    "--fallback-style=LLVM",
+    "--dry-run",
+    "--Werror",
+    "uc-library/src/Presonus/ChannelGroupFilter.cpp",
+    "uc-library/include/presonus/ChannelGroupFilter.hpp",
+    "uc-library/tests/recovery/sqlite_channel_group_filter_existing_c1ei/Replay.cpp"
+  ],
+  "driver_sha256": "76452e4766f13d1a0a3847cd86870827192fdec63b0869cbcfde1b96bcd4ae6f",
+  "ccl_commit": "e8cbdea4a4a20e15111f5a690798a259c0374b31",
+  "compiler_version": "c++ (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0",
+  "producer_hashes": {
+    "uc-library/tests/recovery/sqlite_channel_group_filter_existing_c1ei/check.py": "102f4af8566d6b571225c28759540b1d3950f85064bae10a18791a5cba612c56",
+    "uc-library/tests/recovery/sqlite_channel_group_filter_existing_c1ei/native.py": "22b82e9f47a84ce009279ff173b7db79ddaeaeaf632c28d22c54a9afd4323908"
+  },
+  "provider_archives": {
+    "/home/rs/projects/opencs/ai-line-analysis/temp/core-upstream/root-integration-01/upstream-core/sdk/lib/libcorelib.a": "5a2c8bbb20d8d194ff4f5047118696afa918a046b01739c4257416044e83f5f3",
+    "/home/rs/projects/opencs/ai-line-analysis/temp/core-upstream/root-integration-01/upstream-core/sdk/lib/libpresonus_core_allocator.a": "69892fbcec9a50a140462982073c686a67ca4763dfb5dfa190534d022b78a40d",
+    "/home/rs/projects/opencs/ai-line-analysis/temp/core-upstream/root-integration-01/upstream-core/sdk/lib/libpresonus_zlib.a": "9095c54154b7617d8f283d7858ae45218cad1ba92e54e04f983dc0a7151c6c93"
+  },
+  "limitations": [
+    "No source edits on this evidence-only review. Negative or overflowing constructor counts are outside the incumbent source-port domain.",
+    "Native ARM code, pinned CCL resize bridge, artificial memory and guarded typed bool tests. Native provider instructions, ARM ABI interoperability, exceptional unwinding and hardware are outside scope."
+  ],
+  "implementation_handoff": null
+}

@@ -41,6 +41,7 @@ public:
   int getNumParameters() const override;
   float setValue(int, float) override;
   void getParameterInfo(ParamInfo &, int) const override;
+  void doUpdates() override;
   void setDirty();
   void updateFilters();
   void calcParams(int);

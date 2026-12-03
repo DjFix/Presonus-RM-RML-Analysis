@@ -19,6 +19,7 @@ public:
   const FocusInfo &sourcePortSnapshot() const noexcept { return snapshot_; }
   class FindFilter : public Core::Portable::ViewFilter {
   public:
+    explicit FindFilter(FocusInfo &info);
     explicit FindFilter(const FocusInfo &info) : info(info) {}
     bool matches(const Core::Portable::View *view) const override;
 

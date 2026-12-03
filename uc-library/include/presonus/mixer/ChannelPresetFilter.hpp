@@ -17,6 +17,8 @@ public:
     return id == IStorageFilter::kTypeID ? static_cast<IStorageFilter *>(this)
                                          : nullptr;
   }
+  // Independent source-port rebinding, including null; no original ABI claim.
+  void setTarget(void *target) { target_ = target; }
   bool shouldLoad(int typeId, const char *name, void *object) const override;
   bool shouldSave(int typeId, const char *name, void *object) const override;
 

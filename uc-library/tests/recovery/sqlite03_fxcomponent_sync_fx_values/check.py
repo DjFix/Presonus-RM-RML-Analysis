@@ -26,6 +26,14 @@ DOMAIN = (
 )
 PROVIDER_SHA = "58c4ef71fff9f6697411a937a4e691a36fcd4419b2e609190e9432f93896dc8f"
 
+# Explicit canonical-provider successor; retained peer-overlay bindings above
+# remain historical and are never relabeled as executing the new provider.
+CANONICAL_PROVIDER_SHA = '8c17b02555ef3f32d7fffde5ef36cb769e7f2a7efb44f5a531fcddd0e8355dc2'
+CANONICAL_PROVIDER_HEADER_SHA = '53476603b2f9e68c11337c881c02a4ae09849f3d35f321679a2d45e34d479b83'
+CANONICAL_PROVIDER_DEPENDENCIES = {'uc-library/include/presonus/dsp/ControllerProperties.hpp': 'f8cfb4eea24259d7ecdbbbd2fed88c4a5c0e564d1d68920448bf7367de363cae', 'uc-library/include/presonus/dsp/ControllerInfo.hpp': '9ba3a8d823d1a57320302ad8e1d3ec97d72eea32409e81a7fb48def71a983c85'}
+PREVIOUS_CHECK_SHA256 = 'f3919f122d140535a649245145e63fc4d758a8046a31bab1e6cc905075f72772'
+
+
 
 def digest(path):
     with Path(path).open("rb") as stream:
@@ -134,8 +142,10 @@ def main():
         if args.action == "canonical":
             if args.integration is None or args.out is None:
                 parser.error("canonical mode requires --integration and --out")
-            assert digest(PROVIDER) == PROVIDER_SHA
-            assert digest(PROVIDER_HEADER) == PROVIDER_HEADER_SHA
+            assert digest(PROVIDER) == CANONICAL_PROVIDER_SHA
+            assert digest(PROVIDER_HEADER) == CANONICAL_PROVIDER_HEADER_SHA
+            for path, expected in CANONICAL_PROVIDER_DEPENDENCIES.items():
+                assert digest(path) == expected, path
             symbols(args.object, args.exe)
             receipt = {
                 "behavior_validated": True,
@@ -148,6 +158,14 @@ def main():
                 "object_sha256": digest(args.object),
                 "executable_sha256": digest(args.exe),
                 "provider_source_sha256": digest(PROVIDER),
+                "provider_binding_successor": {
+                    "previous_check_sha256": PREVIOUS_CHECK_SHA256,
+                    "current_check_sha256": digest(__file__),
+                    "historical_overlay_source_sha256": PROVIDER_SHA,
+                    "historical_overlay_header_sha256": PROVIDER_HEADER_SHA,
+                    "current_dependencies": {path: digest(path) for path in CANONICAL_PROVIDER_DEPENDENCIES},
+                    "scope": "Source-provider binding refresh only; unchanged native/replay/symbol checks and bounded DOMAIN. New doUpdates body is not exercised or credited here.",
+                },
                 "provider_header_sha256": digest(PROVIDER_HEADER),
                 "integration_sha256": digest(args.integration),
             }

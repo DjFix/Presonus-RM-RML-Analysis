@@ -4,6 +4,7 @@ namespace Presonus {
 MuteGroupBase::MuteGroupBase(Mixer::MixerComponentBase &mixer)
     : state(ownedState), mixer(&mixer) {}
 MuteGroupBase::~MuteGroupBase() = default;
+void MuteGroupBase::store() {}
 bool MuteGroupBase::validStatus(Core::Portable::Parameter *p) const {
   if (!p)
     return false;

@@ -59,6 +59,8 @@ public:
   int portableMemberCount() const { return state.members.count(); }
   // Portable void declaration; original ordinary return remains unresolved.
   virtual void activate();
+  // Portable void; original ordinary return declaration remains unresolved.
+  virtual void store();
   presonus::mute_group_port::State &portableState() { return state; }
   const presonus::mute_group_port::State &portableState() const {
     return state;

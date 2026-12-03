@@ -1,0 +1,147 @@
+{
+  "originals": [
+    {
+      "catalog_revision": 0,
+      "history": [],
+      "notes": "",
+      "original": {
+        "address": 378244,
+        "anchor": "e4ac336ea9a3d159c3311f3dd39b2a9d09219446f010b8ac1baefecce10290ee",
+        "architecture": "arm",
+        "elf": "304c6cd1f7b4319c4f82ceaa241ab59736a0a6a8495dc2a980d855ec5aa449a0",
+        "elf_path": "rootfs/CS18_v13840/home/root/surface",
+        "file_offset": 345476,
+        "firmware": "CS18AI surface 13840",
+        "mangled": "_ZN8Presonus18ChannelGroupFilterC2Ei",
+        "range_hex": "0dc0a0e1a4209fe530d82de90030a0e304b04ce205c0a0e30050a0e10140a0e1043080e5083080e50c3080e50310a0e1002080e510c080e5f80000eb0c3095e5030054e10c0000ca084085e5000053e3070000da0010a0e30100a0e1043095e50100c3e70c2095e5011081e2020051e1f9ffffba0500a0e130a89de80500a0e10410a0e1e50000eb000050e30c3095150c309505ecffff0aeaffffea0040a0e10500a0e1290100eb0400a0e1ffb9feeb209c1900",
+        "range_sha256": "480d22999afce2f9579c81962b38cc8c38a4947e94273c6f7e529c64f7a1ae85",
+        "role": "client",
+        "section": 12,
+        "section_name": ".text",
+        "size": 180
+      }
+    },
+    {
+      "catalog_revision": 0,
+      "history": [],
+      "notes": "",
+      "original": {
+        "address": 57436,
+        "anchor": "a356d80170edd545e7d8a31d87de52e10e8a163f4e334c5647796a3cd9484d11",
+        "architecture": "arm",
+        "elf": "9320c53b9bccf379a823ce4b24822b29eae4f5558f9221925c935adfc7a16f07",
+        "elf_path": "rootfs/RML16AI_Rack_13731/home/root/mixer",
+        "file_offset": 24668,
+        "firmware": "RM/RML mixer 13731",
+        "mangled": "_ZN8Presonus18ChannelGroupFilterC2Ei",
+        "range_hex": "0dc0a0e1a4209fe530d82de90030a0e304b04ce205c0a0e30050a0e10140a0e1043080e5083080e50c3080e50310a0e1002080e510c080e5f80000eb0c3095e5030054e10c0000ca084085e5000053e3070000da0010a0e30100a0e1043095e50100c3e70c2095e5011081e2020051e1f9ffffba0500a0e130a89de80500a0e10410a0e1e50000eb000050e30c3095150c309505ecffff0aeaffffea0040a0e10500a0e1290100eb0400a0e1f0f2ffebb88c1500",
+        "range_sha256": "7cde54649d2f0051483a4275bbe7a3d92904a3cdcc430237de42d004d8f83ece",
+        "role": "server",
+        "section": 12,
+        "section_name": ".text",
+        "size": 180
+      }
+    }
+  ],
+  "owner": "sqlite_channel_group_filter_review",
+  "read_files": [
+    "temp/recovery-work/rolling-c001-20261124/acceptance/sqlite-only-custody/HISTORICAL-RESERVATION-IMPORT.json",
+    "temp/recovery-work/rolling-c001-20261124/selection/independent-class-intake-1900/CHANNEL_GROUP_FILTER_C2Ei_ROLE_EQUIVALENCE.json",
+    "temp/recovery-work/rolling-c001-20261124/selection/rolling-owner-selection-current/sqlite-only-cycle02/next-wave/CHANNEL_GROUP_FILTER_DIRECT_EVIDENCE.json",
+    "third_party/ccl-framework/core/public/corevector.h",
+    "uc-library/include/presonus/ChannelGroupFilter.hpp",
+    "uc-library/src/Presonus/ChannelGroupFilter.cpp"
+  ],
+  "task": {
+    "id": "sqlite_channel_group_filter_existing_c2ei",
+    "mode": "research",
+    "namespace": "Presonus::ChannelGroupFilter",
+    "objective": "Audit existing ChannelGroupFilter C2Ei on both original firmware roles.",
+    "originals": [
+      {
+        "address": 378244,
+        "anchor": "e4ac336ea9a3d159c3311f3dd39b2a9d09219446f010b8ac1baefecce10290ee",
+        "elf": "304c6cd1f7b4319c4f82ceaa241ab59736a0a6a8495dc2a980d855ec5aa449a0",
+        "firmware": "CS18AI surface 13840",
+        "mangled": "_ZN8Presonus18ChannelGroupFilterC2Ei",
+        "range_sha256": "480d22999afce2f9579c81962b38cc8c38a4947e94273c6f7e529c64f7a1ae85",
+        "role": "client",
+        "section": 12,
+        "size": 180
+      },
+      {
+        "address": 57436,
+        "anchor": "a356d80170edd545e7d8a31d87de52e10e8a163f4e334c5647796a3cd9484d11",
+        "elf": "9320c53b9bccf379a823ce4b24822b29eae4f5558f9221925c935adfc7a16f07",
+        "firmware": "RM/RML mixer 13731",
+        "mangled": "_ZN8Presonus18ChannelGroupFilterC2Ei",
+        "range_sha256": "7cde54649d2f0051483a4275bbe7a3d92904a3cdcc430237de42d004d8f83ece",
+        "role": "server",
+        "section": 12,
+        "size": 180
+      }
+    ],
+    "owned_files": [
+      "uc-library/tests/recovery/sqlite_channel_group_filter_existing_c2ei/native.py",
+      "uc-library/tests/recovery/sqlite_channel_group_filter_existing_c2ei/Replay.cpp",
+      "uc-library/tests/recovery/sqlite_channel_group_filter_existing_c2ei/check.py",
+      "uc-library/tests/recovery/sqlite_channel_group_filter_existing_c2ei/fixtures.json",
+      "uc-library/candidates/sqlite_channel_group_filter_existing_c2ei/REVIEW.json"
+    ],
+    "review": {
+      "domain": "For valid constructor counts compare zero, one, full five, six, and capacity rounding with actual pinned CCL bool vector. Independently cover range/variant and allocation refusal behavior with explicit domain limits.",
+      "equivalence": {
+        "path": "temp/recovery-work/rolling-c001-20261124/selection/independent-class-intake-1900/CHANNEL_GROUP_FILTER_C2Ei_ROLE_EQUIVALENCE.json",
+        "sha256": "c7eea48949f8223eed752a42ef6f655811cb1109f92d16f3d086e2236bc8135a"
+      },
+      "evidence": [
+        {
+          "path": "temp/recovery-work/rolling-c001-20261124/selection/rolling-owner-selection-current/sqlite-only-cycle02/next-wave/CHANNEL_GROUP_FILTER_DIRECT_EVIDENCE.json",
+          "sha256": "c34b6a7bf7e24e8ff0ee7d8a5d233d6f17e184b9affe6292a4bf7b8423903abe"
+        },
+        {
+          "path": "temp/recovery-work/rolling-c001-20261124/acceptance/sqlite-only-custody/HISTORICAL-RESERVATION-IMPORT.json",
+          "sha256": "a209014a66e0852f03a728315ce4b84e1a0380a6bb4b431a34c54f942f69c3ae"
+        }
+      ],
+      "historical_notes_reviewed": true,
+      "limitations": [
+        "No source edits on this evidence-only review. Negative or overflowing constructor counts are outside the incumbent source-port domain."
+      ],
+      "oracle_plan": "Run the exact original in both roles, with named CCL calls as actual provider boundaries. Independently run current canonical production source with real CCL and inspect symbols in both role archives. Assess normal entry and complete/base constructor host aliases separately; do not give a new reconstruction credit.",
+      "providers": [
+        {
+          "path": "uc-library/include/presonus/ChannelGroupFilter.hpp",
+          "sha256": "e5a3615b928053e7a2dd2cdd3e9c99c076b80ed0a23f45d9a165a7330d353b02"
+        },
+        {
+          "path": "uc-library/src/Presonus/ChannelGroupFilter.cpp",
+          "sha256": "5472596bc71146043b624108d75ae09f421aff2101d79f3c10cf94c796b12428"
+        },
+        {
+          "path": "third_party/ccl-framework/core/public/corevector.h",
+          "sha256": "49634ef286112cfa48357391a3cdddbee86e76cfe5e820b6b74c6ec913aeed32"
+        }
+      ],
+      "required_provider_paths": [
+        "uc-library/include/presonus/ChannelGroupFilter.hpp",
+        "uc-library/src/Presonus/ChannelGroupFilter.cpp",
+        "third_party/ccl-framework/core/public/corevector.h"
+      ],
+      "reviewer": "Read-only SQLite existing-result intake"
+    },
+    "sources": {
+      "third_party/ccl-framework/core/public/corevector.h": "49634ef286112cfa48357391a3cdddbee86e76cfe5e820b6b74c6ec913aeed32",
+      "uc-library/include/presonus/ChannelGroupFilter.hpp": "e5a3615b928053e7a2dd2cdd3e9c99c076b80ed0a23f45d9a165a7330d353b02",
+      "uc-library/src/Presonus/ChannelGroupFilter.cpp": "5472596bc71146043b624108d75ae09f421aff2101d79f3c10cf94c796b12428"
+    },
+    "work_type": "review_existing_result"
+  },
+  "write_files": [
+    "uc-library/candidates/sqlite_channel_group_filter_existing_c2ei/REVIEW.json",
+    "uc-library/tests/recovery/sqlite_channel_group_filter_existing_c2ei/Replay.cpp",
+    "uc-library/tests/recovery/sqlite_channel_group_filter_existing_c2ei/check.py",
+    "uc-library/tests/recovery/sqlite_channel_group_filter_existing_c2ei/fixtures.json",
+    "uc-library/tests/recovery/sqlite_channel_group_filter_existing_c2ei/native.py"
+  ]
+}

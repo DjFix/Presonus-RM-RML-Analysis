@@ -37,6 +37,23 @@ void FileMuteGroup::activate() {
   if (mixer->saveServices.parameters->load(storage))
     cacheMutes(attributes);
 }
+void FileMuteGroup::store() {
+  if (!mixer || !mixer->saveServices.parameters || !parameter_ || !mixerData)
+    throw std::logic_error("mute storage providers are not bound");
+  Core::Portable::DefaultAllocatedAttributes attributes;
+  Core::Portable::AttributesBuilder builder(attributes, true);
+  Filter filter;
+  Core::Portable::OutputStorage storage(builder, &filter);
+  if (!mixer->saveServices.parameters->save(storage))
+    return;
+  storing_ = true;
+  cacheMutes(attributes);
+  parameter_->setValue(1.f, true);
+  storing_ = false;
+  Core::Portable::ArchiveUtils::saveInBackground(
+      filename_, attributes, nullptr, Core::Portable::Archiver::kJSON,
+      Core::Portable::FileStorageContext::kCopy, 0);
+}
 void FileMuteGroup::cacheMutes(const Core::Portable::Attributes &attributes) {
   if (!mixerData)
     throw std::logic_error("mute mixer data is not bound");

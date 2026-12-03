@@ -87,6 +87,9 @@ def main():
         (work / 'commands.json').write_text(json.dumps(commands, indent=2) + '\n')
         result.check_returncode()
         return result.stdout
+    # Reviewed successor preflight reads actual canonical products after barrier.
+    import binding
+    canonical_binding = binding.capture(ROOT, executable)
     packet = args.packet.resolve(strict=True)
     manifest = json.loads((packet / 'MANIFEST.json').read_text())
     for path, expected in manifest.get('internal_files_sha256', {}).items():
@@ -96,7 +99,7 @@ def main():
     bindings = {str(executable): digest(executable),
                 str(packet / 'MANIFEST.json'): digest(packet / 'MANIFEST.json'),
                 str(HERE / 'targets.json'): digest(HERE / 'targets.json'),
-                **{str(HERE / n): digest(HERE / n) for n in ('native.py', 'check.py', 'Replay.cpp', 'CMakeLists.txt')}}
+                **{str(HERE / n): digest(HERE / n) for n in ('native.py', 'check.py', 'Replay.cpp', 'CMakeLists.txt', 'binding.py', 'expanded-input-bindings.json')}}
     current_sources = [
         'uc-library/src/Presonus/Panel/PhantomPowerControl.cpp',
         'uc-library/src/Presonus/Panel/control.cpp',
@@ -119,6 +122,7 @@ def main():
     assert {(r['original_elf_sha256'], r['mangled']) for r in target_rows} == {
         (r['original']['original_elf_sha256'], r['original']['mangled']) for r in native['cases']}
     comparisons = compare(native, host)
+    assert all(digest(Path(path)) == expected for path, expected in canonical_binding['seal_paths'].items())
     assert all(digest(Path(path)) == expected for path, expected in bindings.items())
     assert all(digest(ROOT / path) == expected for path, expected in expanded.items())
     bindings.update(expanded)
@@ -126,6 +130,7 @@ def main():
               'passed': True, 'compilation_inside_checker': False,
               'reconstruction_handoff': False, 'readiness_admission': False,
               'bindings': bindings, 'commands': commands,
+              'actual_canonical_binding': canonical_binding,
               'native_result_sha256': digest(work / 'native.json'),
               'host_result_sha256': digest(work / 'host.json'),
               'comparisons': comparisons,

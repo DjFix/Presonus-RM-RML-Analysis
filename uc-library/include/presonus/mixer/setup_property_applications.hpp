@@ -44,7 +44,7 @@ public:
   bool isNetworkClientReady() const override;
   UC::ClientRootComponent *
   createClientComponent(const UC::NetworkItem &) override = 0;
-  void releaseClientComponent(UC::ClientRootComponent *) override = 0;
+  void releaseClientComponent(UC::ClientRootComponent *) override;
   virtual NOAA::NOAASetupProperty getNOAASetupProperty() const = 0;
 
 protected:

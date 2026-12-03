@@ -49,6 +49,10 @@ public:
   ~FileWriter() override;
   bool writeData(const FileDataEvent &) override;
 
+protected:
+  // Independent read-only accessor; no original symbol or layout claim.
+  bool wasSuccessful() const noexcept { return success; }
+
 private:
   bool success;
   friend struct presonus::uc::FileServicesStateAccess;

@@ -971,6 +971,15 @@ or context compaction, together with the publisher polling cadence above.
   because an archive was being regenerated, retain the failure and resume only
   that link after the barrier when object/source hashes still match; do not
   rebuild unchanged objects or replace the missing provider with a stub.
+- This shared-artifact barrier applies to every `cmake --build`, including a
+  single test target: transitive custom targets can regenerate provider archives.
+  Before starting any build, suspend worker links/archive hashing and confirm
+  no active reader/link; after exit 0 release the barrier explicitly. Never infer
+  archive stability from a test-only target name. Keep completed worker objects
+  and retry only invalidated link/binding steps after a concurrent rebuild.
+  Save the build argv and terminal exit code beside its log, so continuation
+  can verify completion without repeating a build merely to recover a lost
+  tool-session result. Inspect the live process and durable receipt first.
 - When validating several new test targets, use one common build (`cmake
   --build BUILD --parallel N`) or an existing aggregate target. Do not pass a
   list of individual Make targets: each recursive target can repeat the shared

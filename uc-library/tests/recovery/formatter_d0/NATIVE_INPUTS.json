@@ -1,0 +1,592 @@
+{
+  "ChDelayFormatter": {
+    "originals": [
+      {
+        "address": 66096,
+        "anchor": "2e14801450d562a56bcf32409c6a821ea587f6e094a02d41ac81612212fb246c",
+        "architecture": "arm",
+        "elf": "304c6cd1f7b4319c4f82ceaa241ab59736a0a6a8495dc2a980d855ec5aa449a0",
+        "elf_path": "rootfs/CS18_v13840/home/root/surface",
+        "file_offset": 33328,
+        "firmware": "CS18AI surface 13840",
+        "mangled": "_ZN8Presonus5Mixer16ChDelayFormatterD0Ev",
+        "range_hex": "0dc0a0e110d82de918309fe504b04ce204d04de20040a0e1003080e5c2eaffeb0400a0e110a89de9b8951800",
+        "range_sha256": "84c2c60649ecf455fc250de67d73b9dc6f6f70bf4ca4bca2587f759cc446b807",
+        "role": "client",
+        "section": 12,
+        "section_name": ".text",
+        "size": 44
+      },
+      {
+        "address": 142744,
+        "anchor": "dae31e4af61c9c6aa20aac3daf3b2d46fdd3de999fde8bfb4a88d5e5fa89bc69",
+        "architecture": "arm",
+        "elf": "9320c53b9bccf379a823ce4b24822b29eae4f5558f9221925c935adfc7a16f07",
+        "elf_path": "rootfs/RML16AI_Rack_13731/home/root/mixer",
+        "file_offset": 109976,
+        "firmware": "RM/RML mixer 13731",
+        "mangled": "_ZN8Presonus5Mixer16ChDelayFormatterD0Ev",
+        "range_hex": "0dc0a0e110d82de918309fe504b04ce204d04de20040a0e1003080e5959fffeb0400a0e110a89de9c0d91500",
+        "range_sha256": "3bdebe7736821dbead2bb3f018799c91802bd5aea4be1b764543360e5fc1b605",
+        "role": "server",
+        "section": 12,
+        "section_name": ".text",
+        "size": 44
+      }
+    ],
+    "roles": [
+      {
+        "anchor": "2e14801450d562a56bcf32409c6a821ea587f6e094a02d41ac81612212fb246c",
+        "elf": "304c6cd1f7b4319c4f82ceaa241ab59736a0a6a8495dc2a980d855ec5aa449a0",
+        "role": "client",
+        "range_sha256": "84c2c60649ecf455fc250de67d73b9dc6f6f70bf4ca4bca2587f759cc446b807",
+        "operator_delete": {
+          "address": 44380,
+          "mangled": [
+            "_ZdlPv@@GLIBCXX_3.4"
+          ]
+        },
+        "normalized_application_instructions": [
+          "mov ip, sp",
+          "push {r4, fp, ip, lr, pc}",
+          "ldr r3, [pc, #0x18]",
+          "sub fp, ip, #4",
+          "sub sp, sp, #4",
+          "mov r4, r0",
+          "str r3, [r0]",
+          "bl operator delete(void*)",
+          "mov r0, r4",
+          "ldmib sp, {r4, fp, sp, pc}"
+        ],
+        "data_scope": "Last range word is a separate role vptr literal; original proof must retain and observe its own value."
+      },
+      {
+        "anchor": "dae31e4af61c9c6aa20aac3daf3b2d46fdd3de999fde8bfb4a88d5e5fa89bc69",
+        "elf": "9320c53b9bccf379a823ce4b24822b29eae4f5558f9221925c935adfc7a16f07",
+        "role": "server",
+        "range_sha256": "3bdebe7736821dbead2bb3f018799c91802bd5aea4be1b764543360e5fc1b605",
+        "operator_delete": {
+          "address": 44048,
+          "mangled": [
+            "_ZdlPv@@GLIBCXX_3.4"
+          ]
+        },
+        "normalized_application_instructions": [
+          "mov ip, sp",
+          "push {r4, fp, ip, lr, pc}",
+          "ldr r3, [pc, #0x18]",
+          "sub fp, ip, #4",
+          "sub sp, sp, #4",
+          "mov r4, r0",
+          "str r3, [r0]",
+          "bl operator delete(void*)",
+          "mov r0, r4",
+          "ldmib sp, {r4, fp, sp, pc}"
+        ],
+        "data_scope": "Last range word is a separate role vptr literal; original proof must retain and observe its own value."
+      }
+    ],
+    "captured_arm_allocator_inputs": {
+      "client": {
+        "operator_delete": {
+          "path": "rootfs/CS18_v13840/usr/lib/libstdc++.so.6.0.10",
+          "sha256": "c523a78aa347276b59ae9b373a15a79fa623b84574a67739475aa2ea44a66cf3"
+        },
+        "free": {
+          "path": "rootfs/CS18_v13840/lib/libc-2.9.so",
+          "sha256": "0cc1cb572b2a2cc52f51adf82acd1be7eb5e08f96049b04e280ebad594636efb"
+        }
+      },
+      "server": {
+        "operator_delete": {
+          "path": "rootfs/RML16AI_Rack_13731/usr/lib/libstdc++.so.6.0.10",
+          "sha256": "c523a78aa347276b59ae9b373a15a79fa623b84574a67739475aa2ea44a66cf3"
+        },
+        "free": {
+          "path": "rootfs/RML16AI_Rack_13731/lib/libc-2.9.so",
+          "sha256": "0cc1cb572b2a2cc52f51adf82acd1be7eb5e08f96049b04e280ebad594636efb"
+        }
+      }
+    },
+    "role_manifest_provenance": {
+      "path": "temp/recovery-work/rolling-c001-20261124/selection/rolling-owner-selection-current/sqlite-only-cycle02/next-wave/catalog-wide/formatter-indicators/review-d0/ChDelayFormatter_D0_ROLE_AND_PRIOR_SCOPE.json",
+      "sha256": "a921fdf6480085a0798c267a5d65fcb899865b1f299f2169bf0b2cf46f358673"
+    },
+    "retained_review": {
+      "path": "evidence/recovery/2026-11-24/rolling-c001/formatter-d0-existing-review/ChDelayFormatter/REVIEW.json",
+      "sha256": "c5486867dc2b7d7963fc493fe1b6db6b9f64c81868245b38de1ada56064f51db"
+    }
+  },
+  "ChGainFormatter": {
+    "originals": [
+      {
+        "address": 66052,
+        "anchor": "7d34dd01ebc2afe98d870f13caf7cfff64fca96bd67b7713d4d49de3c2956623",
+        "architecture": "arm",
+        "elf": "304c6cd1f7b4319c4f82ceaa241ab59736a0a6a8495dc2a980d855ec5aa449a0",
+        "elf_path": "rootfs/CS18_v13840/home/root/surface",
+        "file_offset": 33284,
+        "firmware": "CS18AI surface 13840",
+        "mangled": "_ZN8Presonus5Mixer15ChGainFormatterD0Ev",
+        "range_hex": "0dc0a0e110d82de918309fe504b04ce204d04de20040a0e1003080e5cdeaffeb0400a0e110a89de9b8951800",
+        "range_sha256": "460345df68fe3db66cf13504ab638d145371316d5b49490b7121349e83187ef5",
+        "role": "client",
+        "section": 12,
+        "section_name": ".text",
+        "size": 44
+      },
+      {
+        "address": 142700,
+        "anchor": "1fb4043d1c09ea836cdc521023153e91e5c12dcfa3772e85e45368fd8f62423a",
+        "architecture": "arm",
+        "elf": "9320c53b9bccf379a823ce4b24822b29eae4f5558f9221925c935adfc7a16f07",
+        "elf_path": "rootfs/RML16AI_Rack_13731/home/root/mixer",
+        "file_offset": 109932,
+        "firmware": "RM/RML mixer 13731",
+        "mangled": "_ZN8Presonus5Mixer15ChGainFormatterD0Ev",
+        "range_hex": "0dc0a0e110d82de918309fe504b04ce204d04de20040a0e1003080e5a09fffeb0400a0e110a89de9c0d91500",
+        "range_sha256": "7e446bad07cf60331e294a71adbd52dc8b80ae9e5c5ebcfeee56d9ca494c120d",
+        "role": "server",
+        "section": 12,
+        "section_name": ".text",
+        "size": 44
+      }
+    ],
+    "roles": [
+      {
+        "anchor": "7d34dd01ebc2afe98d870f13caf7cfff64fca96bd67b7713d4d49de3c2956623",
+        "elf": "304c6cd1f7b4319c4f82ceaa241ab59736a0a6a8495dc2a980d855ec5aa449a0",
+        "role": "client",
+        "range_sha256": "460345df68fe3db66cf13504ab638d145371316d5b49490b7121349e83187ef5",
+        "operator_delete": {
+          "address": 44380,
+          "mangled": [
+            "_ZdlPv@@GLIBCXX_3.4"
+          ]
+        },
+        "normalized_application_instructions": [
+          "mov ip, sp",
+          "push {r4, fp, ip, lr, pc}",
+          "ldr r3, [pc, #0x18]",
+          "sub fp, ip, #4",
+          "sub sp, sp, #4",
+          "mov r4, r0",
+          "str r3, [r0]",
+          "bl operator delete(void*)",
+          "mov r0, r4",
+          "ldmib sp, {r4, fp, sp, pc}"
+        ],
+        "data_scope": "Last range word is a separate role vptr literal; original proof must retain and observe its own value."
+      },
+      {
+        "anchor": "1fb4043d1c09ea836cdc521023153e91e5c12dcfa3772e85e45368fd8f62423a",
+        "elf": "9320c53b9bccf379a823ce4b24822b29eae4f5558f9221925c935adfc7a16f07",
+        "role": "server",
+        "range_sha256": "7e446bad07cf60331e294a71adbd52dc8b80ae9e5c5ebcfeee56d9ca494c120d",
+        "operator_delete": {
+          "address": 44048,
+          "mangled": [
+            "_ZdlPv@@GLIBCXX_3.4"
+          ]
+        },
+        "normalized_application_instructions": [
+          "mov ip, sp",
+          "push {r4, fp, ip, lr, pc}",
+          "ldr r3, [pc, #0x18]",
+          "sub fp, ip, #4",
+          "sub sp, sp, #4",
+          "mov r4, r0",
+          "str r3, [r0]",
+          "bl operator delete(void*)",
+          "mov r0, r4",
+          "ldmib sp, {r4, fp, sp, pc}"
+        ],
+        "data_scope": "Last range word is a separate role vptr literal; original proof must retain and observe its own value."
+      }
+    ],
+    "captured_arm_allocator_inputs": {
+      "client": {
+        "operator_delete": {
+          "path": "rootfs/CS18_v13840/usr/lib/libstdc++.so.6.0.10",
+          "sha256": "c523a78aa347276b59ae9b373a15a79fa623b84574a67739475aa2ea44a66cf3"
+        },
+        "free": {
+          "path": "rootfs/CS18_v13840/lib/libc-2.9.so",
+          "sha256": "0cc1cb572b2a2cc52f51adf82acd1be7eb5e08f96049b04e280ebad594636efb"
+        }
+      },
+      "server": {
+        "operator_delete": {
+          "path": "rootfs/RML16AI_Rack_13731/usr/lib/libstdc++.so.6.0.10",
+          "sha256": "c523a78aa347276b59ae9b373a15a79fa623b84574a67739475aa2ea44a66cf3"
+        },
+        "free": {
+          "path": "rootfs/RML16AI_Rack_13731/lib/libc-2.9.so",
+          "sha256": "0cc1cb572b2a2cc52f51adf82acd1be7eb5e08f96049b04e280ebad594636efb"
+        }
+      }
+    },
+    "role_manifest_provenance": {
+      "path": "temp/recovery-work/rolling-c001-20261124/selection/rolling-owner-selection-current/sqlite-only-cycle02/next-wave/catalog-wide/formatter-indicators/review-d0/ChGainFormatter_D0_ROLE_AND_PRIOR_SCOPE.json",
+      "sha256": "fa0cbffff28ddf793afedfd6c4d0b4cb13e82f59162988b2054403d2ffc76c0e"
+    },
+    "retained_review": {
+      "path": "evidence/recovery/2026-11-24/rolling-c001/formatter-d0-existing-review/ChGainFormatter/REVIEW.json",
+      "sha256": "713a01367375b8e27f8752eeb04aa0788be0b5de0f873ecf445e7aff648114bb"
+    }
+  },
+  "ChHPFFormatter": {
+    "originals": [
+      {
+        "address": 66140,
+        "anchor": "a2209aa4a0440ae715dd5447fc864cd6fefee6c47b1abff7a21c27c1a6e110e0",
+        "architecture": "arm",
+        "elf": "304c6cd1f7b4319c4f82ceaa241ab59736a0a6a8495dc2a980d855ec5aa449a0",
+        "elf_path": "rootfs/CS18_v13840/home/root/surface",
+        "file_offset": 33372,
+        "firmware": "CS18AI surface 13840",
+        "mangled": "_ZN8Presonus5Mixer14ChHPFFormatterD0Ev",
+        "range_hex": "0dc0a0e110d82de918309fe504b04ce204d04de20040a0e1003080e5b7eaffeb0400a0e110a89de9b8951800",
+        "range_sha256": "f253a03af938c0405fc825a3368055f836763e41d889a7a510533eef626891b1",
+        "role": "client",
+        "section": 12,
+        "section_name": ".text",
+        "size": 44
+      },
+      {
+        "address": 142788,
+        "anchor": "33564b3f78fd88c69a70ca53b9e5beba1e9aa1cc3cb23125bdc163857d47ebbd",
+        "architecture": "arm",
+        "elf": "9320c53b9bccf379a823ce4b24822b29eae4f5558f9221925c935adfc7a16f07",
+        "elf_path": "rootfs/RML16AI_Rack_13731/home/root/mixer",
+        "file_offset": 110020,
+        "firmware": "RM/RML mixer 13731",
+        "mangled": "_ZN8Presonus5Mixer14ChHPFFormatterD0Ev",
+        "range_hex": "0dc0a0e110d82de918309fe504b04ce204d04de20040a0e1003080e58a9fffeb0400a0e110a89de9c0d91500",
+        "range_sha256": "054134b1da7a91beac725493787325581e95b0d8fa5706032272b06786ce70eb",
+        "role": "server",
+        "section": 12,
+        "section_name": ".text",
+        "size": 44
+      }
+    ],
+    "roles": [
+      {
+        "anchor": "a2209aa4a0440ae715dd5447fc864cd6fefee6c47b1abff7a21c27c1a6e110e0",
+        "elf": "304c6cd1f7b4319c4f82ceaa241ab59736a0a6a8495dc2a980d855ec5aa449a0",
+        "role": "client",
+        "range_sha256": "f253a03af938c0405fc825a3368055f836763e41d889a7a510533eef626891b1",
+        "operator_delete": {
+          "address": 44380,
+          "mangled": [
+            "_ZdlPv@@GLIBCXX_3.4"
+          ]
+        },
+        "normalized_application_instructions": [
+          "mov ip, sp",
+          "push {r4, fp, ip, lr, pc}",
+          "ldr r3, [pc, #0x18]",
+          "sub fp, ip, #4",
+          "sub sp, sp, #4",
+          "mov r4, r0",
+          "str r3, [r0]",
+          "bl operator delete(void*)",
+          "mov r0, r4",
+          "ldmib sp, {r4, fp, sp, pc}"
+        ],
+        "data_scope": "Last range word is a separate role vptr literal; original proof must retain and observe its own value."
+      },
+      {
+        "anchor": "33564b3f78fd88c69a70ca53b9e5beba1e9aa1cc3cb23125bdc163857d47ebbd",
+        "elf": "9320c53b9bccf379a823ce4b24822b29eae4f5558f9221925c935adfc7a16f07",
+        "role": "server",
+        "range_sha256": "054134b1da7a91beac725493787325581e95b0d8fa5706032272b06786ce70eb",
+        "operator_delete": {
+          "address": 44048,
+          "mangled": [
+            "_ZdlPv@@GLIBCXX_3.4"
+          ]
+        },
+        "normalized_application_instructions": [
+          "mov ip, sp",
+          "push {r4, fp, ip, lr, pc}",
+          "ldr r3, [pc, #0x18]",
+          "sub fp, ip, #4",
+          "sub sp, sp, #4",
+          "mov r4, r0",
+          "str r3, [r0]",
+          "bl operator delete(void*)",
+          "mov r0, r4",
+          "ldmib sp, {r4, fp, sp, pc}"
+        ],
+        "data_scope": "Last range word is a separate role vptr literal; original proof must retain and observe its own value."
+      }
+    ],
+    "captured_arm_allocator_inputs": {
+      "client": {
+        "operator_delete": {
+          "path": "rootfs/CS18_v13840/usr/lib/libstdc++.so.6.0.10",
+          "sha256": "c523a78aa347276b59ae9b373a15a79fa623b84574a67739475aa2ea44a66cf3"
+        },
+        "free": {
+          "path": "rootfs/CS18_v13840/lib/libc-2.9.so",
+          "sha256": "0cc1cb572b2a2cc52f51adf82acd1be7eb5e08f96049b04e280ebad594636efb"
+        }
+      },
+      "server": {
+        "operator_delete": {
+          "path": "rootfs/RML16AI_Rack_13731/usr/lib/libstdc++.so.6.0.10",
+          "sha256": "c523a78aa347276b59ae9b373a15a79fa623b84574a67739475aa2ea44a66cf3"
+        },
+        "free": {
+          "path": "rootfs/RML16AI_Rack_13731/lib/libc-2.9.so",
+          "sha256": "0cc1cb572b2a2cc52f51adf82acd1be7eb5e08f96049b04e280ebad594636efb"
+        }
+      }
+    },
+    "role_manifest_provenance": {
+      "path": "temp/recovery-work/rolling-c001-20261124/selection/rolling-owner-selection-current/sqlite-only-cycle02/next-wave/catalog-wide/formatter-indicators/review-d0/ChHPFFormatter_D0_ROLE_AND_PRIOR_SCOPE.json",
+      "sha256": "823dbc85b25a3e7f7ca513346326db4d597eb323d556caf5e4889ca59871f17f"
+    },
+    "retained_review": {
+      "path": "evidence/recovery/2026-11-24/rolling-c001/formatter-d0-existing-review/ChHPFFormatter/REVIEW.json",
+      "sha256": "a61887c656c79dfcee16fb9144491dca82ef7a34ecf20e0ba769f1f32d32f9a0"
+    }
+  },
+  "EarlyRefFormatter": {
+    "originals": [
+      {
+        "address": 65568,
+        "anchor": "aa35bcfc8015017c6f8e00f7c33be11d7218847507a0ec77600c880363fd6b31",
+        "architecture": "arm",
+        "elf": "304c6cd1f7b4319c4f82ceaa241ab59736a0a6a8495dc2a980d855ec5aa449a0",
+        "elf_path": "rootfs/CS18_v13840/home/root/surface",
+        "file_offset": 32800,
+        "firmware": "CS18AI surface 13840",
+        "mangled": "_ZN8Presonus5Mixer17EarlyRefFormatterD0Ev",
+        "range_hex": "0dc0a0e110d82de918309fe504b04ce204d04de20040a0e1003080e546ebffeb0400a0e110a89de9b8951800",
+        "range_sha256": "2b5c5df824dea71cedce991855fda8a25bc0c599442f6b2d2657d6be72b77b80",
+        "role": "client",
+        "section": 12,
+        "section_name": ".text",
+        "size": 44
+      },
+      {
+        "address": 142216,
+        "anchor": "7317b6a040ae0c60688387121a118dab11233b9f73a398fb06b83a96da8ddabd",
+        "architecture": "arm",
+        "elf": "9320c53b9bccf379a823ce4b24822b29eae4f5558f9221925c935adfc7a16f07",
+        "elf_path": "rootfs/RML16AI_Rack_13731/home/root/mixer",
+        "file_offset": 109448,
+        "firmware": "RM/RML mixer 13731",
+        "mangled": "_ZN8Presonus5Mixer17EarlyRefFormatterD0Ev",
+        "range_hex": "0dc0a0e110d82de918309fe504b04ce204d04de20040a0e1003080e519a0ffeb0400a0e110a89de9c0d91500",
+        "range_sha256": "60280c7a98a717847744b30cea8f8981af0237ee4f659e81f6390cd7a99be75d",
+        "role": "server",
+        "section": 12,
+        "section_name": ".text",
+        "size": 44
+      }
+    ],
+    "roles": [
+      {
+        "anchor": "aa35bcfc8015017c6f8e00f7c33be11d7218847507a0ec77600c880363fd6b31",
+        "elf": "304c6cd1f7b4319c4f82ceaa241ab59736a0a6a8495dc2a980d855ec5aa449a0",
+        "role": "client",
+        "range_sha256": "2b5c5df824dea71cedce991855fda8a25bc0c599442f6b2d2657d6be72b77b80",
+        "operator_delete": {
+          "address": 44380,
+          "mangled": [
+            "_ZdlPv@@GLIBCXX_3.4"
+          ]
+        },
+        "normalized_application_instructions": [
+          "mov ip, sp",
+          "push {r4, fp, ip, lr, pc}",
+          "ldr r3, [pc, #0x18]",
+          "sub fp, ip, #4",
+          "sub sp, sp, #4",
+          "mov r4, r0",
+          "str r3, [r0]",
+          "bl operator delete(void*)",
+          "mov r0, r4",
+          "ldmib sp, {r4, fp, sp, pc}"
+        ],
+        "data_scope": "Last range word is a separate role vptr literal; original proof must retain and observe its own value."
+      },
+      {
+        "anchor": "7317b6a040ae0c60688387121a118dab11233b9f73a398fb06b83a96da8ddabd",
+        "elf": "9320c53b9bccf379a823ce4b24822b29eae4f5558f9221925c935adfc7a16f07",
+        "role": "server",
+        "range_sha256": "60280c7a98a717847744b30cea8f8981af0237ee4f659e81f6390cd7a99be75d",
+        "operator_delete": {
+          "address": 44048,
+          "mangled": [
+            "_ZdlPv@@GLIBCXX_3.4"
+          ]
+        },
+        "normalized_application_instructions": [
+          "mov ip, sp",
+          "push {r4, fp, ip, lr, pc}",
+          "ldr r3, [pc, #0x18]",
+          "sub fp, ip, #4",
+          "sub sp, sp, #4",
+          "mov r4, r0",
+          "str r3, [r0]",
+          "bl operator delete(void*)",
+          "mov r0, r4",
+          "ldmib sp, {r4, fp, sp, pc}"
+        ],
+        "data_scope": "Last range word is a separate role vptr literal; original proof must retain and observe its own value."
+      }
+    ],
+    "captured_arm_allocator_inputs": {
+      "client": {
+        "operator_delete": {
+          "path": "rootfs/CS18_v13840/usr/lib/libstdc++.so.6.0.10",
+          "sha256": "c523a78aa347276b59ae9b373a15a79fa623b84574a67739475aa2ea44a66cf3"
+        },
+        "free": {
+          "path": "rootfs/CS18_v13840/lib/libc-2.9.so",
+          "sha256": "0cc1cb572b2a2cc52f51adf82acd1be7eb5e08f96049b04e280ebad594636efb"
+        }
+      },
+      "server": {
+        "operator_delete": {
+          "path": "rootfs/RML16AI_Rack_13731/usr/lib/libstdc++.so.6.0.10",
+          "sha256": "c523a78aa347276b59ae9b373a15a79fa623b84574a67739475aa2ea44a66cf3"
+        },
+        "free": {
+          "path": "rootfs/RML16AI_Rack_13731/lib/libc-2.9.so",
+          "sha256": "0cc1cb572b2a2cc52f51adf82acd1be7eb5e08f96049b04e280ebad594636efb"
+        }
+      }
+    },
+    "role_manifest_provenance": {
+      "path": "temp/recovery-work/rolling-c001-20261124/selection/rolling-owner-selection-current/sqlite-only-cycle02/next-wave/catalog-wide/formatter-indicators/review-d0/EarlyRefFormatter_D0_ROLE_AND_PRIOR_SCOPE.json",
+      "sha256": "dd8c16c5fe798d3bbcbd3ec345d6830a495d8bb5d9f46f8f08b77eb0d27bf72f"
+    },
+    "retained_review": {
+      "path": "evidence/recovery/2026-11-24/rolling-c001/formatter-d0-existing-review/EarlyRefFormatter/REVIEW.json",
+      "sha256": "098698f7053327b149e030e9b05f1cd2634db6d7515d805b6bbd32f940a40c27"
+    }
+  },
+  "GeqFreqFormatter": {
+    "originals": [
+      {
+        "address": 65964,
+        "anchor": "eea04d02104423bc1edad98070313ee98239350381e276c73c74799b7b035419",
+        "architecture": "arm",
+        "elf": "304c6cd1f7b4319c4f82ceaa241ab59736a0a6a8495dc2a980d855ec5aa449a0",
+        "elf_path": "rootfs/CS18_v13840/home/root/surface",
+        "file_offset": 33196,
+        "firmware": "CS18AI surface 13840",
+        "mangled": "_ZN8Presonus5Mixer16GeqFreqFormatterD0Ev",
+        "range_hex": "0dc0a0e110d82de918309fe504b04ce204d04de20040a0e1003080e5e3eaffeb0400a0e110a89de9b8951800",
+        "range_sha256": "e07a4841f5ab55b7b45bebfadfe5e80035900b328eb8d5a2ffdb83ab9322e370",
+        "role": "client",
+        "section": 12,
+        "section_name": ".text",
+        "size": 44
+      },
+      {
+        "address": 142612,
+        "anchor": "83ff60c7a37bbd0f33e5d8b97803ca03029847cb997acadfb1c2e6df4d2554b0",
+        "architecture": "arm",
+        "elf": "9320c53b9bccf379a823ce4b24822b29eae4f5558f9221925c935adfc7a16f07",
+        "elf_path": "rootfs/RML16AI_Rack_13731/home/root/mixer",
+        "file_offset": 109844,
+        "firmware": "RM/RML mixer 13731",
+        "mangled": "_ZN8Presonus5Mixer16GeqFreqFormatterD0Ev",
+        "range_hex": "0dc0a0e110d82de918309fe504b04ce204d04de20040a0e1003080e5b69fffeb0400a0e110a89de9c0d91500",
+        "range_sha256": "5989b03a4e8d1f0e21dee24dc821dc60c56c18b777eed816cc18d6b6c2019b04",
+        "role": "server",
+        "section": 12,
+        "section_name": ".text",
+        "size": 44
+      }
+    ],
+    "roles": [
+      {
+        "anchor": "eea04d02104423bc1edad98070313ee98239350381e276c73c74799b7b035419",
+        "elf": "304c6cd1f7b4319c4f82ceaa241ab59736a0a6a8495dc2a980d855ec5aa449a0",
+        "role": "client",
+        "range_sha256": "e07a4841f5ab55b7b45bebfadfe5e80035900b328eb8d5a2ffdb83ab9322e370",
+        "operator_delete": {
+          "address": 44380,
+          "mangled": [
+            "_ZdlPv@@GLIBCXX_3.4"
+          ]
+        },
+        "normalized_application_instructions": [
+          "mov ip, sp",
+          "push {r4, fp, ip, lr, pc}",
+          "ldr r3, [pc, #0x18]",
+          "sub fp, ip, #4",
+          "sub sp, sp, #4",
+          "mov r4, r0",
+          "str r3, [r0]",
+          "bl operator delete(void*)",
+          "mov r0, r4",
+          "ldmib sp, {r4, fp, sp, pc}"
+        ],
+        "data_scope": "Last range word is a separate role vptr literal; original proof must retain and observe its own value."
+      },
+      {
+        "anchor": "83ff60c7a37bbd0f33e5d8b97803ca03029847cb997acadfb1c2e6df4d2554b0",
+        "elf": "9320c53b9bccf379a823ce4b24822b29eae4f5558f9221925c935adfc7a16f07",
+        "role": "server",
+        "range_sha256": "5989b03a4e8d1f0e21dee24dc821dc60c56c18b777eed816cc18d6b6c2019b04",
+        "operator_delete": {
+          "address": 44048,
+          "mangled": [
+            "_ZdlPv@@GLIBCXX_3.4"
+          ]
+        },
+        "normalized_application_instructions": [
+          "mov ip, sp",
+          "push {r4, fp, ip, lr, pc}",
+          "ldr r3, [pc, #0x18]",
+          "sub fp, ip, #4",
+          "sub sp, sp, #4",
+          "mov r4, r0",
+          "str r3, [r0]",
+          "bl operator delete(void*)",
+          "mov r0, r4",
+          "ldmib sp, {r4, fp, sp, pc}"
+        ],
+        "data_scope": "Last range word is a separate role vptr literal; original proof must retain and observe its own value."
+      }
+    ],
+    "captured_arm_allocator_inputs": {
+      "client": {
+        "operator_delete": {
+          "path": "rootfs/CS18_v13840/usr/lib/libstdc++.so.6.0.10",
+          "sha256": "c523a78aa347276b59ae9b373a15a79fa623b84574a67739475aa2ea44a66cf3"
+        },
+        "free": {
+          "path": "rootfs/CS18_v13840/lib/libc-2.9.so",
+          "sha256": "0cc1cb572b2a2cc52f51adf82acd1be7eb5e08f96049b04e280ebad594636efb"
+        }
+      },
+      "server": {
+        "operator_delete": {
+          "path": "rootfs/RML16AI_Rack_13731/usr/lib/libstdc++.so.6.0.10",
+          "sha256": "c523a78aa347276b59ae9b373a15a79fa623b84574a67739475aa2ea44a66cf3"
+        },
+        "free": {
+          "path": "rootfs/RML16AI_Rack_13731/lib/libc-2.9.so",
+          "sha256": "0cc1cb572b2a2cc52f51adf82acd1be7eb5e08f96049b04e280ebad594636efb"
+        }
+      }
+    },
+    "role_manifest_provenance": {
+      "path": "temp/recovery-work/rolling-c001-20261124/selection/rolling-owner-selection-current/sqlite-only-cycle02/next-wave/catalog-wide/formatter-indicators/review-d0/GeqFreqFormatter_D0_ROLE_AND_PRIOR_SCOPE.json",
+      "sha256": "8badf3cea8723ba6fdda155d90d3932d7afd4d74995cdcdcdfd13e24a81e50ea"
+    },
+    "retained_review": {
+      "path": "evidence/recovery/2026-11-24/rolling-c001/formatter-d0-existing-review/GeqFreqFormatter/REVIEW.json",
+      "sha256": "e2eacdc1175bcd508e43a9bad7e0b649e49673e599a387cb01b1b5f96ca4df3f"
+    }
+  }
+}

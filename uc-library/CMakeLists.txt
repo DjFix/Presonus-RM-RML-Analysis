@@ -649,7 +649,8 @@ if(PRESONUS_ENABLE_UPSTREAM_CORE)
     presonus/noaa/spi_packets.hpp
     presonus/panel/param_edit_handler.hpp
     presonus/panel/uart_message_handler.hpp
-    presonus/application/ResourceLibrary.hpp
+    presonus/application/BackgroundFileWriter.hpp
+  presonus/application/ResourceLibrary.hpp
     presonus/delay_timer.hpp
     presonus/application/SurfaceApplication.hpp
     presonus/panel/simulate_comm.hpp

@@ -6,7 +6,9 @@
 #include "presonus/mixer/ChannelComponent.hpp"
 #include "presonus/mixer/MixerComponentBase.hpp"
 #include "presonus/mixer/MixerComponentBaseDelegate.hpp"
+#include "presonus/mixer/SceneFilter.hpp"
 #include "presonus/panel/PresetComponent.hpp"
+#include <memory>
 
 namespace Presonus::Mixer {
 class MixerComponent;
@@ -108,6 +110,17 @@ public:
                  presonus::mixer_component_port::MixerServices &services)
       : state_(state), services_(services) {}
   virtual ~MixerComponent() = default;
+  // Explicit source-port binding; base and settings/parameters must outlive
+  // this object and every shared preset filter using the first captured
+  // controls.
+  void bindFilterState(MixerComponentBase &base) {
+    auto scene = std::make_unique<SceneFilter>(base);
+    filterBase_ = &base;
+    sceneFilter_ = std::move(scene);
+  }
+  Core::Portable::IStorageFilter *getFilter(MixerComponentBase::Filter,
+                                            Core::Portable::Component *);
+
   void paramChanged(Core::Portable::Parameter *, int);
   void release();
   ChannelComponent *
@@ -130,6 +143,8 @@ public:
                              const MixerComponentBase::Filter &);
 
 private:
+  MixerComponentBase *filterBase_ = nullptr;
+  std::unique_ptr<SceneFilter> sceneFilter_;
   presonus::mixer_component_port::MixerState &state_;
   presonus::mixer_component_port::MixerServices &services_;
 };

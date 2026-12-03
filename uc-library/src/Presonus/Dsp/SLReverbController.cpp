@@ -1,5 +1,6 @@
 #include "presonus/dsp/SLReverbController.hpp"
 #include "presonus/dsp/ControllerInfo.hpp"
+#include "presonus/dsp/ControllerProperties.hpp"
 #include <bit>
 #include <cmath>
 #include <cstring>
@@ -26,6 +27,20 @@ float inverseGain(float gain) {
              ? f(1265751524U)
              : div(1.f, std::pow(10.f, mul(gain, f(1028443341U))));
 }
+// Application payload passed through the pinned CCL property interface.
+struct ReverbParameterProperty : Core::Property {
+  struct Entry {
+    int index = 0;
+    float value = 0;
+  };
+  int channel = 0;
+  std::array<Entry, 60> entries{};
+  int count = 0;
+  ReverbParameterProperty() : Property(0x6d70726d, sizeof(*this)) {}
+};
+
+static_assert(sizeof(ReverbParameterProperty) == 0x1f0);
+static_assert(sizeof(Presonus::Dsp::ChannelProperty) == 0xd0);
 } // namespace
 namespace Presonus::Dsp {
 SLReverbController::SLReverbController(int id)
@@ -356,6 +371,54 @@ float SLReverbController::setValue(int index, float value) {
   }
   calcParams(index);
   return value;
+}
+
+void SLReverbController::doUpdates() {
+  if (scalar(0x24) == 0.f)
+    return;
+
+  ReverbParameterProperty parameters;
+  const auto appendChangedValue = [&](int index) {
+    const auto valueOffset = 0x60 + 4 * static_cast<std::size_t>(index);
+    const auto cacheOffset = 0x144 + 4 * static_cast<std::size_t>(index);
+    const float value = scalar(valueOffset);
+    if (value == scalar(cacheOffset))
+      return false;
+    store(cacheOffset, word(valueOffset));
+    parameters.entries.at(parameters.count++) = {index, value};
+    return true;
+  };
+  // Parameter 1 is dispatched immediately and included in the later batch.
+  if (appendChangedValue(1))
+    sendProperty(parameters);
+  const int count = getNumParameters();
+  for (int index = 8; index < count; ++index)
+    appendChangedValue(index);
+  if (parameters.count != 0)
+    sendProperty(parameters);
+
+  const auto appendFilter = [&](ChannelProperty &property, int index) {
+    auto &entry = property.entries[property.count++];
+    entry.band = index;
+    const auto offset = 0x228 + 20 * static_cast<std::size_t>(index - 11);
+    for (std::size_t coefficient = 0; coefficient < entry.coefficients.size();
+         ++coefficient)
+      entry.coefficients[coefficient] = scalar(offset + 4 * coefficient);
+    setReverbValue(index, 0.f);
+  };
+
+  ChannelProperty earlyFilters;
+  earlyFilters.type = 0x6d627164;
+  for (int index = 11; index <= 15; ++index)
+    appendFilter(earlyFilters, index);
+  sendProperty(earlyFilters, true);
+
+  ChannelProperty lateFilters;
+  lateFilters.type = earlyFilters.type;
+  lateFilters.channel = std::bit_cast<int>(sourceState().word04);
+  for (int index = 16; index <= 17; ++index)
+    appendFilter(lateFilters, index);
+  sendProperty(lateFilters);
 }
 
 void SLReverbController::setupProcess(const SetupProperty &property) {

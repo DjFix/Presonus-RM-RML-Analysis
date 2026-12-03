@@ -1,0 +1,44 @@
+{
+  "mode": "review_existing_result",
+  "group": "data_variant",
+  "model": "gpt-6.1-sol",
+  "targets": [
+    {
+      "elf": "9320c53b9bccf379a823ce4b24822b29eae4f5558f9221925c935adfc7a16f07",
+      "mangled": "_ZN8Presonus2UC11DataChannelD0Ev",
+      "demangled": "Presonus::UC::DataChannel::~DataChannel()",
+      "role": "server",
+      "firmware": "RM/RML mixer 13731",
+      "address": 1067312,
+      "size": 44,
+      "group": "data_variant",
+      "section": ".text",
+      "file_offset": 1034544,
+      "sha256": "ee5416febf06bfea14abb233850353aefdb385a2d55c35331eaaed2cf72cf96c",
+      "binary": "evidence/recovery/2026-12-03/compiled-scope-closure12/native/data_variant/9320c53b9b-00104930-c76d46133c.bin",
+      "asm": "evidence/recovery/2026-12-03/compiled-scope-closure12/native/data_variant/9320c53b9b-00104930-c76d46133c.asm",
+      "independent_objdump_bytes_verified": true
+    }
+  ],
+  "owned_outputs": "evidence/recovery/2026-12-03/compiled-scope-closure12/reviews/data_variant",
+  "required_output": "evidence/recovery/2026-12-03/compiled-scope-closure12/reviews/data_variant/REVIEW.json",
+  "prohibited": [
+    "canonical src/include/tests/tools/CMake changes",
+    "SQLite/claim/owner/readiness writes",
+    "graph/ranking",
+    "reconstruction",
+    "builds/tests/formatter execution",
+    "shared archive linking",
+    "external networks/hardware"
+  ],
+  "build_barrier": "Root controls shared build. No archive hash/nm/link while canonical build active; this review authorizes no links/builds even after barrier. Request separate permission/scheduling for future validation.",
+  "frozen_input_policy": "SOURCE_SLICES carries baseline. Current bindings must be checked; ask Root for changed/missing context, no silent replacement.",
+  "read_scope": [
+    "third_party/ccl-framework/core/public/coreintrusivelist.h",
+    "third_party/ccl-framework/core/system/corethread.h",
+    "uc-library/include/presonus/uc/DataChannel.hpp",
+    "uc-library/include/presonus/uc/DicePacketQueue.hpp",
+    "uc-library/src/Presonus/UC/DataChannel.cpp"
+  ],
+  "no_reconstruction_handoff": true
+}

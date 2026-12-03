@@ -25,6 +25,8 @@ public:
   // void is a source-port declaration; original return spelling is unresolved.
   // Uses the borrowed mixer saveServices.parameters tree; no ARM layout claim.
   void activate() override;
+  // Portable void; original ordinary return declaration remains unresolved.
+  void store() override;
   void cacheMutes(const Core::Portable::Attributes &attributes);
   void portableSetReactivation(bool value) { reactivate_ = value; }
   bool portableReactivation() const { return reactivate_; }

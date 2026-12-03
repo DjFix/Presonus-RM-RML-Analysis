@@ -1,0 +1,142 @@
+{
+  "originals": [
+    {
+      "catalog_revision": 0,
+      "history": [],
+      "notes": "",
+      "original": {
+        "address": 381572,
+        "anchor": "69ce9dfa91ad77abe2439e02151090f4d8fbe3e3f051ff0d41e0685b57026a5a",
+        "architecture": "arm",
+        "elf": "9320c53b9bccf379a823ce4b24822b29eae4f5558f9221925c935adfc7a16f07",
+        "elf_path": "rootfs/RML16AI_Rack_13731/home/root/mixer",
+        "file_offset": 348804,
+        "firmware": "RM/RML mixer 13731",
+        "mangled": "_ZN8Presonus5Mixer19ChannelDCAComponent12addDCAMasterEPNS0_20FilterGroupComponentE",
+        "range_hex": "0dc0a0e1f0d92de904b04ce204d04de2987090e50060a0e1000057e30180a0e1f0a99dd90730a0e10050a0e3050053e1943096c53c309fd50541a0e1043083c0004093e50810a0e10400a0e1ddfeffeb8c0096e53f9400eb015085e20010a0e10400a0e112feffeb070055e1f0a99da9983096e5ecffffea64474900",
+        "range_sha256": "5ab9db072f7e68fbba64f260ad695b1b7f387bd2ec50ea6eb242ddd293f50181",
+        "role": "server",
+        "section": 12,
+        "section_name": ".text",
+        "size": 124
+      }
+    }
+  ],
+  "owner": "sqlite_channel_dca_local",
+  "read_files": [
+    "temp/recovery-work/rolling-c001-20261124/selection/rolling-owner-selection-current/sqlite-only-cycle02/next-wave/AUDIO_CHANNEL_DCA_LOCAL_DIRECT_EVIDENCE.json",
+    "third_party/ccl-framework/core/public/corevector.h",
+    "uc-library/include/presonus/LinkableComponent.hpp",
+    "uc-library/include/presonus/mixer/ChannelDCAComponent.hpp",
+    "uc-library/include/presonus/mixer/DCALevelHandler.hpp",
+    "uc-library/include/presonus/mixer/FilterGroupComponent.hpp",
+    "uc-library/include/presonus/uc/ServerComponent.hpp",
+    "uc-library/src/Presonus/LinkableComponent.cpp",
+    "uc-library/src/Presonus/Mixer/ChannelDCAComponent.cpp",
+    "uc-library/src/Presonus/Mixer/DCALevelHandler.cpp"
+  ],
+  "task": {
+    "id": "sqlite03_channeldcacomponent_add_master",
+    "mode": "reconstruct",
+    "namespace": "Presonus::Mixer::ChannelDCAComponent",
+    "objective": "Recover and verify exact local DCA grouping operation Presonus::Mixer::ChannelDCAComponent::addDCAMaster(Presonus::Mixer::FilterGroupComponent*)",
+    "originals": [
+      {
+        "address": 381572,
+        "anchor": "69ce9dfa91ad77abe2439e02151090f4d8fbe3e3f051ff0d41e0685b57026a5a",
+        "elf": "9320c53b9bccf379a823ce4b24822b29eae4f5558f9221925c935adfc7a16f07",
+        "firmware": "RM/RML mixer 13731",
+        "mangled": "_ZN8Presonus5Mixer19ChannelDCAComponent12addDCAMasterEPNS0_20FilterGroupComponentE",
+        "range_sha256": "5ab9db072f7e68fbba64f260ad695b1b7f387bd2ec50ea6eb242ddd293f50181",
+        "role": "server",
+        "section": 12,
+        "size": 124
+      }
+    ],
+    "owned_files": [
+      "uc-library/include/presonus/mixer/ChannelDCAComponent.hpp",
+      "uc-library/src/Presonus/Mixer/ChannelDCAComponent.cpp",
+      "uc-library/tests/recovery/sqlite03_channeldcacomponent_add_master/native.py",
+      "uc-library/tests/recovery/sqlite03_channeldcacomponent_add_master/Replay.cpp",
+      "uc-library/tests/recovery/sqlite03_channeldcacomponent_add_master/check.py",
+      "uc-library/tests/recovery/sqlite03_channeldcacomponent_add_master/fixtures.json",
+      "uc-library/candidates/sqlite03_channeldcacomponent_add_master/HANDOFF.json",
+      "uc-library/candidates/sqlite03_channeldcacomponent_add_master/worker-proof.json"
+    ],
+    "review": {
+      "domain": "Compare native ordered borrowed handler iteration, real DCALevelHandler add of genuine FilterGroupComponent followed immediately by onDCAChange using current LinkableComponent slave flag per handler. Compare real CCL levels and ordering on multiple existing handlers and empty vector.",
+      "evidence": [
+        {
+          "path": "temp/recovery-work/rolling-c001-20261124/selection/rolling-owner-selection-current/sqlite-only-cycle02/next-wave/AUDIO_CHANNEL_DCA_LOCAL_DIRECT_EVIDENCE.json",
+          "sha256": "5ee90708f0fe3f291d6611f82a3e4ff6c4f1a724e329fb49da957fa4341a63b6"
+        }
+      ],
+      "historical_notes_reviewed": true,
+      "limitations": [
+        "Borrowed local handler roster and CCL audio gain state only. No DSP target commands, networking, hardware or layout claim."
+      ],
+      "oracle_plan": "Independently verify and execute exact native RM range over initialized typed DCA fixtures, then compare current actual Linux DCALevelHandler, FilterGroupComponent, LinkableComponent and CCL Vector/parameter operations. Use explicit typed borrowed link state where supported by native observation and preserve existing constructor/dtor ownership.",
+      "providers": [
+        {
+          "path": "uc-library/include/presonus/mixer/DCALevelHandler.hpp",
+          "sha256": "80cc999f04057bae22eb9e9ebd27f43387863c8995bc03de37debb8463502083"
+        },
+        {
+          "path": "uc-library/src/Presonus/Mixer/DCALevelHandler.cpp",
+          "sha256": "34d6ea04b09ddad1f8dadff49724639cec2f96e710b0945c78b08886ab1cb748"
+        },
+        {
+          "path": "uc-library/include/presonus/mixer/FilterGroupComponent.hpp",
+          "sha256": "1279cc7169bb73d0c25bd9ed2ca437ddc20acde01d02d6fec6c23dccf2bcdd86"
+        },
+        {
+          "path": "uc-library/include/presonus/LinkableComponent.hpp",
+          "sha256": "444cbfc40ae4642e8bb3126017b586251f7817e3a1d2af2eb1017b191ec85b81"
+        },
+        {
+          "path": "uc-library/src/Presonus/LinkableComponent.cpp",
+          "sha256": "a6d6953eccb48bbbe94fa37474af68d6e0063a213f9273106601b1beb9607033"
+        },
+        {
+          "path": "uc-library/include/presonus/uc/ServerComponent.hpp",
+          "sha256": "293dd46d87369b954c21be073073005b58fc43f21c0f06d57615e3894cc57385"
+        },
+        {
+          "path": "third_party/ccl-framework/core/public/corevector.h",
+          "sha256": "49634ef286112cfa48357391a3cdddbee86e76cfe5e820b6b74c6ec913aeed32"
+        }
+      ],
+      "required_provider_paths": [
+        "uc-library/include/presonus/mixer/DCALevelHandler.hpp",
+        "uc-library/src/Presonus/Mixer/DCALevelHandler.cpp",
+        "uc-library/include/presonus/mixer/FilterGroupComponent.hpp",
+        "uc-library/include/presonus/LinkableComponent.hpp",
+        "uc-library/src/Presonus/LinkableComponent.cpp",
+        "uc-library/include/presonus/uc/ServerComponent.hpp",
+        "third_party/ccl-framework/core/public/corevector.h"
+      ],
+      "reviewer": "SQLite-only display and UC owner selection"
+    },
+    "sources": {
+      "third_party/ccl-framework/core/public/corevector.h": "49634ef286112cfa48357391a3cdddbee86e76cfe5e820b6b74c6ec913aeed32",
+      "uc-library/include/presonus/LinkableComponent.hpp": "444cbfc40ae4642e8bb3126017b586251f7817e3a1d2af2eb1017b191ec85b81",
+      "uc-library/include/presonus/mixer/ChannelDCAComponent.hpp": "c8709e15d8e9a168529e05c25884450f61f8734031ad523579faecfcb9547fe7",
+      "uc-library/include/presonus/mixer/DCALevelHandler.hpp": "80cc999f04057bae22eb9e9ebd27f43387863c8995bc03de37debb8463502083",
+      "uc-library/include/presonus/mixer/FilterGroupComponent.hpp": "1279cc7169bb73d0c25bd9ed2ca437ddc20acde01d02d6fec6c23dccf2bcdd86",
+      "uc-library/include/presonus/uc/ServerComponent.hpp": "293dd46d87369b954c21be073073005b58fc43f21c0f06d57615e3894cc57385",
+      "uc-library/src/Presonus/LinkableComponent.cpp": "a6d6953eccb48bbbe94fa37474af68d6e0063a213f9273106601b1beb9607033",
+      "uc-library/src/Presonus/Mixer/ChannelDCAComponent.cpp": "44dc1c6536f4b1d0645b892b881f45418d563caab4007239a595c740583166cc",
+      "uc-library/src/Presonus/Mixer/DCALevelHandler.cpp": "34d6ea04b09ddad1f8dadff49724639cec2f96e710b0945c78b08886ab1cb748"
+    }
+  },
+  "write_files": [
+    "uc-library/candidates/sqlite03_channeldcacomponent_add_master/HANDOFF.json",
+    "uc-library/candidates/sqlite03_channeldcacomponent_add_master/worker-proof.json",
+    "uc-library/include/presonus/mixer/ChannelDCAComponent.hpp",
+    "uc-library/src/Presonus/Mixer/ChannelDCAComponent.cpp",
+    "uc-library/tests/recovery/sqlite03_channeldcacomponent_add_master/Replay.cpp",
+    "uc-library/tests/recovery/sqlite03_channeldcacomponent_add_master/check.py",
+    "uc-library/tests/recovery/sqlite03_channeldcacomponent_add_master/fixtures.json",
+    "uc-library/tests/recovery/sqlite03_channeldcacomponent_add_master/native.py"
+  ]
+}

@@ -18,6 +18,8 @@ void FocusRestorer::FocusInfo::setView(Core::Portable::View &view) {
   // of upstream's larger current View name buffer. Matching requires a NUL.
   std::memcpy(name.getBuffer(), view.getName().str(), 32);
 }
+FocusRestorer::FindFilter::FindFilter(FocusInfo &info) : info(info) {}
+
 bool FocusRestorer::FindFilter::matches(
     const Core::Portable::View *view) const {
   if (!view || !view->wantsFocus() || info.observedState[0] != 1449747831U)

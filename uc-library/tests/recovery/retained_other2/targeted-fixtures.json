@@ -1,0 +1,218 @@
+{
+  "original": {
+    "address": 311832,
+    "anchor": "60add583a3315ae395c4afddd405917bb7473954fff13c63fdfeb6613e20c8d7",
+    "architecture": "arm",
+    "elf": "9320c53b9bccf379a823ce4b24822b29eae4f5558f9221925c935adfc7a16f07",
+    "elf_path": "rootfs/RML16AI_Rack_13731/home/root/mixer",
+    "file_offset": 279064,
+    "firmware": "RM/RML mixer 13731",
+    "mangled": "_ZN8Presonus17TargetedComponentD2Ev",
+    "range_hex": "0dc0a0e110d82de91c209fe504b04ce204d04de23c3082e20040a0e10c0080e8bf3803eb0400a0e110a89de9286f3600",
+    "range_sha256": "8c043906f3623d833c8fefbfd8a59b066444a84215e320cc53736aec45a5f5d7",
+    "role": "server",
+    "section": 12,
+    "section_name": ".text",
+    "size": 48
+  },
+  "cases": [
+    {
+      "initial_fill": 0,
+      "trace": [
+        311832,
+        311836,
+        311840,
+        311844,
+        311848,
+        311852,
+        311856,
+        311860,
+        311864,
+        1156412,
+        311868,
+        311872
+      ],
+      "calls": [
+        {
+          "symbol": "_ZN4Core8Portable9ComponentD2Ev",
+          "address": 1156412,
+          "receiver": 50331648,
+          "vptrs": [
+            3567400,
+            3567460
+          ]
+        }
+      ],
+      "receiver_writes": [
+        [
+          0,
+          4,
+          3567400
+        ],
+        [
+          4,
+          4,
+          3567460
+        ]
+      ],
+      "returned_to": 83886080,
+      "delete_entries": [
+        44048,
+        44372
+      ],
+      "delete_calls": 0
+    },
+    {
+      "initial_fill": 85,
+      "trace": [
+        311832,
+        311836,
+        311840,
+        311844,
+        311848,
+        311852,
+        311856,
+        311860,
+        311864,
+        1156412,
+        311868,
+        311872
+      ],
+      "calls": [
+        {
+          "symbol": "_ZN4Core8Portable9ComponentD2Ev",
+          "address": 1156412,
+          "receiver": 50331648,
+          "vptrs": [
+            3567400,
+            3567460
+          ]
+        }
+      ],
+      "receiver_writes": [
+        [
+          0,
+          4,
+          3567400
+        ],
+        [
+          4,
+          4,
+          3567460
+        ]
+      ],
+      "returned_to": 83886080,
+      "delete_entries": [
+        44048,
+        44372
+      ],
+      "delete_calls": 0
+    },
+    {
+      "initial_fill": 255,
+      "trace": [
+        311832,
+        311836,
+        311840,
+        311844,
+        311848,
+        311852,
+        311856,
+        311860,
+        311864,
+        1156412,
+        311868,
+        311872
+      ],
+      "calls": [
+        {
+          "symbol": "_ZN4Core8Portable9ComponentD2Ev",
+          "address": 1156412,
+          "receiver": 50331648,
+          "vptrs": [
+            3567400,
+            3567460
+          ]
+        }
+      ],
+      "receiver_writes": [
+        [
+          0,
+          4,
+          3567400
+        ],
+        [
+          4,
+          4,
+          3567460
+        ]
+      ],
+      "returned_to": 83886080,
+      "delete_entries": [
+        44048,
+        44372
+      ],
+      "delete_calls": 0
+    }
+  ],
+  "vtable": "_ZTVN8Presonus2UC15ServerComponentE",
+  "instructions": [
+    [
+      311832,
+      "mov",
+      "ip, sp"
+    ],
+    [
+      311836,
+      "push",
+      "{r4, fp, ip, lr, pc}"
+    ],
+    [
+      311840,
+      "ldr",
+      "r2, [pc, #0x1c]"
+    ],
+    [
+      311844,
+      "sub",
+      "fp, ip, #4"
+    ],
+    [
+      311848,
+      "sub",
+      "sp, sp, #4"
+    ],
+    [
+      311852,
+      "add",
+      "r3, r2, #0x3c"
+    ],
+    [
+      311856,
+      "mov",
+      "r4, r0"
+    ],
+    [
+      311860,
+      "stm",
+      "r0, {r2, r3}"
+    ],
+    [
+      311864,
+      "bl",
+      "#0x11a53c"
+    ],
+    [
+      311868,
+      "mov",
+      "r0, r4"
+    ],
+    [
+      311872,
+      "ldmib",
+      "sp, {r4, fp, sp, pc}"
+    ]
+  ],
+  "literal_hex": "286f3600",
+  "boundary": "CCL Component D2 intercepted before its first instruction."
+}

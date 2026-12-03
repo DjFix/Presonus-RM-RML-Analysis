@@ -2,6 +2,7 @@
 
 #include "presonus/dsp/OMAPTargetHandler.hpp"
 #include "presonus/noaa/ucnet_handler.hpp"
+#include "presonus/uc/ClientRootComponent.hpp"
 #include <algorithm>
 #include <atomic>
 #include <cerrno>
@@ -93,6 +94,10 @@ MixerApplication::~MixerApplication() noexcept(false) {
 
 __attribute__((weak)) bool MixerApplication::isNetworkClientReady() const {
   return true;
+}
+
+void MixerApplication::releaseClientComponent(UC::ClientRootComponent *client) {
+  delete client;
 }
 
 const presonus::mixer::SetupContext &

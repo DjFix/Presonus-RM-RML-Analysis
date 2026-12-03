@@ -530,6 +530,8 @@ set(PRESONUS_cs18_SOURCES
   src/Presonus/Surface/FirmwareUpdateLifecycle.cpp
 )
 set(PRESONUS_rm_SOURCES
+  src/Presonus/Mixer/MixerComponentFilter.cpp
+  src/application/BackgroundFileWriter.cpp
   src/FileRequestCompletionHandler.cpp
   src/Presonus/Dsp/ControlSuspender.cpp
   src/Presonus/Dsp/EQ8Controller.cpp
@@ -1122,6 +1124,7 @@ set(PRESONUS_PUBLIC_HEADERS
   presonus/noaa/spi_packets.hpp
   presonus/panel/param_edit_handler.hpp
   presonus/panel/uart_message_handler.hpp
+  presonus/application/BackgroundFileWriter.hpp
   presonus/application/ResourceLibrary.hpp
   presonus/delay_timer.hpp
   presonus/application/SurfaceApplication.hpp

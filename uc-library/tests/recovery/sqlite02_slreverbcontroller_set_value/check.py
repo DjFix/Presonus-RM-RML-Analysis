@@ -79,6 +79,8 @@ def main():
     parser.add_argument("--object", type=Path, default=WORK / "SLReverbController.o")
     parser.add_argument("--integration", type=Path)
     parser.add_argument("--out", type=Path)
+    parser.add_argument("--bindings", type=Path)
+    parser.add_argument("--bindings-sha")
     args = parser.parse_args()
     if args.action == "compile":
         compile_replay()
@@ -92,11 +94,17 @@ def main():
             symbols(args.fixture, args.object)
             local = Path(f"uc-library/candidates/{TASK}/worker-proof.json")
             proof = json.loads(local.read_text())
-            for name, expected in proof["inputs"].items():
-                # Immutable worker dispatch and selection inputs keep their original provenance.
-                if name.startswith("temp/"):
-                    continue
-                assert hashlib.sha256(Path(name).read_bytes()).hexdigest() == expected
+            if args.bindings is None:
+                for name, expected in proof["inputs"].items():
+                    # Immutable worker dispatch and selection inputs keep their original provenance.
+                    if name.startswith("temp/"):
+                        continue
+                    assert hashlib.sha256(Path(name).read_bytes()).hexdigest() == expected
+            else:
+                import sys
+                sys.path.insert(0, str(HERE.parent))
+                from reverb_source_bindings import bind_successor
+                proof = bind_successor(local, proof, args.bindings, args.bindings_sha)
             integration_bytes = args.integration.read_bytes()
             assert json.loads(integration_bytes)["platform"].lower().startswith("linux")
             proof["integration_sha256"] = hashlib.sha256(integration_bytes).hexdigest()
