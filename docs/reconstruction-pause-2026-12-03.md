@@ -45,5 +45,32 @@ has already been reviewed.
 
 Historical task ownership was preserved rather than bulk-reset. Future task
 selection must use live SQLite admission, not old task-state or queue snapshots.
+
+## Second explicitly authorized 60-identity continuation
+
+After the first pause the user requested another 60. Admitted 60 further ELF
+identities (30 distinct mangled names) from RootElement, ParamElement,
+ParamListElement and IncludeElement. These are existing implementations, with
+zero new bodies written in this continuation. All 60 are declaration-pending,
+with `return_type_unresolved` explicitly assessed against their current proofs
+in SQLite; none was promoted to ready. Canonical source/build presence was
+appended for all 60, preserving historical ownership and prior classifications.
+
+The current selection still contains no HAL targets. Source, full dependency,
+executable, fixture and successful canonical receipt hashes were revalidated;
+the unchanged 1,936-test Linux run was reused without repeating it. Root reviewed
+the selected source methods and bounded host/native cases. No original return
+type, unrestricted cyclic hierarchy, allocation-failure behavior, ARM ABI or
+hardware verification is inferred from those observations.
+
+At this second checkpoint SQLite contains 1,785 ready and 3,982 pending identities.
+The original 653-identity plan has 260 admitted and 393 remaining; 64 of the
+current 184 candidates remain unadmitted. These are admission counts, not counts
+of newly written or missing functions. The two ElementFactory D1 cleanup gaps
+remain parked. Evidence is under
+`evidence/recovery/2026-12-03/implementation-intake-cap60-second/`, including
+`SELECTION.json`, `DECLARATION-AUDIT.json` and `FINAL-VERIFIED.json`.
+The second 60-identity limit is exhausted; commit and pause again, with no
+automatic third continuation.
 Full proofs, logs, database backups and one-run operators remain local; this
 commit contains maintained sources, tests, bounded inputs and documentation.

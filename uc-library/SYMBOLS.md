@@ -34,9 +34,9 @@ Current counts come exclusively from the operational SQLite registry. Markdown a
 
 | Бинарь | Всего | Готовы | Объявления уточняются | Восстановлено | Core | libpng | zlib | Не принято без библиотек | Из них частично |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| CS18AI surface 13840 | 8062 | 871 | 1879 | 2750 | 2376 | 409 | 67 | 2460 | 0 |
-| RM/RML mixer 13731 | 7336 | 914 | 2043 | 2957 | 1598 | 0 | 67 | 2714 | 0 |
-| Итого (сумма бинарей) | 15398 | 1785 | 3922 | 5707 | 3974 | 409 | 134 | 5174 | 0 |
+| CS18AI surface 13840 | 8062 | 871 | 1909 | 2780 | 2376 | 409 | 67 | 2430 | 0 |
+| RM/RML mixer 13731 | 7336 | 914 | 2073 | 2987 | 1598 | 0 | 67 | 2684 | 0 |
+| Итого (сумма бинарей) | 15398 | 1785 | 3982 | 5767 | 3974 | 409 | 134 | 5114 | 0 |
 
 ### Непересекающиеся группы исходных mangled-имён
 
@@ -44,8 +44,8 @@ Current counts come exclusively from the operational SQLite registry. Markdown a
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
 | CS18AI surface 13840 (только в этом бинаре) | 3063 | 119 | 862 | 981 | 932 | 409 | 0 | 741 | 0 |
 | RM/RML mixer 13731 (только в этом бинаре) | 2337 | 163 | 1031 | 1194 | 154 | 0 | 0 | 989 | 0 |
-| Общие символы | 4999 | 750 | 1009 | 1759 | 1444 | 0 | 67 | 1729 | 14 |
-| Итого уникальных имён | 10399 | 1032 | 2902 | 3934 | 2530 | 409 | 67 | 3459 | 14 |
+| Общие символы | 4999 | 750 | 1039 | 1789 | 1444 | 0 | 67 | 1699 | 14 |
+| Итого уникальных имён | 10399 | 1032 | 2932 | 3964 | 2530 | 409 | 67 | 3429 | 14 |
 
 «Не принято» означает отсутствие принятой ready/pending записи, а не отсутствие исходного кода. Наличие реализации и очередь приёмки проверяются отдельно.
 
@@ -59,7 +59,7 @@ Core — все записи библиотечной политики, вклю
 |---|---:|---:|
 | declaration_pending | 3806 | 2842 |
 | needs_review | 6 | 6 |
-| return_type_unresolved | 110 | 65 |
+| return_type_unresolved | 170 | 95 |
 
 Это детализация pending, не дополнительный объём. Одно имя может иметь разные отметки в разных ELF. return_type_unresolved означает недостаток доступных доказательств исходного возвращаемого типа; прочие ограничения сохраняются.
 
@@ -94,7 +94,7 @@ Core — все записи библиотечной политики, вклю
 | source_files_observed | definition_observed | extend_validation_with_explicit_source_port_contract | 1 | 1 |
 | source_files_observed | definition_observed | extend_variant_validation | 1 | 1 |
 | unknown | not_observed_in_checked_archives | inspect_implementation_presence | 4718 | 3116 |
-| candidate_source_observed | not_observed_in_checked_archives | integrate_candidate | 116 | 58 |
+| candidate_source_observed | not_observed_in_checked_archives | integrate_candidate | 56 | 28 |
 | candidate_source_observed | not_observed_in_checked_archives | integrate_existing_candidate_with_current_dependencies | 2 | 2 |
 | candidate_source_observed | not_observed_in_checked_archives | integrate_existing_nonconst_overload | 2 | 2 |
 | candidate_source_observed | not_observed_in_checked_archives | integrate_retained_background_writer_and_store_delta | 5 | 5 |
