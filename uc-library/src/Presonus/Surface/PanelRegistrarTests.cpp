@@ -169,8 +169,12 @@ void PanelRegistrar::addSwitchControlGroup(
     auto control = std::make_unique<Presonus::Panel::SwitchControl>(
         info[i].tag, group, true);
     control->setIO(tests_->services.io);
+    const int previousCount = controls->count();
     controls->add(control.get());
-    tests_->switches.push_back(std::move(control));
+    // Original add retains successful insertions for group destruction.
+    // Capacity rejection leaves the local unique_ptr as the sole owner.
+    if (controls->count() == previousCount + 1)
+      control.release();
   }
   // Source-port ownership is explicit. Native registration capacity is 32;
   // caller domain excludes capacity exhaustion and allocation failure.

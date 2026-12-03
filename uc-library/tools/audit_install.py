@@ -3,6 +3,7 @@
 import argparse
 import hashlib
 import json
+import re
 import subprocess
 import sys
 from pathlib import Path
@@ -10,6 +11,8 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent / 'registry'))
 from adapter import snapshot
+sys.path.insert(0,str(Path(__file__).resolve().parent/'recovery'))
+from local_symbol_evidence.adapter import verify as verify_upgrade_task_locals
 
 
 def sha(path):
@@ -18,6 +21,7 @@ def sha(path):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--build', type=Path, help='Required only for exact local-symbol evidence route')
     parser.add_argument('--library', type=Path, required=True)
     parser.add_argument('--prefix', type=Path, required=True)
     parser.add_argument('--nm', type=Path, required=True)
@@ -25,6 +29,7 @@ def main():
     parser.add_argument('--provider-sdk', type=Path,
                         help='Expected SDK from the current source provider build')
     parser.add_argument('--registry-db', type=Path, help='Explicit SQLite registry; defaults to ACTIVE')
+    parser.add_argument('--local-symbol-receipts',type=Path)
     args = parser.parse_args()
     library = args.library.resolve()
     prefix = args.prefix.resolve()
@@ -95,9 +100,18 @@ def main():
         registry_source = registry.provenance()
     required = {item['mangled'] for item in ready['functions']}
     missing = sorted(required - symbols)
+    exact_local_bindings = None
+    if missing:
+        if args.build is None:
+            raise SystemExit('Exact local-symbol evidence route requires --build; global-only audit CLI remains unchanged')
+        groups={group:set(body.split()) for group,body in re.findall(r'set\(PRESONUS_(common|cs18|rm)_SOURCES\s*\n(.*?)\n\)', (library/'cmake/ProductionSourceGroups.cmake').read_text(), re.S)}
+        assert set(groups)=={'common','cs18','rm'}
+        exact_local_bindings=verify_upgrade_task_locals(library.parent,args.build.resolve(),prefix,'presonus_uc',missing,groups,None,args.local_symbol_receipts)
+        symbols.update(missing)  # Exact-three verifier succeeded; no generic local allowance.
+        missing=sorted(required-symbols)
     if missing:
         raise SystemExit('Missing original ready symbols: ' + repr(missing))
-    report = dict(registry_source=registry_source, public_header_hashes=expected, archive_sha256=sha(archive),
+    report = dict(exact_local_bindings=exact_local_bindings, registry_source=registry_source, public_header_hashes=expected, archive_sha256=sha(archive),
                   application_header_count=len(expected),
                   provider_header_count=len(provider_headers),
                   provider_header_hashes=provider_headers,

@@ -41,7 +41,8 @@ struct Dependencies : presonus::rackpanel_port::Dependencies {
     };
     for (int tag : {100, 101}) {
       leds.push_back(std::make_unique<Presonus::Panel::LEDControl>(tag, 0, -1));
-      controls.add(leds.back().get());
+      assert(presonus::panel_binding::ControlGroupAccess::addBorrowed(
+          controls, leds.back().get()));
     }
   }
   Presonus::Panel::ControlGroup &group(int id) override {

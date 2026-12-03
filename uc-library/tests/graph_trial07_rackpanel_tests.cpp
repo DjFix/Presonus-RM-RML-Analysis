@@ -77,7 +77,8 @@ struct Fixture : presonus::rackpanel_port::Dependencies {
       controls.push_back(std::make_unique<ControlFixture>(i));
     for (int i : {100, 101}) {
       leds.push_back(std::make_unique<Presonus::Panel::LEDControl>(i, 0, -1));
-      groups[0]->add(leds.back().get());
+      presonus::panel_binding::ControlGroupAccess::addBorrowed(
+          *groups[0], leds.back().get());
     }
   }
   Presonus::Panel::ControlGroup &group(int i) override { return *groups[i]; }
@@ -156,14 +157,16 @@ int main(int argc, char **argv) {
   for (int i = 0; i < n; ++i)
     if (mask & (1 << i)) {
       presonus::panel::ControlAccess::tag(*f.controls[i]) = 10 + i;
-      f.groups[method == 5 ? 3 : 1]->add(f.controls[i].get());
+      presonus::panel_binding::ControlGroupAccess::addBorrowed(
+          *f.groups[method == 5 ? 3 : 1], f.controls[i].get());
     }
   if (method == 9) {
     // Only monitor control is exposed for this path; status LEDs are unrelated.
     f.state[0].controls.removeAll();
     presonus::panel::ControlAccess::tag(*f.controls[60]) = tag;
     presonus::panel::ControlAccess::parameter(*f.controls[60]) = monitor;
-    f.groups[0]->add(f.controls[60].get());
+    presonus::panel_binding::ControlGroupAccess::addBorrowed(
+        *f.groups[0], f.controls[60].get());
   }
   monitor->addObserver(&target);
   target.observedParameter = present ? monitor : nullptr;

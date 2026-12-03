@@ -61,9 +61,12 @@ int main(int argc, char **argv) {
         control = std::make_unique<Control>(id);
         tracked[id] = control.get();
       }
-      if (!ControlGroupAccess::addOwned(group, std::move(control)) || control ||
+      const int before = group.count();
+      group.add(control.get());
+      if (group.count() != before + 1 ||
           group.at(index - 2) != (id ? tracked[id] : nullptr))
         std::abort();
+      control.release();
     }
   };
 
@@ -95,11 +98,15 @@ int main(int argc, char **argv) {
     ControlGroupState injected;
     {
       ControlGroup group(42, 0);
-      group.add(borrowed.get());
+      // Independent borrowing API is a separate setup/lifetime domain.
+      if (!ControlGroupAccess::addBorrowed(group, borrowed.get()))
+        return 2;
     }
     {
       ControlGroup group(injected);
-      group.add(borrowed.get());
+      // Independent borrowing API is a separate setup/lifetime domain.
+      if (!ControlGroupAccess::addBorrowed(group, borrowed.get()))
+        return 2;
       if (ControlGroupAccess::addOwned(group, std::move(borrowed)) || !borrowed)
         return 2;
     }

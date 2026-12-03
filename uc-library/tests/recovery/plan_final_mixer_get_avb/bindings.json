@@ -1,0 +1,33 @@
+{
+  "group": "mixer_get_avb",
+  "target": "PlanFinalMixerGetAvbReplay",
+  "handoff_predecessor": {
+    "path": "evidence/recovery/2026-12-03/implementation-intake-plan-final/objective-audit/supplemental-packets/mixer_get_avb/work/HANDOFF-CURRENT03.json",
+    "sha256": "a4446fbbadc86a4d650d8f1d5f0b89afdec4b82bf32543b0fe3df9c67fb018a7"
+  },
+  "fixture": "native-fixtures.json",
+  "fixture_sha256": "98a77c0212b0b1e1f0b48dffb2200c3df2626d1ad0b4d39ac95c82dbac74eb43",
+  "originals": [
+    {
+      "elf_sha256": "9320c53b9bccf379a823ce4b24822b29eae4f5558f9221925c935adfc7a16f07",
+      "firmware": "RM/RML mixer 13731",
+      "role": "server",
+      "mangled": "_ZN8Presonus5Mixer18MixerComponentBase6getAvbEv",
+      "address": 201800,
+      "size": 68,
+      "section": ".text"
+    }
+  ],
+  "validation_domain": "Exact 68-byte original range and literal avb hash/mapping. Three actual ARM instruction executions with trapped lookup/cast boundaries: absent, wrong type, match. Actual pinned CCL child graph and genuine source-compiled AVB/Server RTTI host confirms null/null/object identity; three exact call relocations; fresh compilation and explicit local link/provider/dependency closure.",
+  "limitations": [
+    "Synthetic native lookup/dynamic_cast boundaries, not native Core/provider execution.",
+    "Real wrong-type/matching host uses pinned CCL child graph, actual AVB and Server source RTTI providers.",
+    "No claim original inheritance/layout, static return declaration, ARM ABI or hardware.",
+    "Current03 uses reviewed unchanged exact compiler rows and fresh Linux14 provider/archive MD/link closure; original native executions retained and checked by identity/range without rerun. Mutable build outputs live only scratch03; sealed compile-link-proof03 remains immutable."
+  ],
+  "test_cpp_sha256": "74da3f8407e692c829477b72d493f643a77bf922a4bf45ff49d2d90a312d0b28",
+  "changes": [],
+  "new_execution": false,
+  "dependencies": {},
+  "proposal_format": "clang-format23.1.3, style=file fallback LLVM; no compile or replay performed"
+}

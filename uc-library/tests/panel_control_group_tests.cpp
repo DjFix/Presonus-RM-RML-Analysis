@@ -1,23 +1,25 @@
+#include "presonus/panel/control.hpp"
 #include "presonus/surface_panel/ControlGroup.hpp"
 #include <array>
 #include <cstdint>
 #include <fstream>
 #include <iostream>
+#include <memory>
 #include <string>
 
 namespace {
-struct TestControl {
-  int id = 0;
-  int tag = 0;
+struct TestControl final : Presonus::Panel::Control {
+  TestControl(int identity, int value)
+      : Presonus::Panel::Control(value), id(identity), tag(value) {}
+  int id;
+  int tag;
 };
 int tagOf(void *, const Presonus::Panel::Control *control) {
-  return reinterpret_cast<const TestControl *>(control)->tag;
+  return static_cast<const TestControl *>(control)->tag;
 }
-Presonus::Panel::Control *handle(TestControl &control) {
-  return reinterpret_cast<Presonus::Panel::Control *>(&control);
-}
+Presonus::Panel::Control *handle(TestControl *control) { return control; }
 int identity(const Presonus::Panel::Control *control) {
-  return control ? reinterpret_cast<const TestControl *>(control)->id : 0;
+  return control ? static_cast<const TestControl *>(control)->id : 0;
 }
 } // namespace
 
@@ -32,13 +34,16 @@ int main(int argc, char **argv) {
   unsigned cases = 0;
   while (input >> operation >> size >> argument >> sentinel >> errorTag >>
          expected >> afterCount) {
-    std::array<TestControl, 259> objects;
-    for (int i = 0; i < 259; ++i)
-      objects[i] = {i, errorTag};
+    std::array<std::unique_ptr<TestControl>, 259> owners;
+    std::array<TestControl *, 259> objects{};
+    for (int i = 0; i < 259; ++i) {
+      owners[i] = std::make_unique<TestControl>(i, errorTag);
+      objects[i] = owners[i].get();
+    }
     presonus::panel_binding::ControlGroupState state;
     state.tagOf = tagOf;
     for (int i = 1; i <= size; ++i) {
-      if (!(input >> objects[i].tag))
+      if (!(input >> objects[i]->tag))
         return 3;
       if (!state.controls.add(handle(objects[i])))
         return 4;
@@ -53,9 +58,13 @@ int main(int argc, char **argv) {
       actual = identity(group.at(argument));
     else if (operation == 'T')
       actual = identity(group.byTag(argument));
-    else if (operation == 'D')
+    else if (operation == 'D') {
       group.add(argument ? handle(objects[argument]) : nullptr);
-    else
+      // Exercise original owning add. Transfer only on observed insertion;
+      // rejected insertion retains the independent fixture owner.
+      if (argument && group.count() == size + 1)
+        owners[argument].release();
+    } else
       return 5;
     if (actual != expected || group.count() != afterCount) {
       std::cerr << "Mismatch case " << cases << " op=" << operation << '\n';

@@ -21,7 +21,13 @@ public:
       : dispatchState_(state) {}
   virtual ~IDAWTimeInfo();
 
+protected:
+  // Independent owned observation state for a derived source-port lifecycle.
+  // Existing required borrowed-reference construction remains unchanged.
+  IDAWTimeInfo() noexcept : dispatchState_(ownedDispatchState_) {}
+
 private:
+  presonus::dawtime::DispatchState ownedDispatchState_{};
   presonus::dawtime::DispatchState &dispatchState_;
 };
 } // namespace Presonus

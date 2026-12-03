@@ -5,6 +5,7 @@
 #include "core/portable/coreworker.h"
 #include "core/public/corestringbuffer.h"
 #include "core/system/coredebug.h"
+#include "presonus/avb/AvbComponent.hpp"
 #include "presonus/mixer/ChannelComponent.hpp"
 #include "presonus/mixer/MasterSectionComponent.hpp"
 #include "presonus/mixer/MixerComponent.hpp"
@@ -658,4 +659,7 @@ void MixerComponentBase::setDanteStaticRoutes() {}
 void MixerComponentBase::sendStageboxSceneMsg(const char *, const char *, int) {
 }
 
+AVB::AvbComponent *MixerComponentBase::getAvb() {
+  return dynamic_cast<AVB::AvbComponent *>(findChild("avb"));
+}
 } // namespace Presonus::Mixer

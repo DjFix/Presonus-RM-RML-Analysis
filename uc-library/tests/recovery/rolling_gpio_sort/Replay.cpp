@@ -18,7 +18,7 @@ int main() {
       return 1;
     GPIOControlGroup group(id, unused);
     for (int index = 0; index < count; ++index)
-      group.add(&controls[index]);
+      ControlGroupAccess::addBorrowed(group, &controls[index]);
 
     if (group.count() != count || ControlGroupAccess::groupId(group) != id ||
         !ControlGroupAccess::ownsState(group))

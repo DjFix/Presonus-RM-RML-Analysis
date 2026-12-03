@@ -1,10 +1,23 @@
 import unittest
-from symbol_scope_statistics import scope_parts, memberships, GLOBAL, UNKNOWN
+from symbol_scope_statistics import scope_parts, memberships, GLOBAL, UNKNOWN, markdown
 from symbol_statistics import aggregate
 from test_symbol_statistics import row
 
 
 class ScopeTests(unittest.TestCase):
+    def test_scope_pending_includes_behavior_work_without_reclassifying_counts(self):
+        rows = [row('a', 'f', 'pending'), row('b', 'f', 'pending')]
+        scopes = memberships([('f', 'Presonus::Panel::ControlGroup::f()')])
+        report = aggregate(rows, [], scopes)
+        text = markdown(report)
+        self.assertIn('| Статус ready | Статус pending |', text)
+        self.assertNotIn('Уточнить объявления', text)
+        self.assertIn('pending может сохранять расхождения поведения', text)
+        self.assertIn('return_type_unresolved', text)
+        self.assertEqual(report['unique_names'][-1]['pending'], 1)
+        self.assertEqual(report['elf_symbols'][-1]['pending'], 2)
+        self.assertNotIn('declaration_statuses', report)
+
     def test_nested_and_template_scopes(self):
         self.assertEqual(scope_parts('Presonus::UC::Queue::push(Core::Buffer const&)', '_ZNx'),
                          ('Presonus','UC','Queue'))

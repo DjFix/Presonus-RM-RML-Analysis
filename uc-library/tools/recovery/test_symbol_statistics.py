@@ -17,6 +17,36 @@ def row(elf, name, status=None, policy='application-or-other', address=1):
 
 
 class Counts(unittest.TestCase):
+    def test_pending_behavior_mismatch_is_not_rendered_as_declaration_completion(self):
+        rows = [row(elf, name, 'pending') for elf in ('a', 'b')
+                for name in ('ControlGroup_a', 'ControlGroup_b', 'ControlGroup_c')]
+        rows.append(row('a', 'independent_ready', 'ready'))
+        report = stats.aggregate(rows, [])
+        report['pending_history'] = {'reason': 'actual_behavior_mismatch', 'identities': 6}
+        before = json.dumps(report, sort_keys=True)
+        text = stats.markdown(report)
+        self.assertIn('| Статус ready | Статус pending | Всего ready + pending |', text)
+        self.assertNotIn('Объявления уточняются', text)
+        self.assertNotIn('Восстановлено', text)
+        self.assertIn('pending может сохранять расхождения поведения', text)
+        self.assertIn('не следует классифицировать как return_type_unresolved', text)
+        self.assertEqual(json.dumps(report, sort_keys=True), before)
+        self.assertEqual([report['elf_symbols'][-1][k] for k in
+                          ('ready', 'pending', 'reconstructed')], [1, 6, 7])
+        self.assertEqual([report['unique_names'][-1][k] for k in
+                          ('ready', 'pending', 'reconstructed')], [1, 3, 4])
+
+    def test_optional_views_do_not_claim_to_explain_all_pending_actions(self):
+        report = stats.aggregate([row('a', 'mismatch', 'pending')], [])
+        report['declaration_statuses'] = []
+        report['implementation_queue'] = []
+        text = stats.markdown(report)
+        self.assertIn('не классификация всех причин pending', text)
+        self.assertIn('не полный список действий для pending-записей', text)
+        self.assertIn('pending-записи с явным действием repair_behavior_mismatch', text)
+        self.assertEqual(report['declaration_statuses'], [])
+        self.assertEqual(report['implementation_queue'], [])
+
     def test_symbols_update_is_bounded_and_idempotent(self):
         report=stats.aggregate([row('a','f','ready')],[])
         old='Intro\n## Coverage\nold table\n## Partial portable C++ evidence\nKeep this evidence.\n'

@@ -3,6 +3,7 @@
 #include "presonus/StormMixSceneComponent.hpp"
 #include "presonus/panel/FxPresetComponent.hpp"
 #include "presonus/surface/MidiMixerHandler.hpp"
+#include <cassert>
 #include <cstdlib>
 #include <cstring>
 #include <iostream>
@@ -143,13 +144,23 @@ struct PresetServices : presonus::panel::PresetApplicationServices {
   }
 };
 struct FxServices : presonus::fx_preset_recall_port::FxRecallServices {
+  bool cleanup = false;
+  int cacheLookups = 0;
+  ~FxServices() override {
+    if (cleanup)
+      assert(cacheLookups == 2);
+  }
   FileName presetPath(unsigned int, const char *) override { std::abort(); }
   void presetInfo(char *, int, unsigned int, const char *) override {
     std::abort();
   }
   presonus::fx_preset_recall_port::FxRecallCache *
   lookupCache(const char *) override {
-    std::abort();
+    // These fixture children were never registered with an FxRecallCache.
+    // The production destructor now asks that real lifecycle boundary.
+    assert(cleanup);
+    ++cacheLookups;
+    return nullptr;
   }
 };
 struct MidiServices : presonus::surface::midi_port::Services {
@@ -295,6 +306,7 @@ int main() {
                 attrs.getInt("sentinel") == 17);
         std::cout << mode << " " << result << " unchanged\n";
       }
+      services.cleanup = true;
     } else {
       MidiServices service;
       presonus::surface::midi_port::State state;

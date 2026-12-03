@@ -30,11 +30,14 @@ def output_path(argv, directory, explicit=None):
     return absolute(explicit, directory)
 
 
-def make_dependencies(path, directory, obj):
+def make_dependencies(path, directory, obj, *, target_directory=None):
     text = path.read_text().replace('\\\n', ' ')
     need(':' in text, 'Malformed canonical depfile')
     targets, body = text.split(':', 1)
-    need(obj in {absolute(t, directory) for t in shlex.split(targets)}, 'Depfile target differs from supplied object')
+    # CMake -MT targets are relative to its top-level build, while dependency
+    # bodies retain the compiler working directory. Both contexts are explicit.
+    target_directory = directory if target_directory is None else target_directory
+    need(obj in {absolute(t, target_directory) for t in shlex.split(targets)}, 'Depfile target differs from supplied object')
     paths = {absolute(t, directory) for t in shlex.split(body)}
     need(paths and all(p.is_file() for p in paths), 'Missing or empty canonical dependency closure')
     return paths
@@ -110,7 +113,7 @@ def bind(root, object_path, source, exe_path=None, required_provider_sources=(),
         need(output.is_file(), 'Canonical provider object absent')
         dep = output.with_name(output.name + '.d'); need(dep.is_file(), 'Actual canonical object depfile required; no empty fallback')
         seals[output] = digest(output); seals[dep] = digest(dep)
-        paths = make_dependencies(dep, directory, output)
+        paths = make_dependencies(dep, directory, output, target_directory=build)
         need(unit in paths, 'Canonical dependency closure omits production unit')
         need(all(p.stat().st_mtime_ns <= output.stat().st_mtime_ns for p in paths), 'Canonical object older than dependency; build required')
         for p in paths:

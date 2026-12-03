@@ -37,6 +37,9 @@ def main():
     parser.add_argument('--jobs', type=int, default=4)
     parser.add_argument('--install-prefix', type=Path, required=True,
                         help='New install destination under repository temp/')
+    parser.add_argument('--local-symbol-policy', type=Path)
+    parser.add_argument('--prior-local-symbol-bundle', type=Path)
+    parser.add_argument('--local-symbol-output', type=Path)
     args = parser.parse_args()
     root, library, build, out = (p.resolve() for p in
         (args.repository, args.library, args.build, args.evidence))
@@ -123,11 +126,22 @@ def main():
         '--baseline', out/'inputs.json', '--output', library/'validation/integration.json'])
     shutil.copyfile(library/'validation/integration.json', library/'validation/integration-linux.json')
     run('install', [cmake, '--install', build, '--prefix', prefix])
+    local_args=[]
+    if args.local_symbol_policy:
+        assert args.prior_local_symbol_bundle and args.local_symbol_output
+        run('local-symbol-role', [python, '-B', library/'tools/recovery/prepare_upgrade_task_role.py',
+            '--repository', root, '--build', build, '--prefix', prefix,
+            '--integration-evidence', out, '--prior-bundle', args.prior_local_symbol_bundle.resolve(),
+            '--policy', args.local_symbol_policy.resolve(), '--out', args.local_symbol_output.resolve(),
+            '--barrier-released'])
+        local_args=['--local-symbol-receipts',args.local_symbol_output.resolve()]
+    else:
+        assert not args.prior_local_symbol_bundle and not args.local_symbol_output
     run('role-audit', [python, '-B', library/'tools/recovery/audit_role_build_basic_activity.py',
-        root, '--build', build, '--prefix', prefix])
+        root, '--build', build, '--prefix', prefix]+local_args)
     run('installed-audit', [python, '-B', library/'tools/audit_install.py', '--library', library,
-        '--prefix', prefix, '--nm', '/usr/bin/nm', '--output', out/'installed-audit.json',
-        '--provider-sdk', build/'upstream-core/sdk'])
+        '--build', build, '--prefix', prefix, '--nm', '/usr/bin/nm', '--output', out/'installed-audit.json',
+        '--provider-sdk', build/'upstream-core/sdk']+local_args)
     preflight.verify_snapshot(library, frozen)
     assert digest(Path(__file__)) == producer['sha256'], 'Operator changed during validation'
     assert (library/'validation/integration.json').read_bytes() == (library/'validation/integration-linux.json').read_bytes()

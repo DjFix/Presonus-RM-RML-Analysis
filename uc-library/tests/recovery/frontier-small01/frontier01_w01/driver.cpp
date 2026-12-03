@@ -135,6 +135,12 @@ struct Services : presonus::panel::PresetApplicationServices {
   }
 };
 struct FxServices : presonus::fx_preset_recall_port::FxRecallServices {
+  bool cleanup = false;
+  int cacheLookups = 0;
+  ~FxServices() override {
+    if (cleanup)
+      assert(cacheLookups == 3);
+  }
   int infoCalls = 0;
   FileName presetPath(unsigned, const char *) override { throw 1; }
   void presetInfo(char *s, int cap, unsigned n, const char *) override {
@@ -143,7 +149,11 @@ struct FxServices : presonus::fx_preset_recall_port::FxRecallServices {
   }
   presonus::fx_preset_recall_port::FxRecallCache *
   lookupCache(const char *) override {
-    throw 1;
+    // These fixture children were never registered with an FxRecallCache.
+    // The production destructor now asks that real lifecycle boundary.
+    assert(cleanup);
+    ++cacheLookups;
+    return nullptr;
   }
 };
 struct Stream : Core::IO::Stream {
@@ -282,6 +292,7 @@ int main(int argc, char **argv) {
       label.toString(text, 128);
       assert(std::string(text) == (arg == 3 ? "MONO DELAY" : "AMBIENCE"));
     }
+    fx.cleanup = true;
   } else
     return 3;
   for (const auto &s : trace)

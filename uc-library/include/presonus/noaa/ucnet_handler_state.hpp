@@ -7,14 +7,31 @@
 #include <cstdint>
 #include <memory>
 #include <optional>
+#include <stdexcept>
 namespace presonus::noaa {
-// Independent required borrowed state. All dependencies outlive use and the
+// Nullable source-port binding: original construction consumes neither
+// provider. A real dependency must be bound before the corresponding operation
+// is used.
+template <class T> class UCNetProviderBinding {
+public:
+  UCNetProviderBinding() = default;
+  UCNetProviderBinding(T &provider) : provider_(&provider) {}
+  T &get() const {
+    if (!provider_)
+      throw std::logic_error("UCNet provider is not bound");
+    return *provider_;
+  }
+
+private:
+  T *provider_ = nullptr;
+};
+// Independent state view. Bound dependencies outlive use and the
 // caller serializes access. No original layout, default setup or ownership
 // claim.
 struct UCNetHandlerState {
   Presonus::UC::DicePacketQueue &incoming;
-  Presonus::UC::INetworkManager &network;
-  presonus::dice::ResponseServices &clock;
+  UCNetProviderBinding<Presonus::UC::INetworkManager> network;
+  UCNetProviderBinding<presonus::dice::ResponseServices> clock;
   Presonus::UC::IConnection *connection;
   Presonus::UC::IDataChannel *channel;
   unsigned char observedByte8;
@@ -60,6 +77,7 @@ struct UCNetHandlerOwnedState {
   std::unique_ptr<Presonus::UC::DiceEndPoint> endpoint;
   std::optional<UCNetEndpointChannel> channel;
   UCNetHandlerState view;
+  UCNetHandlerOwnedState();
   UCNetHandlerOwnedState(Presonus::UC::INetworkManager &network,
                          presonus::dice::ResponseServices &clock,
                          bool createEndpoint);

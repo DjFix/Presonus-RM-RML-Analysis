@@ -34,7 +34,7 @@ int main() {
         continue;
       }
       auto &control = *controls.emplace_back(std::make_unique<Control>(tag));
-      group.add(&control);
+      presonus::panel_binding::ControlGroupAccess::addBorrowed(group, &control);
       if (bound) {
         auto &info = *infos.emplace_back(std::make_unique<ParamInfo>());
         info.tag = parameterTag;

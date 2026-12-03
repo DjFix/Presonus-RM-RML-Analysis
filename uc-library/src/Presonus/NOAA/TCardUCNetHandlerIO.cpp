@@ -15,7 +15,7 @@ void TCardUCNetHandler::receive(const SysexPacket &packet) {
     return;
   }
   state_.observedByte8 = 1;
-  const auto ticks = state_.clock.clockRawTicks() / 1000000;
+  const auto ticks = state_.clock.get().clockRawTicks() / 1000000;
   state_.observedWord60 = 1;
   state_.observedTicks70 = ticks;
 }
@@ -31,7 +31,7 @@ bool after(std::uint64_t now, std::uint64_t deadline) {
 }
 } // namespace
 void TCardUCNetHandler::idleIO() {
-  const auto now = [&] { return state_.clock.clockRawTicks() / 1000000; };
+  const auto now = [&] { return state_.clock.get().clockRawTicks() / 1000000; };
   if (state_.observedWord60 != 0) {
     if (!state_.outgoing || state_.outgoing == &state_.incoming)
       throw std::logic_error("idleIO requires a distinct outgoing queue");
@@ -71,11 +71,12 @@ void TCardUCNetHandler::idleIO() {
     state_.observedByte8 = 0;
 }
 int TCardUCNetHandler::startup(int port) {
-  return state_.network.addExternalConnection(state_.connection, state_.channel,
-                                              port, 0, nullptr);
+  return state_.network.get().addExternalConnection(
+      state_.connection, state_.channel, port, 0, nullptr);
 }
 int TCardUCNetHandler::shutdown() {
-  const int result = state_.network.removeExternalConnection(state_.channel);
+  const int result =
+      state_.network.get().removeExternalConnection(state_.channel);
   state_.connection = nullptr;
   return result;
 }

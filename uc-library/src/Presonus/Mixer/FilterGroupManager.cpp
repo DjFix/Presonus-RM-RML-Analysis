@@ -4,7 +4,11 @@
 #include <cstring>
 namespace Presonus::Mixer {
 FilterGroupManager::FilterGroupManager(const char *name)
-    : Core::Portable::Component(name) {}
+    : Core::Portable::Component(name) {
+  // Intentional source port of ServerComponent construction: enable feedback
+  // on the actual CCL parameter list. Original ARM layout remains unresolved.
+  paramList.setFeedbackNeeded(true);
+}
 FilterGroupManager::~FilterGroupManager() = default;
 void FilterGroupManager::resetChannelNames() {
   Core::Vector<Core::Portable::Component *> changed;

@@ -3,11 +3,13 @@
 #include "core/public/corestringbuffer.h"
 #include "presonus/delay_timer.hpp"
 #include "presonus/uc/message_attributes.hpp"
+#include <memory>
 
 namespace Presonus {
 class WIFIManager;
 }
 namespace presonus::network_select {
+struct OwnedLifecycle {};
 // Independent application boundary. No original WIFIManager declaration, object
 // layout, singleton ownership or hardware implementation is implied.
 struct NetworkServices {
@@ -45,8 +47,11 @@ public:
   // Independent CCL type-query adaptation, not original RTTI/layout.
   DECLARE_CORE_CLASS(0x31b8b0, NetworkSelectComponent,
                      Core::Portable::Component)
-  explicit NetworkSelectComponent(presonus::network_select::NetworkServices &s)
-      : services(s) {}
+  explicit NetworkSelectComponent(presonus::network_select::NetworkServices &s);
+  NetworkSelectComponent(presonus::network_select::OwnedLifecycle,
+                         presonus::network_select::NetworkServices &,
+                         Presonus::WIFIManager &);
+  ~NetworkSelectComponent() override;
   void initialize();
   void idleScanning();
   void notify(const Presonus::UC::MessageAttributes &);
@@ -78,6 +83,8 @@ public:
   static void configureFixtureToggle(unsigned char value);
 
 private:
+  struct Owned;
+  std::unique_ptr<Owned> owned_;
   presonus::network_select::NetworkServices &services;
   Presonus::DelayTimer *scanningTimer = nullptr;
   Presonus::DelayTimer *configurationTimer = nullptr;

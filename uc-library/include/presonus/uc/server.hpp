@@ -26,12 +26,17 @@ struct ServerState {
   // Independent source-port storage for the callback-observed LocalServer
   // byte at original ARM +296. No original field name/layout/ctor claim.
   std::uint8_t localRegistrationByte = 0;
+  // Opaque initialized word observed at native +0x10c. Independent storage;
+  // no original private declaration or meaning is inferred.
+  std::uint32_t opaqueInitializedWord = 0;
 };
 struct RemoteServerState {
   ServerState common;
   std::array<Core::CStringBuffer<256>, 2> addresses;
   std::array<std::uint16_t, 2> ports{};
   std::uint32_t descriptorWord9 = 0;
+  // Native +0x32c is cleared by both remote constructors. Meaning unresolved.
+  std::uint8_t opaqueInitializedByte = 0;
 };
 } // namespace presonus::uc
 namespace Presonus::UC {
@@ -43,8 +48,10 @@ public:
   virtual ~Server();
   virtual int getType() const = 0;
   // Independent initialized storage corresponding to observed +0x110 cleanup.
-  // uint32_t is a portable choice; native private element type is unresolved.
+  // Native resize uses Vector<int>; uint32_t remains the independent storage
+  // API. Constructor validation covers empty/default state, not element ABI.
   Core::Vector<std::uint32_t> &sourcePortStorage() { return storage_; }
+  const presonus::uc::ServerState &sourcePortState() const { return state_; }
   void getInfo(ServerInfo &) const;
   void setInfo(const ServerInfo &);
 
@@ -74,7 +81,7 @@ private:
 };
 class RemoteServer : public Server {
 public:
-  // Independent owning setup, no original constructor claim.
+  // Owning source-port constructor; original private layout/ARM ABI excluded.
   RemoteServer();
   ~RemoteServer() override;
   RemoteServer(presonus::uc::ServerSourcePortTag tag,
@@ -83,6 +90,9 @@ public:
   int getType() const override;
   static RemoteServer *cast(Server *);
   void setDescription(const DiscoveryDescriptor &);
+  const presonus::uc::RemoteServerState &sourcePortRemoteState() const {
+    return remote_;
+  }
 
 private:
   friend class NetworkManager;

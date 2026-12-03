@@ -2,6 +2,9 @@
 #include "presonus/panel/FXPresetRecallComponent.hpp"
 #include "presonus/panel/PresetComponent.hpp"
 #include <memory>
+namespace Presonus::Mixer {
+class MixerComponent;
+}
 
 // Partial portable source class. Original declarations, layout and ARM ABI
 // remain limited to the existing evidence; this migration adds no ABI claim.
@@ -46,10 +49,23 @@ public:
   // with a concrete borrowed manager that outlives this object. Legacy borrowed
   // array/service modes retain their previous narrower API boundaries.
   void paramChanged(Core::Portable::Parameter *, int);
+  void recallFxPreset(Core::Portable::Parameter *);
+  void init();
+  bool store();
+  void bindPersistence(Presonus::Mixer::MixerComponent &,
+                       Presonus::Mixer::MixerComponentBase &,
+                       const Core::Vector<Presonus::Mixer::FXComponent *> &,
+                       PresetNameManager &);
   int getFxIndex() const;
   const char *getPresetType() const;
 
 private:
+  Presonus::Mixer::MixerComponent *mixer_ = nullptr;
+  Presonus::Mixer::MixerComponentBase *mixerBase_ = nullptr;
+  const Core::Vector<Presonus::Mixer::FXComponent *> *effects_ = nullptr;
+  PresetNameManager *manager_ = nullptr;
+  struct PersistenceState;
+  std::shared_ptr<PersistenceState> persistence_;
   friend struct presonus::panel::FxPresetTestAccess;
   // The legacy borrowed-array mode has no registration, vector allocation or
   // PresetComponent provider, and therefore a deliberately smaller lifecycle.

@@ -2,7 +2,23 @@
 
 #include "core/system/coretime.h"
 
+#include <stdexcept>
+
 namespace Presonus::UC {
+
+ServerRootComponent::ServerRootComponent(
+    SourcePortOwnedImplementation, const char *name,
+    std::unique_ptr<ServerImplementation> implementation)
+    : ServerComponent(name), ownedImplementation_(std::move(implementation)) {
+  if (!ownedImplementation_)
+    throw std::invalid_argument("owned root requires a live implementation");
+}
+
+ServerRootComponent::~ServerRootComponent() {
+  // The actual app provider is destroyed before primary Component/Core cleanup.
+  // Heap materialization is a source-port adaptation, not native embedded ABI.
+  ownedImplementation_.reset();
+}
 
 void *ServerRootComponent::castTo(int typeId) {
   // The firmware accepts these primary-receiver IDs from its class tables.

@@ -1,5 +1,6 @@
 #pragma once
 #include "core/system/corethread.h"
+#include "presonus/panel/protocol_comm.hpp"
 #include "presonus/surface_panel/ControlHelpers.hpp"
 namespace presonus::panel_binding {
 // Independent borrowed port state, no original registrar layout claim.
@@ -7,6 +8,8 @@ struct PanelRegistrarPortState {
   Presonus::IPanelPort *port = nullptr;
   bool secondaryEnabled = false;
   Presonus::IPanelPort *secondaryPort = nullptr;
+  Presonus::Panel::IPanelIO *primaryIO = nullptr;
+  Presonus::Panel::IPanelIO *secondaryIO = nullptr;
   // Explicit initialized source-port input for the word consumed by %d.
   // Original field name/declaration/initialization/layout remain unresolved.
   std::int32_t descriptionNumber = 0;
@@ -24,6 +27,7 @@ public:
   std::int32_t sourcePortDescriptionNumber() const {
     return state_.descriptionNumber;
   }
+  void start();
   void resetBoard(int mode, int board);
   void onProgress(const char *, float);
   void bootComplete();

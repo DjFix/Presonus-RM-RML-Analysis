@@ -20,7 +20,7 @@ bool verify(ControlGroup &group, ControlGroupState *borrowed, bool populated) {
   const std::array<Control *, 3> entries{b, a, b};
   if (populated)
     for (auto *entry : entries)
-      group.add(entry);
+      presonus::panel_binding::ControlGroupAccess::addBorrowed(group, entry);
 
   const int count = populated ? static_cast<int>(entries.size()) : 0;
   const int id = ControlGroupAccess::groupId(group);

@@ -41,7 +41,7 @@ int main() {
         return 1;
       }
       auto *control = controls.back().get();
-      group.add(control);
+      presonus::panel_binding::ControlGroupAccess::addBorrowed(group, control);
       identities.emplace_back(control, 1 + 10 * g + i);
     }
   }

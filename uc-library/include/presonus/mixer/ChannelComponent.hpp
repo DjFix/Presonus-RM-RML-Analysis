@@ -1,5 +1,6 @@
 #pragma once
 
+#include "core/portable/coreattributes.h"
 #include "core/portable/corecomponent.h"
 #include "core/portable/coreparams.h"
 #include <array>
@@ -70,6 +71,11 @@ public:
     state_ = &state;
   }
   virtual ~ChannelComponent() = default;
+  // Independent source-port state for the native Linkable base alternate
+  // memory. Actual CCL owns its contents; this does not assert ARM layout.
+  Core::Portable::Attributes &sourcePortAlternateMemory() {
+    return alternateMemory_;
+  }
   void postDoUpdates();
   bool isLCRPanMode() const;
   void removeLink();
@@ -85,6 +91,10 @@ public:
   virtual void setGEQFaderScaler(float, float);
 
 private:
+  // Native construction initializes the inherited Attributes with the default
+  // allocator; teardown destroys it before Component child/parameter cleanup.
+  Core::Portable::Attributes alternateMemory_{
+      Core::Portable::AttributeAllocator::getDefault()};
   // Partial typed construction does not fabricate app state or services.
   // Unbound app operations fail before dereferencing missing providers.
   presonus::mixer::ChannelState *state_ = nullptr;

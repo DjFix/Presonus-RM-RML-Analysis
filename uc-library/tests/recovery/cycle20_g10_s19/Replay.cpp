@@ -58,7 +58,8 @@ int main(int argc, char **argv) {
     auto control = std::make_unique<ObservedControl>(trace, index);
     if (std::string_view(argv[index + 1]) == "1")
       control->setParameter(param.get(), 0);
-    group.add(control.get());
+    presonus::panel_binding::ControlGroupAccess::addBorrowed(group,
+                                                             control.get());
     params.push_back(std::move(param));
     controls.push_back(std::move(control));
   }

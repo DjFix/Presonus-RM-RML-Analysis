@@ -1,4 +1,5 @@
 set(PRESONUS_common_SOURCES
+  src/Presonus/Panel/ControlRegistrarInputRouting.cpp
   src/Presonus/UC/ElementFactory.cpp
   src/Presonus/UC/FallbackElement.cpp
   src/Presonus/UC/ForEachParamStatement.cpp
@@ -333,6 +334,9 @@ set(PRESONUS_common_SOURCES
   src/Presonus/UC/UDPDiscoveryProtocol.cpp
 )
 set(PRESONUS_cs18_SOURCES
+  src/Presonus/DAWTimeInfoLifecycle.cpp
+  src/Presonus/DAWTimeInfoFormatting.cpp
+  src/Presonus/MappingTableDisconnect.cpp
   src/application/SurfaceApplicationClientRelease.cpp
   src/Presonus/MappingTableAddItem.cpp
   src/application/SurfaceApplicationTestMode.cpp
@@ -530,6 +534,9 @@ set(PRESONUS_cs18_SOURCES
   src/Presonus/Surface/FirmwareUpdateLifecycle.cpp
 )
 set(PRESONUS_rm_SOURCES
+  src/Presonus/Panel/PanelRegistrarStart.cpp
+  src/Presonus/Panel/FxPresetComponentInitialization.cpp
+  src/Presonus/Panel/FxPresetComponentPersistence.cpp
   src/Presonus/Mixer/MixerComponentFilter.cpp
   src/application/BackgroundFileWriter.cpp
   src/FileRequestCompletionHandler.cpp
@@ -745,6 +752,7 @@ set(PRESONUS_rm_SOURCES
   src/Presonus/MeterManager.cpp
 )
 set(PRESONUS_PUBLIC_HEADERS
+  presonus/panel/registrar_input_binding.hpp
   presonus/uc/DescriptorCollections.hpp
   presonus/uc/ElementFactory.hpp
   presonus/uc/FallbackElement.hpp

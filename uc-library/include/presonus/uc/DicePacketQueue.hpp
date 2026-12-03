@@ -43,6 +43,8 @@ public:
   explicit DataPacketFactory(PacketStorageTag) {}
   static DataPacketFactory &instance();
   ~DataPacketFactory();
+  // Original handler initialization: the once flag survives partial failure.
+  void initializeReusablePool();
   int getMaxPacketSize() const override;
   Packet *createPacket() override;
   void releasePacket(Packet *packet) override;
@@ -50,6 +52,7 @@ public:
 private:
   Core::Threads::Lock lock_;
   Core::IntrusiveLinkedList<Packet> pool_;
+  bool initialized_ = false;
 };
 
 class PacketQueue {

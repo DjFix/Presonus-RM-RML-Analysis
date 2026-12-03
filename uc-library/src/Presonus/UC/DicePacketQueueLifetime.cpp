@@ -11,6 +11,18 @@ DataPacketFactory<Capacity> &DataPacketFactory<Capacity>::instance() {
   static DataPacketFactory theFactory{PacketStorageTag{}};
   return theFactory;
 }
+template <int Capacity>
+void DataPacketFactory<Capacity>::initializeReusablePool() {
+  Core::Threads::ScopedLock guard(lock_);
+  if (initialized_)
+    return;
+  initialized_ = true;
+  for (unsigned i = 0; i < 32; ++i) {
+    auto *packet = new DataPacket<Capacity>(PacketStorageTag{});
+    packet->reusable = true;
+    pool_.append(packet);
+  }
+}
 template <int Capacity> DataPacketFactory<Capacity>::~DataPacketFactory() {
   while (auto *packet = pool_.removeFirst())
     delete packet;

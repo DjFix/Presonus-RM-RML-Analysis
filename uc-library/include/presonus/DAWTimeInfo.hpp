@@ -1,5 +1,7 @@
 #pragma once
 
+#include "core/public/corestringbuffer.h"
+#include "presonus/IDAWTimeInfo.hpp"
 #include <array>
 #include <cstdint>
 #include <memory>
@@ -15,11 +17,25 @@ class MessageAttributes;
 struct TimeCodeEvent;
 } // namespace UC
 
-// Portable borrowed-state adapter. This declaration does not establish the
-// original class layout or original, unencoded return type. The caller supplies
-// at least 309 readable bytes representing the observed ARM object state.
-class DAWTimeInfo {
+// Portable source port with a real owned default lifecycle and retained
+// borrowed-state adapters. This does not establish the original class layout
+// or unencoded return types. A borrowed byte-state caller supplies at least
+// 309 readable bytes representing the observed ARM state.
+class DAWTimeInfo : public IDAWTimeInfo {
 public:
+  DAWTimeInfo();
+  ~DAWTimeInfo() override;
+  DAWTimeInfo(const DAWTimeInfo &) = delete;
+  DAWTimeInfo &operator=(const DAWTimeInfo &) = delete;
+  class Factory {
+  public:
+    DAWTimeInfo *createTimeInfo();
+  };
+  class FormatTable {
+  public:
+    static void printTimeCode(Core::CStringBuffer<32> &, int, int *, int, bool);
+  };
+  void makeTimeCodeString(Core::CStringBuffer<32> &, double) const;
   explicit DAWTimeInfo(const std::uint8_t *borrowedState) noexcept
       : borrowedState_(borrowedState) {}
 
@@ -125,6 +141,7 @@ public:
     bool milliSeconds = false;
     bool locating = false;
     const TimeSignatureMap *signatureMap = nullptr;
+    const TempoMap *tempoMap = nullptr;
     std::array<Core::Portable::Parameter *, 3> parameters{};
     std::array<TimeString, 3> times{};
   };
@@ -149,7 +166,12 @@ public:
 private:
   Services &services() const;
   State &mutableState();
-  const std::uint8_t *borrowedState_;
+  // Owned source-port state has real typed maps; borrowed adapters retain
+  // their caller-owned state. No ARM object layout is asserted.
+  State ownedState_{};
+  std::unique_ptr<TempoMap> ownedTempo_;
+  std::unique_ptr<TimeSignatureMap> ownedSignature_;
+  const std::uint8_t *borrowedState_ = nullptr;
   State *sourceState_ = nullptr;
 };
 

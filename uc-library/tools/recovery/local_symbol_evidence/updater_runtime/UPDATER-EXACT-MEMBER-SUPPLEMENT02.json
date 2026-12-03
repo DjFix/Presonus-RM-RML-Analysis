@@ -1,0 +1,104 @@
+{
+  "candidate01": {
+    "path": "temp/recovery-work/rolling-c001-20261124/integration-support/current104-proof-prep-sol61/UPDATER-PROVIDER-MATRIX-CANDIDATE01.json",
+    "sha256": "c4d9d356239bf36fbfb34e160ecc583d28f33a95973b15d549d5c672f5eccceb"
+  },
+  "candidate02": {
+    "path": "temp/recovery-work/rolling-c001-20261124/integration-support/current104-proof-prep-sol61/UPDATER-PROVIDER-MATRIX-CANDIDATE02.json",
+    "sha256": "338f97b6ffcc58d46fa762a4e8101257c6173a2b7f9c0c8d55b490a82c6d0d45"
+  },
+  "archive": {
+    "path": "temp/core-upstream/root-integration-01/libpresonus_rm_components.a",
+    "sha256": "03af5cd4b16b23d4349fe44541dfbdae8dcf4b5b54fd2804c7afec7cda37f872"
+  },
+  "namesake_rows": [
+    {
+      "source": {
+        "path": "uc-library/src/Presonus/Surface/FirmwareUpdateCallbacks.cpp",
+        "sha256": "5189d50cddc05071c9f4c9337d8801721ab3702c3422aaa05ed830881265eed2"
+      },
+      "object": {
+        "path": "temp/core-upstream/root-integration-01/CMakeFiles/presonus_cs18_objects.dir/src/Presonus/Surface/FirmwareUpdateCallbacks.cpp.o",
+        "sha256": "fa5b2fd94ee4e36d2f851ca925bc6cf7af98eb7a6b74f6c10e9cfd4a432205d2"
+      },
+      "partition": "cs18",
+      "member_basename": "FirmwareUpdateCallbacks.cpp.o"
+    },
+    {
+      "source": {
+        "path": "uc-library/src/Presonus/Mixer/FirmwareUpdateCallbacks.cpp",
+        "sha256": "b28198759ad247f3c58f56226d38e4329808fc070f215679069e2fa883f327ec"
+      },
+      "object": {
+        "path": "temp/core-upstream/root-integration-01/CMakeFiles/presonus_rm_objects.dir/src/Presonus/Mixer/FirmwareUpdateCallbacks.cpp.o",
+        "sha256": "3348ae006d33b73658ea404d1ff066e86af060e85ecb2d4588a0290e52900951"
+      },
+      "partition": "rm",
+      "member_basename": "FirmwareUpdateCallbacks.cpp.o"
+    }
+  ],
+  "count_semantics": "present/count in both candidates measure exact (member basename, SHA256 of complete member bytes) identity, never basename presence alone. RM has same-basename Mixer callback; this is a different actual source/partition/object and does not satisfy Surface callback membership.",
+  "required_final_policy": [
+    "Match current actual source+partition+object SHA to complete archive member bytes; basename alone never authorizes replacement or proof.",
+    "RM Mixer/FirmwareUpdateCallbacks.cpp.o SHA3348ae006d33b73658ea404d1ff066e86af060e85ecb2d4588a0290e52900951 is distinct from Surface SHAfa5b2fd94ee4e36d2f851ca925bc6cf7af98eb7a6b74f6c10e9cfd4a432205d2.",
+    "Final map must prove selected archive(member) plus exact member content identity; duplicate basenames require symbol-source/partition cross-check and cannot be collapsed.",
+    "Inherited original test interposition in UpdaterReplayCurrent104Static.cpp remains explicit boundary capture; target enters through actual handle dlsym or retained static helper resolver, never test capture symbol."
+  ],
+  "executed": false,
+  "supersedes": {
+    "path": "temp/recovery-work/rolling-c001-20261124/integration-support/current104-proof-prep-sol61/UPDATER-EXACT-MEMBER-SUPPLEMENT01.json",
+    "sha256": "2972a866d1bfa010bad2a970a0309cb9de7f9c4ca9e0bb95da873b777822dc8e"
+  },
+  "actual_same_basename_occurrences": [
+    {
+      "role": "client",
+      "archive": {
+        "path": "temp/core-upstream/root-integration-01/libpresonus_cs18_components.a",
+        "sha256": "3bedc4dd1f3812b6b8fda0dfd64161b0f202d7fe6a6ae0b5d2d8ddb2a136630d"
+      },
+      "member_name": "FirmwareUpdateCallbacks.cpp.o",
+      "physical_member_index": 423,
+      "header_offset": 5583690,
+      "payload_offset": 5583750,
+      "payload_size": 8272,
+      "member_sha256": "fa5b2fd94ee4e36d2f851ca925bc6cf7af98eb7a6b74f6c10e9cfd4a432205d2",
+      "source_identity": {
+        "source": {
+          "path": "uc-library/src/Presonus/Surface/FirmwareUpdateCallbacks.cpp",
+          "sha256": "5189d50cddc05071c9f4c9337d8801721ab3702c3422aaa05ed830881265eed2"
+        },
+        "object": {
+          "path": "temp/core-upstream/root-integration-01/CMakeFiles/presonus_cs18_objects.dir/src/Presonus/Surface/FirmwareUpdateCallbacks.cpp.o",
+          "sha256": "fa5b2fd94ee4e36d2f851ca925bc6cf7af98eb7a6b74f6c10e9cfd4a432205d2"
+        },
+        "partition": "cs18",
+        "member_basename": "FirmwareUpdateCallbacks.cpp.o"
+      }
+    },
+    {
+      "role": "server",
+      "archive": {
+        "path": "temp/core-upstream/root-integration-01/libpresonus_rm_components.a",
+        "sha256": "03af5cd4b16b23d4349fe44541dfbdae8dcf4b5b54fd2804c7afec7cda37f872"
+      },
+      "member_name": "FirmwareUpdateCallbacks.cpp.o",
+      "physical_member_index": 429,
+      "header_offset": 6041982,
+      "payload_offset": 6042042,
+      "payload_size": 10392,
+      "member_sha256": "3348ae006d33b73658ea404d1ff066e86af060e85ecb2d4588a0290e52900951",
+      "source_identity": {
+        "source": {
+          "path": "uc-library/src/Presonus/Mixer/FirmwareUpdateCallbacks.cpp",
+          "sha256": "b28198759ad247f3c58f56226d38e4329808fc070f215679069e2fa883f327ec"
+        },
+        "object": {
+          "path": "temp/core-upstream/root-integration-01/CMakeFiles/presonus_rm_objects.dir/src/Presonus/Mixer/FirmwareUpdateCallbacks.cpp.o",
+          "sha256": "3348ae006d33b73658ea404d1ff066e86af060e85ecb2d4588a0290e52900951"
+        },
+        "partition": "rm",
+        "member_basename": "FirmwareUpdateCallbacks.cpp.o"
+      }
+    }
+  ]
+}

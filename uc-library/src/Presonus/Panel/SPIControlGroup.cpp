@@ -49,15 +49,7 @@ int SPIControlGroup::open(const char *path) {
 int SPIControlGroup::readMsg(Uart_Msg_Type &) { return 0; }
 int SPIControlGroup::writeMsg(Uart_Msg_Type &) { return 0; }
 void SPIControlGroup::add(Control *control) {
-  if (borrowedWords) {
-    // Independent borrowed-word constructor retains its explicit borrowing API.
-    ControlGroup::add(control);
-  } else {
-    std::unique_ptr<Control> retained(control);
-    if (!presonus::panel_binding::ControlGroupAccess::addOwned(
-            *this, std::move(retained)))
-      retained.release(); // A full group leaves ownership with the caller.
-  }
+  ControlGroup::add(control);
   control->setIO(static_cast<IPanelIO *>(this));
 }
 int SPIControlGroup::bitBang(long long value) {

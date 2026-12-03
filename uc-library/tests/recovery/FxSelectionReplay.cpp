@@ -88,13 +88,23 @@ struct Services : presonus::panel::PresetApplicationServices {
   }
 };
 struct RecallServices : presonus::fx_preset_recall_port::FxRecallServices {
+  bool cleanup = false;
+  int cacheLookups = 0;
+  ~RecallServices() override {
+    if (cleanup)
+      assert(cacheLookups == 2);
+  }
   FileName presetPath(unsigned, const char *) override { std::abort(); }
   void presetInfo(char *, int, unsigned, const char *) override {
     std::abort();
   }
   presonus::fx_preset_recall_port::FxRecallCache *
   lookupCache(const char *) override {
-    std::abort();
+    // These fixture children were never registered with an FxRecallCache.
+    // The production destructor now asks that real lifecycle boundary.
+    assert(cleanup);
+    ++cacheLookups;
+    return nullptr;
   }
 };
 struct Counter : ParamObserverBase {
@@ -302,5 +312,6 @@ int main(int argc, char **argv) {
   assert(observed->observerList.count() == 0);
   for (auto *c : caches)
     assert(PresetCacheAccess::observers(*c).count() == 0);
+  recalls.cleanup = true;
   return 0;
 }

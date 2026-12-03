@@ -128,6 +128,12 @@ struct Services : presonus::panel::PresetApplicationServices {
   }
 };
 struct ChildServices : presonus::fx_preset_recall_port::FxRecallServices {
+  // The actual recall-child destructor queries its cache even when this
+  // legacy injected child never registered one. Model the valid absent-cache
+  // provider domain and require the real teardown call, rather than aborting
+  // at this newly reached application boundary.
+  int cacheLookups = 0;
+  ~ChildServices() override { assert(cacheLookups == 1); }
   int infoCalls = 0;
   Core::Portable::FileName presetPath(unsigned, const char *) override {
     std::abort();
@@ -139,8 +145,10 @@ struct ChildServices : presonus::fx_preset_recall_port::FxRecallServices {
     ++infoCalls;
   }
   presonus::fx_preset_recall_port::FxRecallCache *
-  lookupCache(const char *) override {
-    std::abort();
+  lookupCache(const char *category) override {
+    assert(std::strcmp(category, "fx") == 0);
+    ++cacheLookups;
+    return nullptr;
   }
 };
 struct Dependencies : presonus::frontpanel_port::Dependencies {

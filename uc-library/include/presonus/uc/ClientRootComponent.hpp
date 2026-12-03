@@ -1,4 +1,6 @@
 #pragma once
+#include "presonus/uc/client_implementation.hpp"
+#include <memory>
 
 #include "presonus/uc/ClientComponent.hpp"
 #include "presonus/uc/parameter_events.hpp"
@@ -22,6 +24,13 @@ public:
   static constexpr int kTypeID = 0x436c5274;
   static constexpr int __typeid() { return kTypeID; }
   using ClientComponent::ClientComponent;
+  // Independent ownership setup. The implementation and its borrowed services
+  // must satisfy their actual source-port contract. Native embedded +0x88
+  // storage/layout is not reproduced by this owning composition.
+  struct SourcePortOwnedImplementation {};
+  ClientRootComponent(SourcePortOwnedImplementation, const char *name,
+                      std::unique_ptr<ClientImplementation> implementation);
+  ~ClientRootComponent() override;
 
   void *castTo(int typeId) override;
   ClientRootComponent *getRoot() override;
@@ -68,6 +77,7 @@ private:
   presonus::uc::ParamColorFactoryCodec *colorCodec_ = nullptr;
   bool receivingParameters_ = false;
   bool sendEditGestures_ = false;
+  std::unique_ptr<ClientImplementation> ownedImplementation_;
 };
 
 } // namespace Presonus::UC

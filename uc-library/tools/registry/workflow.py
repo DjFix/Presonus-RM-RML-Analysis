@@ -8,6 +8,9 @@ import json
 import pathlib
 import sqlite3
 import time
+import sys
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[1]))
+from recovery.source_map_fragments import resolve_document
 import registry as reg
 import orm
 import schema
@@ -87,7 +90,7 @@ class Evidence:
             self.json_cache_hits += 1
             self.parsed.move_to_end(path)
             return self.parsed[path]
-        value=json.loads(path.read_bytes())
+        value=resolve_document(json.loads(path.read_bytes()))
         self.json_parses += 1
         self.parsed[path]=value
         if len(self.parsed)>8:

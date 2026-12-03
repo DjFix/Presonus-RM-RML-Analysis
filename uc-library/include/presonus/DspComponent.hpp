@@ -57,6 +57,8 @@ public:
   std::vector<Core::Portable::Parameter *> &parameters() { return parameters_; }
   void setForwarding(bool b) { forwarding_ = b; }
   unsigned readoutCount() const { return count_; }
+  // Source-port operation on the non-owning readout list.
+  bool removeReadout(Core::Portable::Parameter *parameter);
   Core::Portable::Component &coreComponent() { return coreComponent_; }
   Core::Portable::Attributes &linkAttributes() { return linkAttributes_; }
   const dspcomponent_port::LifecycleState &lifecycleState() const {

@@ -31,8 +31,9 @@ int main() {
     require(presonus::panel::ControlAccess::io(*control) ==
             static_cast<Presonus::Panel::IPanelIO *>(group.get()));
     require(group->count() == 1);
+    control.release();
   }
-  require(destroyed == 0);
+  require(destroyed == 1);
   control.reset();
   require(destroyed == 1);
   for (bool full : {false, true}) {
@@ -54,7 +55,7 @@ int main() {
   }
   require(destroyed == 3);
   std::cout << "production add owns inserted heap controls, full capacity "
-               "preserves caller ownership, explicit borrowed constructor "
-               "preserves borrowed controls; actual "
+               "preserves caller ownership, independent word constructor "
+               "also preserves original owning add; actual "
                "child destructor executes once\n";
 }

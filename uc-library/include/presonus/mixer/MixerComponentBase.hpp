@@ -17,6 +17,9 @@ namespace Presonus::NOAA {
 class TCardHandler;
 struct NOAAStatusProperty;
 } // namespace Presonus::NOAA
+namespace Presonus::AVB {
+class AvbComponent;
+}
 namespace Presonus::Mixer {
 class ChannelComponent;
 class MasterSectionComponent;
@@ -27,6 +30,7 @@ class RackMixerComponent;
 // not recovered ARM layout or independently established original declarations.
 class MixerComponentBase {
 public:
+  AVB::AvbComponent *getAvb();
   // One distinct borrowed real settings provider for native mixer+0x2dc.
   // Never implicitly aliases saveServices.parameters. Settings, cached params,
   // channel collection and its parameter identities must outlive SceneFilter.

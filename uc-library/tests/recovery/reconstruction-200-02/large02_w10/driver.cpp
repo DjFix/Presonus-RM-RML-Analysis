@@ -316,10 +316,13 @@ int main(int argc, char **argv) {
     if (tests.groups.size() != 1 ||
         tests.groups[0]->count() != (arg > 0 ? arg : 0))
       return 3;
-    for (auto &control : tests.switches)
+    for (int i = 0; i < tests.groups[0]->count(); ++i) {
+      auto *control =
+          static_cast<Presonus::Panel::SwitchControl *>(tests.groups[0]->at(i));
       if (!control->isImmediate() ||
           presonus::panel::ControlAccess::io(*control) != nullptr)
         return 4;
+    }
     break;
   }
   case 9:
@@ -414,10 +417,10 @@ int main(int argc, char **argv) {
               << presonus::panel_binding::ControlGroupAccess::groupId(
                      *tests.groups[0])
               << ",\"tags\":[";
-    for (std::size_t i = 0; i < tests.switches.size(); ++i) {
+    for (int i = 0; i < tests.groups[0]->count(); ++i) {
       if (i)
         std::cout << ',';
-      std::cout << presonus::panel::ControlAccess::tag(*tests.switches[i]);
+      std::cout << presonus::panel::ControlAccess::tag(*tests.groups[0]->at(i));
     }
     std::cout << "]}";
   }

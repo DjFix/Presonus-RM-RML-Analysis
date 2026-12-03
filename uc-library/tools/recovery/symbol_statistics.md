@@ -39,9 +39,10 @@ occurs during reporting.
   Each name belongs to exactly one row; every column sums to the union row.
   This is name deduplication, not reviewed implementation equivalence. Constructor
   variants, thunks and aliases with different names remain separate.
-- In the union a name is reconstructed only when **all** its ELF identities have
-  ready/pending records. All-ready means ready; a complete group containing a
-  pending record is declaration-pending. Partially admitted names remain in the
+- In the union the compatibility field `reconstructed` counts a name only when
+  **all** its ELF identities have ready/pending records. All-ready means ready;
+  a complete group containing a pending record remains pending. Neither field
+  establishes completed implementation or a declaration-only blocker. Partially admitted names remain in the
   remaining column and are additionally counted in `partial`.
 - Core follows both `core-source-provided` and `core-deferred` catalog policies.
   This means source-provider routing, not completed binding/ABI validation.
@@ -165,3 +166,42 @@ A definition or handoff is not semantic validation or readiness admission.
 Unsupported historical handoff schemas remain explicit coverage gaps. Reports
 are timestamped observations, not an alternative live registry. SQLite remains
 authoritative for original identities, ownership and admission.
+
+## Rendering admission statuses without inferring the blocker
+
+Markdown tables label the existing SQL/API fields `ready`, `pending` and
+`reconstructed` as «Статус ready», «Статус pending» and «Всего ready + pending».
+The schema, JSON keys, aggregation rules and arithmetic are unchanged.
+`reconstructed` is a compatibility name for ready + pending admission records,
+not a fresh implementation-completion claim. The scope reporter uses the same
+status labels and shared explanation.
+
+A pending record may require behavior correction, implementation/provider work,
+lifecycle validation or declaration evidence. For example, an explicit behavior
+mismatch demotion must remain such a mismatch; it must not be recast as
+`return_type_unresolved`. Read the exact identity's current proof and append-only
+history to determine its action. This rendering change creates no assessments.
+
+The declaration-status table is an independent axis for pending records, not an
+exhaustive list of their blockers. The implementation-presence/next-action table
+selects `not_admitted` identities plus pending identities whose latest stored
+observation explicitly requests `repair_behavior_mismatch`; it is not an exhaustive
+list of pending implementation actions. Neither table substitutes for identity-level history.
+
+## Explicit pending behavior-repair view migration
+
+Revision `0006_implementation_pending_actions` is a new backed-up Alembic step;
+it does not rewrite revision 0005. It requires the exact normalized 0005 view
+definition before replacing that view in the existing guarded ORM transaction.
+Only a latest stored `repair_behavior_mismatch` observation on a pending record
+is exposed as that action; no new observation or declaration assessment is
+inferred. Ready still maps to `none`, provider routing and all other precedence
+remain unchanged. The compatibility fallback `review_declaration` for other
+pending records is a legacy action label, not evidence that declarations are
+their sole remaining issue. The independent assessments and identity history
+remain necessary.
+
+The existing explicit schema-upgrade operator requires an independent working
+copy, consistent backup, lock/fingerprint checks, and append-only migration
+journal. Root must review/retain a backup before applying this migration.
+No operational database is upgraded by the report or by this proposal.

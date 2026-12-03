@@ -35,10 +35,11 @@ public:
   int writeMsg(Uart_Msg_Type &message) override;
   // Production constructor: transfers ownership on insertion; a full group
   // leaves ownership with the caller and still assigns this IO provider.
-  // The independent borrowed-word constructor keeps added controls borrowed.
+  // Both construction modes use this original owning add contract.
   void add(Control *control);
   int bitBang(long long value);
-  // Independent borrowed-word/transport API; added controls stay caller-owned.
+  // Independent borrowed-word/transport API; words stay caller-owned.
+  // Explicit original add still owns successfully inserted controls.
   SPIControlGroup(const Core::ConstVector<std::uint32_t> &controls,
                   int byteCount, int descriptor,
                   presonus::spi_port::Transfer &transfer);

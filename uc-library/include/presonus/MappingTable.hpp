@@ -14,6 +14,9 @@ class ColorOperations;
 } // namespace presonus::mapping
 
 namespace Presonus {
+namespace Surface {
+class SurfaceRootComponent;
+}
 class IMainScreenPageController;
 namespace Panel {
 class Control;
@@ -66,6 +69,13 @@ public:
   void setControlEnabled(const char *name, bool state);
   void setControlImmediate(const char *name, bool state);
 
+  void disconnectMixerParams();
+  void disconnectTransportParams();
+  // Independent binding for the observed concrete application delegate.
+  void bindDelegate(Surface::SurfaceRootComponent *delegate) {
+    delegate_ = delegate;
+  }
+
   void connect(const char *, Core::Portable::Parameter *, const char *, bool);
   // Independent opt-in for concrete page objects; legacy borrowed gateways stay
   // in their existing domain. Set before installing pages for the new domain.
@@ -86,6 +96,9 @@ public:
   void setControlDefaultColor(const char *, const char *, bool);
 
 private:
+  // Independent shared helper for the two retained source-port traversals.
+  static void disconnectItem(Item &);
+  Surface::SurfaceRootComponent *delegate_ = nullptr;
   struct OwnedRoster;
   Core::ConstVector<presonus::mapping::Entry> ownedEntries() const;
   presonus::mapping::ExtendedOperations &extended() const;

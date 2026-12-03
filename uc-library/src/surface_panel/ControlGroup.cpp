@@ -10,9 +10,9 @@ ControlGroup::ControlGroup(int groupId, int)
 }
 
 ControlGroup::~ControlGroup() {
-  for (int index = 0; index < ownedState_.controls.count(); ++index) {
+  for (int index = 0; index < state_.controls.count(); ++index) {
     if (ownedSlots_.test(index))
-      delete ownedState_.controls.at(index);
+      delete state_.controls.at(index);
   }
 }
 
@@ -35,8 +35,11 @@ Control *ControlGroup::byTag(int tag) const {
 }
 
 void ControlGroup::add(Control *control) {
-  if (state_.controls.count() <= 255)
-    state_.controls.add(control);
+  if (state_.controls.count() <= 255) {
+    const int index = state_.controls.count();
+    if (state_.controls.add(control))
+      ownedSlots_.set(index);
+  }
 }
 void ControlGroup::resetParameters() {
   for (auto *control : state_.controls)
@@ -66,5 +69,13 @@ bool ControlGroupAccess::addOwned(
   group.ownedSlots_.set(index);
   control.release();
   return true;
+}
+} // namespace presonus::panel_binding
+
+namespace presonus::panel_binding {
+bool ControlGroupAccess::addBorrowed(Presonus::Panel::ControlGroup &group,
+                                     Presonus::Panel::Control *control) {
+  return group.state_.controls.count() <= 255 &&
+         group.state_.controls.add(control);
 }
 } // namespace presonus::panel_binding

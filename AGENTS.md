@@ -160,6 +160,11 @@ their UC, DICE, audio, panel, hardware and supporting functions.
   separate equivalence evidence. Each column must sum to the unique-name union,
   and total must equal reconstructed + libraries + remaining. SQL counts do not
   replace proof freshness, behavior, ABI or hardware validation.
+- Keep operational audit plans compact: reference previous proofs and shared source
+  maps by exact path and SHA-256 instead of embedding whole historical documents
+  per symbol. Before writing a large cohort report, check its serialized size and
+  deduplicate repeated payloads. Preserve identity coverage, hash checks and old
+  evidence; do not solve duplicated metadata by dropping validation or targets.
 - Update the tracker after each extraction/reconstruction phase. Use separate
   statuses for catalogued symbols, extracted bytes, verified bytes, exported
   pseudocode, compiled C++, mangling/namespace checks, behavioral validation and
@@ -183,6 +188,9 @@ their UC, DICE, audio, panel, hardware and supporting functions.
   a structured local `evidence/recovery/` tree on the analysis VM; reverse synchronization to Mac is no longer required.
   Capture new output going forward; do not spend time recovering historical logs
   instead of processing remaining symbols.
+- Resume a completed worker with `collaboration.followup_task`; a message alone
+  does not start an idle turn. Check the live agent status before counting that
+  worker as active. Use `send_message` for coordination of already running work.
 - During delegated work, assign separate class/namespace and file ownership.
   The coordinating agent integrates shared build files and the global readiness
   ledger so independent workers do not overwrite one another's results.
@@ -949,6 +957,11 @@ or context compaction, together with the publisher polling cadence above.
   Existing implementations go to review/integration, never repeated reconstruction
   merely because they have no readiness record. Preserve older observations as
   history when a new audit supersedes them.
+- When pending includes a proven behavior mismatch, preserve that reason as
+  `repair_behavior_mismatch` in SQLite and expose it in the implementation queue.
+  Do not label every pending entry as declaration-only or ready + pending as
+  completed implementation. Read the latest explicit observation and proof;
+  never synthesize `return_type_unresolved` from admission status.
 - Report new production code, existing-code acceptance and parked blockers
   separately. Generate the implementation queue breakdown through the canonical
   SQLite statistics reporter. Do not treat unknown or stale observations as proof

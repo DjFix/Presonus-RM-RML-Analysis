@@ -136,6 +136,10 @@ def main():
   original=ROOT/PACKETS/a.task/'CONTEXT.json';assert read_transition['contexts'][a.task]==dict(path=str(original.relative_to(ROOT)),sha256=digest(original))
   approved=read_transition['accepted_Connection_generation'];assert digest(ROOT/approved['path'])==approved['sha256']
   assert set(read_transition['read_transitions'])=={'uc-library/include/presonus/uc/connection.hpp','uc-library/include/presonus/uc/event_factory.hpp','uc-library/include/presonus/uc/network_activity_manager.hpp','uc-library/include/presonus/uc/network_manager_services.hpp','uc-library/include/presonus/uc/socket_channel.hpp','uc-library/src/Presonus/UC/basic_connection.cpp'}
+ additional_reads=read_transition.get('additional_scoped_reads',{}) if read_transition else {}
+ if additional_reads:
+  assert set(additional_reads)=={'uc-library/include/presonus/noaa/ucnet_handler.hpp','uc-library/include/presonus/noaa/ucnet_handler_state.hpp','uc-library/include/presonus/uc/DicePacketQueue.hpp','uc-library/src/Presonus/NOAA/TCardUCNetHandlerIO.cpp'}
+  additional_owner=read_transition['accepted_additional_generation'];assert digest(ROOT/additional_owner['path'])==additional_owner['sha256']
  for path,h in packet_data['task']['sources'].items():
   if path in owned:continue
   if read_transition and path in read_transition['read_transitions']:
@@ -143,6 +147,11 @@ def main():
    assert digest(ROOT/row['previous_frozen']['path'])==row['previous_frozen']['sha256']==h
    assert digest(ROOT/row['current_frozen']['path'])==row['current_frozen']['sha256']==row['current_sha256']==digest(path)
    owner=row['accepted_current_source_owner_review'];assert owner==read_transition['accepted_Connection_generation'] and digest(ROOT/owner['path'])==owner['sha256']
+  elif path in additional_reads:
+   row=additional_reads[path];assert row['previous_sha256']==h
+   assert digest(ROOT/row['previous_frozen']['path'])==row['previous_frozen']['sha256']==h
+   assert digest(ROOT/row['current_frozen']['path'])==row['current_frozen']['sha256']==row['current_sha256']==digest(path)
+   owner=row['accepted_current_source_owner_review'];assert owner==additional_owner and digest(ROOT/owner['path'])==owner['sha256']
   else:assert digest(path)==h,('stale packet read',path)
  for path,h in packet_data['canonicalSDK_reads'].items():assert digest(PROJECT/path)==h,('stale SDK',path)
  if read_transition:

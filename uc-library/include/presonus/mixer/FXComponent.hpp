@@ -51,6 +51,8 @@ class FXComponent : public Core::Portable::Component {
 public:
   DECLARE_CORE_CLASS(0x16fd2c, FXComponent, Core::Portable::Component)
   explicit FXComponent(presonus::mixer_fx::State &state) : state_(state) {}
+  // Independent source-port state accessor, no original method identity.
+  presonus::mixer_fx::State &sourcePortState() { return state_; }
   // Identity conversion observed in ARM; original static return is unresolved.
   virtual std::int32_t getEffectTypeInternal(Presonus::EffectType type);
   // Provisional signed integer return; ordinary mangling omits it.

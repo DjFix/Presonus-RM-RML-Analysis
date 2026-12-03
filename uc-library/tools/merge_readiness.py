@@ -6,6 +6,7 @@ import json
 import stat
 from collections import OrderedDict
 from pathlib import Path
+from recovery.source_map_fragments import resolve_document
 
 
 def sha(path):return hashlib.sha256(path.read_bytes()).hexdigest()
@@ -54,7 +55,7 @@ class ValidationCache:
         expected = self.sha(path)
         raw = path.read_bytes()
         assert hashlib.sha256(raw).hexdigest() == expected, f'evidence changed while parsing: {path}'
-        value = json.loads(raw)
+        value = resolve_document(json.loads(raw))
         self.json[path] = value
         if len(self.json) > 8:
             self.json.popitem(last=False)

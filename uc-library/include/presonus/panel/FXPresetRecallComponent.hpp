@@ -4,7 +4,8 @@
 
 namespace Presonus::Mixer {
 class FXComponent;
-}
+class MixerComponent;
+} // namespace Presonus::Mixer
 namespace Presonus::Panel {
 class PresetNameCache;
 }
@@ -29,6 +30,12 @@ namespace Presonus::Panel {
 // CCL integration; no original ARM object layout is asserted.
 class FXPresetRecallComponent : public Core::Portable::Component {
 public:
+  struct SourcePortConstruction {};
+  FXPresetRecallComponent(SourcePortConstruction,
+                          presonus::fx_preset_recall_port::FxRecallServices &,
+                          const char *, const char *, int, Mixer::FXComponent &,
+                          Mixer::MixerComponent &);
+  ~FXPresetRecallComponent() override;
   FXPresetRecallComponent(
       presonus::fx_preset_recall_port::FxRecallServices &services,
       Core::Portable::Parameter &slot, Core::Portable::Parameter &loaded,
@@ -59,6 +66,8 @@ public:
   void updateFxName();
 
 private:
+  Core::Portable::Parameter &createParameter(int);
+  bool observesEffect_ = false;
   presonus::fx_preset_recall_port::FxRecallServices &services;
   Core::Portable::Parameter &slot, &loaded, &typeName, &presetName, &type;
   Core::CString64 category;

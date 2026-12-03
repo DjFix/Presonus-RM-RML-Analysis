@@ -7,9 +7,14 @@ FirmwareUpdateComponent::FirmwareUpdateComponent(
     const Core::Portable::ParamInfo *parameters, int count,
     Core::Portable::Parameter *progress, UC::IFirmwareUpdateListener *listener)
     : Core::Portable::Component("firmwareUpdate"), progressParameter(progress),
-      progressListener(listener) {
+      progressListener(listener),
+      worker_(std::make_unique<Core::Portable::BackgroundWorker>()) {
   if (count > 0)
     addParameters(parameters, count);
+}
+FirmwareUpdateComponent::~FirmwareUpdateComponent() {
+  worker_->terminate();
+  worker_.reset();
 }
 void FirmwareUpdateComponent::setText(const char *title, const char *message) {
   presonus::surface_update::setCallbackText(*this, title, message);

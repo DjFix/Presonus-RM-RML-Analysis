@@ -158,7 +158,8 @@ int main(int argc, char **argv) {
       idleControls.emplace_back(new Presonus::Panel::Control(i));
       presonus::panel::ControlAccess::lastLevel(*idleControls.back()) =
           i % 3 ? 1 : 0;
-      g->ControlGroup::add(idleControls.back().get());
+      presonus::panel_binding::ControlGroupAccess::addBorrowed(
+          *g, idleControls.back().get());
     }
     g->onIdle();
   } else if (mode == "add") {

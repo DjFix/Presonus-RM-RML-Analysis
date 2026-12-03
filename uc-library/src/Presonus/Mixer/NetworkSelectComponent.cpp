@@ -1,5 +1,6 @@
 #include "presonus/mixer/NetworkSelectComponent.hpp"
 #include "core/system/coredebug.h"
+#include "presonus/network/WIFIManager.hpp"
 #include <cstdio>
 #include <cstring>
 #include <stdexcept>
@@ -16,6 +17,41 @@ bool due(Presonus::DelayTimer *timer,
 }
 } // namespace
 namespace Presonus::Mixer {
+// Independent lifecycle composition. No singleton creation, scan, connection or
+// hardware operation occurs here. The explicitly bound manager must outlive us.
+struct NetworkSelectComponent::Owned {
+  struct Delegate final : Presonus::WIFIManagerDelegate {
+    NetworkSelectComponent &owner;
+    explicit Delegate(NetworkSelectComponent &owner) : owner(owner) {}
+    void wifiStateChanged(Presonus::WIFIManager *p) override {
+      owner.networkChanged(*p);
+    }
+    void wifiAdaptersChanged(Presonus::WIFIManager *p) override {
+      owner.adaptorConfigChanged(*p);
+    }
+  } delegate;
+  Presonus::WIFIManager &manager;
+  Presonus::DelayTimer scan{10.f};
+  Presonus::DelayTimer config{10.f};
+  Owned(NetworkSelectComponent &owner, Presonus::WIFIManager &manager)
+      : delegate(owner), manager(manager) {
+    manager.addDelegate(&delegate);
+  }
+  ~Owned() { manager.removeDelegate(&delegate); }
+};
+NetworkSelectComponent::NetworkSelectComponent(
+    presonus::network_select::NetworkServices &s)
+    : services(s) {}
+NetworkSelectComponent::NetworkSelectComponent(
+    presonus::network_select::OwnedLifecycle,
+    presonus::network_select::NetworkServices &s,
+    Presonus::WIFIManager &manager)
+    : owned_(std::make_unique<Owned>(*this, manager)), services(s) {
+  scanningTimer = &owned_->scan;
+  configurationTimer = &owned_->config;
+}
+NetworkSelectComponent::~NetworkSelectComponent() { owned_.reset(); }
+
 void NetworkSelectComponent::configureFixtureToggle(unsigned char value) {
   scanToggle = value;
 }

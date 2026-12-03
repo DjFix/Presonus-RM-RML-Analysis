@@ -37,7 +37,8 @@ bool runCase(int query, int parameterIndex, std::size_t groupCount) {
       auto control = std::make_unique<Control>(static_cast<int>(j));
       if (parameter >= 0)
         control->setParameter(params.at(parameter), 0);
-      group->add(control.get());
+      presonus::panel_binding::ControlGroupAccess::addBorrowed(*group,
+                                                               control.get());
       controls.push_back(std::move(control));
     }
     roster.groups.add(group.get());

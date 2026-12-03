@@ -136,7 +136,9 @@ def summary(database):
         schema.require_current(unit.raw)
         return [dict(row) for row in unit.raw.execute("""SELECT source_presence,build_presence,next_action,
             count(DISTINCT elf||':'||mangled) AS identities,count(DISTINCT mangled) AS names
-            FROM symbol_implementation_status WHERE admission_status='not_admitted' AND next_action!='use_source_provider'
+            FROM symbol_implementation_status WHERE
+              (admission_status='not_admitted' AND next_action!='use_source_provider')
+              OR (admission_status='pending' AND next_action='repair_behavior_mismatch')
             GROUP BY source_presence,build_presence,next_action ORDER BY next_action""")]
 
 

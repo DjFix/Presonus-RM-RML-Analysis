@@ -1,11 +1,13 @@
 #pragma once
-#include "core/portable/corecomponent.h"
+#include "presonus/MappablePageComponent.hpp"
 namespace Presonus::Surface {
-// Portable source model; original complete layout and ARM ABI are unknown.
-class StChannelSettingsPageComponent : public Core::Portable::Component {
+// Source-port lifetime binding to the actual CCL-backed Mappable alias roster.
+// Original complete construction, layout and ARM ABI remain unresolved.
+class StChannelSettingsPageComponent : public Presonus::MappablePageComponent {
 public:
   struct SourcePortConstruction {};
-  explicit StChannelSettingsPageComponent(SourcePortConstruction) {}
+  explicit StChannelSettingsPageComponent(SourcePortConstruction)
+      : MappablePageComponent("") {}
   void paramChanged(Core::Portable::Parameter *, int) override;
 };
 } // namespace Presonus::Surface

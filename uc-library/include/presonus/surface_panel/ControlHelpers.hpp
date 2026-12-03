@@ -1,3 +1,6 @@
+namespace presonus::panel_binding {
+struct RegistrarInputState;
+}
 #pragma once
 #include "core/portable/corecomponent.h"
 #include "core/portable/coreparams.h"
@@ -58,6 +61,12 @@ public:
 
   // Independent borrowed setup only; original lifecycle/layout unresolved.
   ControlRegistrar() = default;
+  void bindInput(presonus::panel_binding::RegistrarInputState &state) {
+    input_ = &state;
+  }
+  void handleEncoder(int, int);
+  void handlePot(int, int);
+  void handleFaderStatus(int, unsigned char);
   explicit ControlRegistrar(
       presonus::panel_binding::RegistrarGroupRegistry &state)
       : groupRegistry_(&state) {}
@@ -101,6 +110,7 @@ public:
   enum ControlType : int {};
 
 private:
+  presonus::panel_binding::RegistrarInputState *input_ = nullptr;
   Presonus::IPanelPort *port_ = nullptr;
   bool portBound_ = false;
   bool initialized_ = false;

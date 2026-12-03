@@ -8,7 +8,7 @@ from collections import defaultdict
 import json
 from pathlib import Path
 
-from symbol_statistics import ROOT, resolve_db, load_facts, aggregate
+from symbol_statistics import ROOT, resolve_db, load_facts, aggregate, ADMISSION_STATUS_NOTE
 
 GLOBAL = '[global / C]'
 UNKNOWN = '[unresolved scope]'
@@ -78,6 +78,7 @@ def memberships(scope_rows):
 
 def markdown(report):
     lines = ['# Статистика функций по областям имён', '',
+             ADMISSION_STATUS_NOTE, '',
              'SQLite; те же статусы и библиотечная классификация, что в symbol_statistics.py.',
              'Родитель включает всех потомков: строки разных уровней нельзя суммировать.',
              'Компоненты C++ scope не размечены как namespace/class без отдельного доказательства.',
@@ -85,7 +86,7 @@ def markdown(report):
              'Глобальные C-функции и неразобранные имена показаны отдельно.', '']
     for tree in report['scope_trees']:
         lines += ['## '+tree['title'], '',
-                  '| Scope (включая вложенные) | Всего | Готово | Уточнить объявления | Core | libpng | zlib | Не принято | Частично |',
+                  '| Scope (включая вложенные) | Всего | Статус ready | Статус pending | Core | libpng | zlib | Не принято | Частично |',
                   '|---|---:|---:|---:|---:|---:|---:|---:|---:|']
         for row in tree['rows']:
             name = row['scope'].replace('|', r'\|').replace('<','&lt;').replace('>','&gt;')

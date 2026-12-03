@@ -58,6 +58,15 @@ void DspComponent::syncReadouts() {
     p->setValue(boundary().value(*controller_, p->getTag()), false);
   }
 }
+bool DspComponent::removeReadout(Core::Portable::Parameter *parameter) {
+  const auto end = readouts_.begin() + count_;
+  const auto position = std::find(readouts_.begin(), end, parameter);
+  if (position == end)
+    return false;
+  std::move(position + 1, end, position);
+  readouts_[--count_] = nullptr;
+  return true;
+}
 void DspComponent::onIdle() {
   if (controller_) {
     unsigned f = boundary().flags(*controller_);

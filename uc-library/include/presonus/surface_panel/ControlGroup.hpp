@@ -53,6 +53,9 @@ private:
 namespace presonus::panel_binding {
 // Independent source-port inspection; no original symbol or layout claim.
 struct ControlGroupAccess {
+  // Independent source-port population only, never original add equivalence.
+  static bool addBorrowed(Presonus::Panel::ControlGroup &,
+                          Presonus::Panel::Control *);
   // Transfer a slot into a group with internal storage. On failure the
   // caller retains ownership. A null pointer adds an empty owned slot.
   static bool addOwned(Presonus::Panel::ControlGroup &group,

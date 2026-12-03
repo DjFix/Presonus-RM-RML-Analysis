@@ -1,10 +1,14 @@
 #pragma once
-#include "core/portable/corecomponent.h"
+#include "presonus/MappablePageComponent.hpp"
 namespace Presonus::Surface {
-// Actual provider source port; ordinary original return/layout remain pending.
-class MixSettingsPageComponent : public Core::Portable::Component {
+// Source-port lifecycle binding to the existing real CCL-backed Mappable base.
+// Native constructor calls populate its borrowing alias roster before teardown.
+// Original complete construction, layout, returns and ARM ABI remain
+// unresolved.
+class MixSettingsPageComponent : public Presonus::MappablePageComponent {
 public:
-  using Component::Component;
+  using MappablePageComponent::MappablePageComponent;
+  MixSettingsPageComponent() : MappablePageComponent("") {}
   void paramChanged(Core::Portable::Parameter *parameter, int message) override;
 };
 } // namespace Presonus::Surface

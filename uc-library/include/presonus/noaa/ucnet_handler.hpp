@@ -7,6 +7,7 @@ namespace Presonus::NOAA {
 // independent source-port setup, not recovered original C1/C2 or ARM layout.
 class TCardUCNetHandler : public ISysexReceiver {
 public:
+  TCardUCNetHandler();
   TCardUCNetHandler(presonus::noaa::UCNetHandlerSetupTag,
                     presonus::noaa::UCNetHandlerState &state)
       : state_(state) {}
