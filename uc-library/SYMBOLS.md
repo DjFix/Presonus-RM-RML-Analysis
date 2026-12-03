@@ -34,18 +34,18 @@ Current counts come exclusively from the operational SQLite registry. Markdown a
 
 | Бинарь | Всего | Готовы | Объявления уточняются | Восстановлено | Core | libpng | zlib | Не принято без библиотек | Из них частично |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| CS18AI surface 13840 | 8062 | 871 | 1909 | 2780 | 2376 | 409 | 67 | 2430 | 0 |
-| RM/RML mixer 13731 | 7336 | 914 | 2073 | 2987 | 1598 | 0 | 67 | 2684 | 0 |
-| Итого (сумма бинарей) | 15398 | 1785 | 3982 | 5767 | 3974 | 409 | 134 | 5114 | 0 |
+| CS18AI surface 13840 | 8062 | 874 | 1939 | 2813 | 2376 | 409 | 67 | 2397 | 0 |
+| RM/RML mixer 13731 | 7336 | 914 | 2100 | 3014 | 1598 | 0 | 67 | 2657 | 0 |
+| Итого (сумма бинарей) | 15398 | 1788 | 4039 | 5827 | 3974 | 409 | 134 | 5054 | 0 |
 
 ### Непересекающиеся группы исходных mangled-имён
 
 | Бинарь | Всего | Готовы | Объявления уточняются | Восстановлено | Core | libpng | zlib | Не принято без библиотек | Из них частично |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| CS18AI surface 13840 (только в этом бинаре) | 3063 | 119 | 862 | 981 | 932 | 409 | 0 | 741 | 0 |
+| CS18AI surface 13840 (только в этом бинаре) | 3063 | 122 | 865 | 987 | 932 | 409 | 0 | 735 | 0 |
 | RM/RML mixer 13731 (только в этом бинаре) | 2337 | 163 | 1031 | 1194 | 154 | 0 | 0 | 989 | 0 |
-| Общие символы | 4999 | 750 | 1039 | 1789 | 1444 | 0 | 67 | 1699 | 14 |
-| Итого уникальных имён | 10399 | 1032 | 2932 | 3964 | 2530 | 409 | 67 | 3429 | 14 |
+| Общие символы | 4999 | 750 | 1066 | 1816 | 1444 | 0 | 67 | 1672 | 14 |
+| Итого уникальных имён | 10399 | 1035 | 2962 | 3997 | 2530 | 409 | 67 | 3396 | 14 |
 
 «Не принято» означает отсутствие принятой ready/pending записи, а не отсутствие исходного кода. Наличие реализации и очередь приёмки проверяются отдельно.
 
@@ -59,7 +59,8 @@ Core — все записи библиотечной политики, вклю
 |---|---:|---:|
 | declaration_pending | 3806 | 2842 |
 | needs_review | 6 | 6 |
-| return_type_unresolved | 170 | 95 |
+| return_type_unresolved | 201 | 112 |
+| static_member_unresolved | 26 | 13 |
 
 Это детализация pending, не дополнительный объём. Одно имя может иметь разные отметки в разных ELF. return_type_unresolved означает недостаток доступных доказательств исходного возвращаемого типа; прочие ограничения сохраняются.
 
@@ -81,7 +82,7 @@ Core — все записи библиотечной политики, вклю
 | source_files_observed | definition_observed | extend_deleting_variant_validation | 1 | 1 |
 | source_files_observed | definition_observed | extend_deleting_variant_validation_and_provider_binding | 1 | 1 |
 | source_files_observed | definition_observed | extend_exact_identity_validation_then_contract_research | 3 | 3 |
-| source_files_observed | definition_observed | extend_existing_validation | 6 | 6 |
+| source_files_observed | definition_observed | extend_existing_validation | 3 | 3 |
 | source_files_observed | definition_observed | extend_existing_variant_validation_pending_authorization | 1 | 1 |
 | source_files_observed | definition_observed | extend_lifecycle_validation | 4 | 2 |
 | source_files_observed | definition_observed | extend_server_native_validation_with_unresolved_return_contract | 1 | 1 |
@@ -94,19 +95,16 @@ Core — все записи библиотечной политики, вклю
 | source_files_observed | definition_observed | extend_validation_with_explicit_source_port_contract | 1 | 1 |
 | source_files_observed | definition_observed | extend_variant_validation | 1 | 1 |
 | unknown | not_observed_in_checked_archives | inspect_implementation_presence | 4718 | 3116 |
-| candidate_source_observed | not_observed_in_checked_archives | integrate_candidate | 56 | 28 |
 | candidate_source_observed | not_observed_in_checked_archives | integrate_existing_candidate_with_current_dependencies | 2 | 2 |
 | candidate_source_observed | not_observed_in_checked_archives | integrate_existing_nonconst_overload | 2 | 2 |
 | candidate_source_observed | not_observed_in_checked_archives | integrate_retained_background_writer_and_store_delta | 5 | 5 |
 | candidate_source_observed | not_observed_in_checked_archives | integrate_retained_dca_roster_methods | 3 | 3 |
 | candidate_source_observed | not_observed_in_checked_archives | integrate_retained_gpio_destructor_bounded_domain | 4 | 2 |
-| candidate_source_observed | not_observed_in_checked_archives | integrate_retained_midi_get_server_info | 2 | 1 |
 | candidate_source_observed | not_observed_in_checked_archives | integrate_retained_reverb_update | 1 | 1 |
 | candidate_source_observed | not_observed_in_checked_archives | integrate_retained_servercomponent_delta | 10 | 5 |
 | source_files_observed | definition_observed | investigate_existing_base_lifecycle_contract | 6 | 6 |
 | source_files_observed | definition_observed | investigate_existing_constructor_contract | 8 | 4 |
 | source_files_observed | definition_observed | lifecycle_ownership_contract_research_then_body_or_validation_extension | 1 | 1 |
-| candidate_source_observed | not_observed_in_checked_archives | reconcile_clipboard_provider_contract_then_integrate | 3 | 3 |
 | candidate_source_observed | not_observed_in_checked_archives | reconcile_dsp_readout_contract_and_integrate_limiter_constructor | 2 | 2 |
 | candidate_source_observed | not_observed_in_checked_archives | reconcile_rack_diagnostic_header_and_providers | 5 | 5 |
 | candidate_source_observed | not_observed_in_checked_archives | reconcile_ucnet_pool_and_nullable_provider_contract | 2 | 2 |
@@ -123,7 +121,7 @@ Core — все записи библиотечной политики, вклю
 | source_files_observed | definition_observed | resolve_lifecycle_provider_contract_then_implement_missing_cleanup_and_extend_exact_variant_validation | 3 | 3 |
 | candidate_source_observed | not_observed_in_checked_archives | resolve_original_reentry_ownership_contract | 1 | 1 |
 | candidate_source_observed | not_observed_in_checked_archives | review_candidate_dependencies | 3 | 3 |
-| source_files_observed | definition_observed | review_existing | 135 | 107 |
+| source_files_observed | definition_observed | review_existing | 139 | 109 |
 
 Только непринятые прикладные символы. Это наблюдения наличия, а не семантическая приёмка. Перед исполнением проверяются хеши, дата наблюдения и текущий владелец. unknown не означает отсутствие кода. Имена в разных строках могут пересекаться по ELF.
 

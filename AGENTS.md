@@ -411,6 +411,19 @@ their UC, DICE, audio, panel, hardware and supporting functions.
 
 ## Conversational reporting adjustment
 
+- When the user says "ещё 60" or explicitly asks to continue another bounded
+  pass, execute that pass without asking for the same confirmation again.
+  Record its starting SQLite counts and remaining allowance in RESUME.json;
+  automatic continuations consume that same allowance rather than restarting
+  it. Explicit user reactivation of a paused, completed bounded-pass goal starts
+  the next bounded pass; distinguish that event from automatic continuations
+  within an active pass. If the user corrects a mistaken stop with "я же написал", treat that as
+  a direct continuation instruction and act immediately. A completed earlier
+  allowance is not grounds to reject this new instruction. Before requesting
+  clarification, check the latest explicit user instruction and saved pass
+  identifier; do not loop through confirmation, idle continuations and blocked
+  status. Stop at the agreed commit boundary with verified admission counts.
+
 - The user requests status separately. Omit routine cycle/checkpoint reports and
   unsolicited progress counts. Keep required work updates and actionable blockers
   brief. Preserve all validation gates, evidence logs, generated checkpoints and

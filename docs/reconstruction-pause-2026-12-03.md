@@ -72,5 +72,42 @@ remain parked. Evidence is under
 `SELECTION.json`, `DECLARATION-AUDIT.json` and `FINAL-VERIFIED.json`.
 The second 60-identity limit is exhausted; commit and pause again, with no
 automatic third continuation.
+
+## Third 60-identity continuation after the user's correction
+
+The user explicitly corrected the repeated confirmation and directed continuation.
+The project rule now treats an explicit bounded continuation or user reactivation
+of a completed paused pass as the next pass; automatic continuations within an
+active pass retain its existing allowance.
+
+Accepted another 60 ELF identities (33 distinct mangled names), all existing
+implementations: 3 bounded portable ready destructor variants, 31 pending with
+`return_type_unresolved`, and 26 template identities with
+`static_member_unresolved`. The template return types are encoded; their separate
+static/nonstatic declaration uncertainty must not be reported as a missing return
+type. All assessments are explicit in SQLite and bound to the current proof.
+Zero new implementation bodies were written in this continuation.
+
+Current SQLite totals are 1,788 ready and 4,039 pending. The original 653-identity
+plan has 320 admitted and 333 remaining. Of the 184-identity integration selection,
+180 are now admitted. The remaining four factory identities are parked: two D1
+variants lack cleanup observations, and two `ElementFactory::instance` identities
+lack actual singleton observations (the existing host test uses a local factory).
+Concrete retry reasons and source/build observations for all four were appended
+to SQLite without changing their admission or task ownership.
+
+The unchanged successful 1,936-test Linux run and installed-role checks were
+revalidated by source, dependency, executable, receipt and exact-symbol hashes.
+The three D0 candidates additionally have reviewed canonical call relocations,
+link maps and real Linux cleanup/deallocation observations. Native Core/allocator
+bodies remain intercepted boundaries, not claims of native allocator equivalence.
+A rejected proof-format attempt and its successor are preserved: only Core paths
+belong in `repository_sources`; other evidence and compiled-input hashes remain
+in separate bound proof fields. No validation gate was disabled.
+
+Evidence: `evidence/recovery/2026-12-03/implementation-intake-cap60-third/`.
+All 60 accepted identities have fresh source/build-presence observations; all
+5,767 prior admission classifications were preserved. Tables were regenerated
+from SQLite. Commit this checkpoint and pause at the exhausted 60-identity limit.
 Full proofs, logs, database backups and one-run operators remain local; this
 commit contains maintained sources, tests, bounded inputs and documentation.

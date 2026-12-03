@@ -381,6 +381,15 @@ breakdown within pending, never as additional reconstructed symbols.
 
 ## Implementation presence and queue (revision 0005)
 
+An evidence-bound `static_member_unresolved` declaration assessment may be
+recorded for an admitted template whose return type is encoded but whose
+original static/nonstatic declaration has not been independently established.
+It remains within `pending`, appears explicitly in `symbol_declaration_status`,
+and is distinct from `return_type_unresolved`. Bind it to the current proof hash
+through `DeclarationAssessment`; preserve the concrete reason and portable
+declaration choice. It does not imply missing implementation, ready status,
+original ARM ABI compatibility or hardware validation.
+
 `symbol_implementation_status` exposes independent `source_presence`,
 `build_presence`, `admission_status`, `declaration_status`, `next_action`,
 `observed_at`, and current task ownership for every catalogued ELF function.
