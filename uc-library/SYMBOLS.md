@@ -34,18 +34,18 @@ Current counts come exclusively from the operational SQLite registry. Markdown a
 
 | Бинарь | Всего | Готовы | Объявления уточняются | Восстановлено | Core | libpng | zlib | Не принято без библиотек | Из них частично |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| CS18AI surface 13840 | 8062 | 911 | 1958 | 2869 | 2376 | 409 | 67 | 2341 | 0 |
-| RM/RML mixer 13731 | 7336 | 947 | 2131 | 3078 | 1598 | 0 | 67 | 2593 | 0 |
-| Итого (сумма бинарей) | 15398 | 1858 | 4089 | 5947 | 3974 | 409 | 134 | 4934 | 0 |
+| CS18AI surface 13840 | 8062 | 940 | 1969 | 2909 | 2376 | 409 | 67 | 2301 | 0 |
+| RM/RML mixer 13731 | 7336 | 956 | 2131 | 3087 | 1598 | 0 | 67 | 2584 | 0 |
+| Итого (сумма бинарей) | 15398 | 1896 | 4100 | 5996 | 3974 | 409 | 134 | 4885 | 0 |
 
 ### Непересекающиеся группы исходных mangled-имён
 
 | Бинарь | Всего | Готовы | Объявления уточняются | Восстановлено | Core | libpng | zlib | Не принято без библиотек | Из них частично |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| CS18AI surface 13840 (только в этом бинаре) | 3063 | 138 | 869 | 1007 | 932 | 409 | 0 | 715 | 0 |
-| RM/RML mixer 13731 (только в этом бинаре) | 2337 | 174 | 1042 | 1216 | 154 | 0 | 0 | 967 | 0 |
-| Общие символы | 4999 | 773 | 1089 | 1862 | 1444 | 0 | 67 | 1626 | 0 |
-| Итого уникальных имён | 10399 | 1085 | 3000 | 4085 | 2530 | 409 | 67 | 3308 | 0 |
+| CS18AI surface 13840 (только в этом бинаре) | 3063 | 162 | 880 | 1042 | 932 | 409 | 0 | 680 | 0 |
+| RM/RML mixer 13731 (только в этом бинаре) | 2337 | 178 | 1042 | 1220 | 154 | 0 | 0 | 963 | 0 |
+| Общие символы | 4999 | 778 | 1089 | 1867 | 1444 | 0 | 67 | 1621 | 0 |
+| Итого уникальных имён | 10399 | 1118 | 3011 | 4129 | 2530 | 409 | 67 | 3264 | 0 |
 
 «Не принято» означает отсутствие принятой ready/pending записи, а не отсутствие исходного кода. Наличие реализации и очередь приёмки проверяются отдельно.
 
@@ -58,8 +58,8 @@ Core — все записи библиотечной политики, вклю
 | Статус | ELF-идентичностей | Уникальных имён с этой отметкой |
 |---|---:|---:|
 | declaration_pending | 3806 | 2842 |
-| needs_review | 34 | 28 |
-| return_type_unresolved | 223 | 130 |
+| needs_review | 61 | 48 |
+| return_type_unresolved | 207 | 119 |
 | static_member_unresolved | 26 | 13 |
 
 Это детализация pending, не дополнительный объём. Одно имя может иметь разные отметки в разных ELF. return_type_unresolved означает недостаток доступных доказательств исходного возвращаемого типа; прочие ограничения сохраняются.
@@ -68,27 +68,18 @@ Core — все записи библиотечной политики, вклю
 
 | Исходники | Определение в сборке | Следующий шаг | ELF-идентичностей | Имен с этой отметкой |
 |---|---|---|---:|---:|
-| source_files_observed | definition_observed | add_exact_target_validation_and_return_contract_research | 1 | 1 |
 | source_files_observed | definition_observed | body_gap | 6 | 3 |
 | source_files_observed | definition_observed | body_gap_and_provider_contract | 1 | 1 |
 | source_files_observed | definition_observed | body_gap_then_contract_provider_research | 4 | 4 |
 | source_files_observed | definition_observed | contract_provider_research_then_body_gap_repair | 2 | 2 |
-| source_files_observed | definition_observed | contract_provider_research_then_extend_lifecycle_validation | 2 | 2 |
 | source_files_observed | definition_observed | contract_provider_research_then_extend_validation | 3 | 3 |
 | candidate_source_observed | not_observed_in_checked_archives | correct_wrong_helper_after_real_provider_review | 1 | 1 |
 | candidate_source_observed | not_observed_in_checked_archives | declaration_provider_identity_review | 2 | 2 |
-| source_files_observed | definition_observed | extend_current_source_validation | 1 | 1 |
 | source_files_observed | definition_observed | extend_deleting_variant_validation | 1 | 1 |
-| source_files_observed | definition_observed | extend_deleting_variant_validation_and_provider_binding | 1 | 1 |
 | source_files_observed | definition_observed | extend_existing_validation | 3 | 3 |
 | source_files_observed | definition_observed | extend_existing_variant_validation_pending_authorization | 1 | 1 |
-| source_files_observed | definition_observed | extend_lifecycle_validation | 4 | 2 |
-| source_files_observed | definition_observed | extend_validation | 26 | 26 |
+| source_files_observed | definition_observed | extend_validation | 19 | 19 |
 | source_files_observed | definition_observed | extend_validation_and_contract_provider_research | 3 | 3 |
-| source_files_observed | definition_observed | extend_validation_and_provider_contract_review | 1 | 1 |
-| source_files_observed | definition_observed | extend_validation_existing_D0 | 3 | 3 |
-| source_files_observed | definition_observed | extend_validation_existing_implementation | 3 | 3 |
-| source_files_observed | definition_observed | extend_validation_then_contract_review | 2 | 2 |
 | source_files_observed | definition_observed | extend_validation_with_explicit_source_port_contract | 1 | 1 |
 | unknown | not_observed_in_checked_archives | inspect_implementation_presence | 4718 | 3116 |
 | candidate_source_observed | not_observed_in_checked_archives | integrate_retained_gpio_destructor_bounded_domain | 4 | 2 |
@@ -111,7 +102,7 @@ Core — все записи библиотечной политики, вклю
 | source_files_observed | definition_observed | resolve_lifecycle_provider_contract_then_implement_missing_cleanup_and_extend_exact_variant_validation | 3 | 3 |
 | candidate_source_observed | not_observed_in_checked_archives | resolve_original_reentry_ownership_contract | 1 | 1 |
 | candidate_source_observed | not_observed_in_checked_archives | review_candidate_dependencies | 3 | 3 |
-| source_files_observed | definition_observed | review_existing | 50 | 47 |
+| source_files_observed | definition_observed | review_existing | 26 | 26 |
 
 Только непринятые прикладные символы. Это наблюдения наличия, а не семантическая приёмка. Перед исполнением проверяются хеши, дата наблюдения и текущий владелец. unknown не означает отсутствие кода. Имена в разных строках могут пересекаться по ELF.
 

@@ -415,9 +415,12 @@ their UC, DICE, audio, panel, hardware and supporting functions.
   pass, execute that pass without asking for the same confirmation again.
   Record its starting SQLite counts and remaining allowance in RESUME.json;
   automatic continuations consume that same allowance rather than restarting
-  it. Explicit user reactivation of a paused, completed bounded-pass goal starts
-  the next bounded pass; distinguish that event from automatic continuations
-  within an active pass. If the user corrects a mistaken stop with "я же написал", treat that as
+  it. When the user reactivates the full four-stage goal, read that active
+  objective before choosing a boundary. A completed historical allowance does
+  not impose a new 60-item cap: continue the full objective unless the latest
+  user instruction explicitly renews a bounded pass. Record the active scope
+  and superseded boundary in RESUME.json; commits are checkpoints, not automatic
+  pause requests. Verify the goal text and latest instruction before stopping. If the user corrects a mistaken stop with "я же написал", treat that as
   a direct continuation instruction and act immediately. A completed earlier
   allowance is not grounds to reject this new instruction. Before requesting
   clarification, check the latest explicit user instruction and saved pass

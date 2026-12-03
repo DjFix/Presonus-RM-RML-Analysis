@@ -1774,3 +1774,5 @@ if(BUILD_TESTING AND PRESONUS_ENABLE_UPSTREAM_CORE)
   include(${CMAKE_CURRENT_LIST_DIR}/../AliasLifecycleTests.cmake)
   add_subdirectory(tests/recovery/retained_other2)
 endif()
+
+include(cmake/tests/ImplementationIntakeExisting08.cmake)
