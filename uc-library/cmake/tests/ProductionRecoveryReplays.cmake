@@ -1763,6 +1763,7 @@ if(BUILD_TESTING AND PRESONUS_ENABLE_UPSTREAM_CORE)
 endif()
 
 if(BUILD_TESTING AND PRESONUS_ENABLE_UPSTREAM_CORE)
+  include(${CMAKE_CURRENT_LIST_DIR}/ImplementationIntakeCap60Fifth.cmake)
   include(${CMAKE_CURRENT_LIST_DIR}/ServerComponentExact10.cmake)
   include(${CMAKE_CURRENT_LIST_DIR}/ConnectionExact9.cmake)
   include(${CMAKE_CURRENT_LIST_DIR}/ChannelDcaRetained.cmake)

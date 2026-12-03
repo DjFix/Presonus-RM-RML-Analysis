@@ -1,0 +1,478 @@
+{
+  "predecessor": "evidence/recovery/2026-12-03/implementation-intake-plan-final/work/uc_elements_connection/ELEMENT-FRESH.json",
+  "sha256": "3b038cd400fe2905b46642879f141dd92f2353f93e986740495390295b97c3cc",
+  "rows": [
+    {
+      "variant": "find_child",
+      "original": {
+        "elf": "304c6cd1f7b4319c4f82ceaa241ab59736a0a6a8495dc2a980d855ec5aa449a0",
+        "elf_path": "rootfs/CS18_v13840/home/root/surface",
+        "firmware": "CS18AI surface 13840",
+        "role": "client",
+        "mangled": "_ZNK8Presonus2UC7Element9findChildEPKc",
+        "address": 295288,
+        "size": 100,
+        "section": 12,
+        "section_name": ".text",
+        "file_offset": 262520,
+        "range_sha256": "adb460ef1c8daf109dd8888c19084ff1eefecb5d1465063d8fbb74ebf7e60fe4",
+        "range_hex": "0dc0a0e1f0dd2de9547090e504b04ce2000057e30160a0e10d0000da508090e538a09fe50040a0e3045198e7000056e30610a0110a10a001040085e2cf0bffeb000050e3014084e20200000a070054e1f4ffffba0050a0e30500a0e1f0ad9de870261f00"
+      },
+      "cases": [
+        {
+          "args": [
+            "find_child",
+            "0",
+            "<null>"
+          ],
+          "expected": [
+            "0"
+          ]
+        },
+        {
+          "args": [
+            "find_child",
+            "0",
+            ""
+          ],
+          "expected": [
+            "0"
+          ]
+        },
+        {
+          "args": [
+            "find_child",
+            "4",
+            "<null>"
+          ],
+          "expected": [
+            "1"
+          ]
+        },
+        {
+          "args": [
+            "find_child",
+            "4",
+            ""
+          ],
+          "expected": [
+            "1"
+          ]
+        },
+        {
+          "args": [
+            "find_child",
+            "4",
+            "alpha"
+          ],
+          "expected": [
+            "2"
+          ]
+        },
+        {
+          "args": [
+            "find_child",
+            "4",
+            "Alpha"
+          ],
+          "expected": [
+            "0"
+          ]
+        },
+        {
+          "args": [
+            "find_child",
+            "4",
+            "ALPHA"
+          ],
+          "expected": [
+            "0"
+          ]
+        },
+        {
+          "args": [
+            "find_child",
+            "4",
+            "missing"
+          ],
+          "expected": [
+            "0"
+          ]
+        },
+        {
+          "args": [
+            "find_child",
+            "4",
+            "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+          ],
+          "expected": [
+            "4"
+          ]
+        },
+        {
+          "args": [
+            "find_child",
+            "4",
+            "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+          ],
+          "expected": [
+            "0"
+          ]
+        }
+      ]
+    },
+    {
+      "variant": "get_index",
+      "original": {
+        "elf": "304c6cd1f7b4319c4f82ceaa241ab59736a0a6a8495dc2a980d855ec5aa449a0",
+        "elf_path": "rootfs/CS18_v13840/home/root/surface",
+        "firmware": "CS18AI surface 13840",
+        "role": "client",
+        "mangled": "_ZNK8Presonus2UC7Element8getIndexEPKS1_",
+        "address": 294352,
+        "size": 84,
+        "section": 12,
+        "section_name": ".text",
+        "file_offset": 261584,
+        "range_sha256": "ded2226a0fa0ebf8905d523d837946211ccd4f19f6dd95b2cdb14058b133be8c",
+        "range_hex": "0dc0a0e100d82de904b04ce254c090e500005ce30c0000da502090e5003092e5030051e10000a0030000a0130300001a00a89de8003192e7030051e100a89d08010080e20c0050e1f9ffffba0000e0e300a89de8"
+      },
+      "cases": [
+        {
+          "args": [
+            "get_index",
+            "0",
+            "-1"
+          ],
+          "expected": [
+            "-1"
+          ]
+        },
+        {
+          "args": [
+            "get_index",
+            "0",
+            "0"
+          ],
+          "expected": [
+            "-1"
+          ]
+        },
+        {
+          "args": [
+            "get_index",
+            "3",
+            "-1"
+          ],
+          "expected": [
+            "-1"
+          ]
+        },
+        {
+          "args": [
+            "get_index",
+            "3",
+            "0"
+          ],
+          "expected": [
+            "0"
+          ]
+        },
+        {
+          "args": [
+            "get_index",
+            "3",
+            "1"
+          ],
+          "expected": [
+            "1"
+          ]
+        },
+        {
+          "args": [
+            "get_index",
+            "3",
+            "2"
+          ],
+          "expected": [
+            "2"
+          ]
+        },
+        {
+          "args": [
+            "get_index",
+            "3",
+            "3"
+          ],
+          "expected": [
+            "-1"
+          ]
+        }
+      ]
+    },
+    {
+      "variant": "base_destroy",
+      "original": {
+        "elf": "304c6cd1f7b4319c4f82ceaa241ab59736a0a6a8495dc2a980d855ec5aa449a0",
+        "elf_path": "rootfs/CS18_v13840/home/root/surface",
+        "firmware": "CS18AI surface 13840",
+        "role": "client",
+        "mangled": "_ZN8Presonus2UC7ElementD2Ev",
+        "address": 297500,
+        "size": 160,
+        "section": 12,
+        "section_name": ".text",
+        "file_offset": 264732,
+        "range_sha256": "144d6aed12a795c5a1d725473613e4cd40535a66507ba9c59d459cd17bca97c1",
+        "range_hex": "0dc0a0e170d82de904b04ce204d04de2546090e57c309fe5000056e30050a0e1003080e5120000da0630a0e10040a0e3000000ea543095e5040053e1502095c554009fd50431a0c1030082c0002090e5000052e30300000a0200a0e1003092e50fe0a0e104f093e5014084e2060054e1efffffba4c0085e2750c00eb0500a0e170a89de90040a0e14c0085e2700c00eb0400a0e1df08ffeb104b19007c672500"
+      },
+      "cases": [
+        {
+          "args": [
+            "base_destroy",
+            "0"
+          ],
+          "expected": [
+            "1",
+            "1"
+          ]
+        },
+        {
+          "args": [
+            "base_destroy",
+            "1"
+          ],
+          "expected": [
+            "1",
+            "1",
+            "1"
+          ]
+        },
+        {
+          "args": [
+            "base_destroy",
+            "6"
+          ],
+          "expected": [
+            "1",
+            "1",
+            "1",
+            "2",
+            "3",
+            "4",
+            "5",
+            "6"
+          ]
+        }
+      ]
+    },
+    {
+      "variant": "deleting_destroy",
+      "original": {
+        "elf": "9320c53b9bccf379a823ce4b24822b29eae4f5558f9221925c935adfc7a16f07",
+        "elf_path": "rootfs/RML16AI_Rack_13731/home/root/mixer",
+        "firmware": "RM/RML mixer 13731",
+        "role": "server",
+        "mangled": "_ZN8Presonus2UC7ElementD0Ev",
+        "address": 1020064,
+        "size": 168,
+        "section": 12,
+        "section_name": ".text",
+        "file_offset": 987296,
+        "range_sha256": "f017dea68ae4ed521942be0424bfb02a878406369c36f2f5057cdfbbc0b461d1",
+        "range_hex": "0dc0a0e170d82de904b04ce204d04de2546090e584309fe5000056e30050a0e1003080e5120000da0630a0e10040a0e3000000ea543095e5040053e1502095c55c009fd50431a0c1030082c0002090e5000052e30300000a0200a0e1003092e50fe0a0e104f093e5014084e2060054e1efffffba4c0085e2a40c00eb0500a0e1ba46fceb0500a0e170a89de90040a0e14c0085e29d0c00eb0400a0e1e346fceb587536009cda4900"
+      },
+      "cases": [
+        {
+          "args": [
+            "deleting_destroy",
+            "0"
+          ],
+          "expected": [
+            "0",
+            "1",
+            "0"
+          ]
+        },
+        {
+          "args": [
+            "deleting_destroy",
+            "1"
+          ],
+          "expected": [
+            "0",
+            "1",
+            "1",
+            "0"
+          ]
+        },
+        {
+          "args": [
+            "deleting_destroy",
+            "6"
+          ],
+          "expected": [
+            "0",
+            "1",
+            "1",
+            "2",
+            "3",
+            "4",
+            "5",
+            "6",
+            "0"
+          ]
+        }
+      ]
+    },
+    {
+      "variant": "add_child",
+      "original": {
+        "elf": "9320c53b9bccf379a823ce4b24822b29eae4f5558f9221925c935adfc7a16f07",
+        "elf_path": "rootfs/RML16AI_Rack_13731/home/root/mixer",
+        "firmware": "RM/RML mixer 13731",
+        "role": "server",
+        "mangled": "_ZN8Presonus2UC7Element8addChildEPS1_",
+        "address": 1019780,
+        "size": 104,
+        "section": 12,
+        "section_name": ".text",
+        "file_offset": 987012,
+        "range_sha256": "6ebabfe07878cc08cfebdd3c4a5521b5436de7217be211259085f488597b1de1",
+        "range_hex": "0dc0a0e130d82de90150a0e10040a0e1440085e54c0080e2541094e50c3090e504b04ce2030051e1040000aa503094e5012081e2015183e7542084e530a89de8011081e2b80c00eb000050e330a89d08541094e5503094e5012081e2015183e7542084e530a89de8"
+      },
+      "cases": [
+        {
+          "args": [
+            "add_child",
+            "0",
+            "0"
+          ],
+          "expected": [
+            "1",
+            "5",
+            "1",
+            "1"
+          ]
+        },
+        {
+          "args": [
+            "add_child",
+            "1",
+            "0"
+          ],
+          "expected": [
+            "2",
+            "5",
+            "1",
+            "1",
+            "2"
+          ]
+        },
+        {
+          "args": [
+            "add_child",
+            "5",
+            "0"
+          ],
+          "expected": [
+            "6",
+            "10",
+            "1",
+            "1",
+            "2",
+            "3",
+            "4",
+            "5",
+            "6"
+          ]
+        },
+        {
+          "args": [
+            "add_child",
+            "0",
+            "1"
+          ],
+          "expected": [
+            "0",
+            "0",
+            "0"
+          ]
+        },
+        {
+          "args": [
+            "add_child",
+            "5",
+            "1"
+          ],
+          "expected": [
+            "5",
+            "5",
+            "0",
+            "1",
+            "2",
+            "3",
+            "4",
+            "5"
+          ]
+        }
+      ]
+    },
+    {
+      "variant": "complete_destroy",
+      "original": {
+        "elf": "9320c53b9bccf379a823ce4b24822b29eae4f5558f9221925c935adfc7a16f07",
+        "elf_path": "rootfs/RML16AI_Rack_13731/home/root/mixer",
+        "firmware": "RM/RML mixer 13731",
+        "role": "server",
+        "mangled": "_ZN8Presonus2UC7ElementD1Ev",
+        "address": 1020232,
+        "size": 160,
+        "section": 12,
+        "section_name": ".text",
+        "file_offset": 987464,
+        "range_sha256": "122b79a61f56a1db44ecc760626b4ee426c2d4f067240835efdce2b17fc8ccc7",
+        "range_hex": "0dc0a0e170d82de904b04ce204d04de2546090e57c309fe5000056e30050a0e1003080e5120000da0630a0e10040a0e3000000ea543095e5040053e1502095c554009fd50431a0c1030082c0002090e5000052e30300000a0200a0e1003092e50fe0a0e104f093e5014084e2060054e1efffffba4c0085e27a0c00eb0500a0e170a89de90040a0e14c0085e2750c00eb0400a0e1bb46fceb587536009cda4900"
+      },
+      "cases": [
+        {
+          "args": [
+            "complete_destroy",
+            "0"
+          ],
+          "expected": [
+            "1",
+            "1"
+          ]
+        },
+        {
+          "args": [
+            "complete_destroy",
+            "1"
+          ],
+          "expected": [
+            "1",
+            "1",
+            "1"
+          ]
+        },
+        {
+          "args": [
+            "complete_destroy",
+            "6"
+          ],
+          "expected": [
+            "1",
+            "1",
+            "1",
+            "2",
+            "3",
+            "4",
+            "5",
+            "6"
+          ]
+        }
+      ]
+    }
+  ]
+}
