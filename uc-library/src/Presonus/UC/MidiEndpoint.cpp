@@ -1,4 +1,5 @@
 #include "presonus/uc/midi_endpoint.hpp"
+#include "presonus/uc/server.hpp"
 #include <new>
 
 namespace Presonus::UC {
@@ -12,6 +13,14 @@ void MidiEndpoint::getInfo(MidiEndpointInfo &info) const {
   info.secondId = secondId_;
   info.firstName = firstName_;
   info.secondName = secondName_;
+}
+
+bool MidiEndpoint::getServerInfo(ServerInfo &info) const {
+  auto *server = ServerRegistrar::instance().find(firstId_, false);
+  if (!server)
+    return false;
+  server->getInfo(info);
+  return true;
 }
 
 MidiConnection *

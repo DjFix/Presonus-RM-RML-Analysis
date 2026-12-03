@@ -205,6 +205,15 @@ find_package(Threads REQUIRED)
 target_link_libraries(uc_loopback PRIVATE presonus::uc Threads::Threads)
 install(TARGETS presonus_uc presonus_cs18_components presonus_rm_components EXPORT presonus_uc_targets ARCHIVE DESTINATION lib LIBRARY DESTINATION lib)
 set(PRESONUS_UC_PUBLIC_HEADERS
+  presonus/uc/DescriptorCollections.hpp
+  presonus/uc/ElementFactory.hpp
+  presonus/uc/FallbackElement.hpp
+  presonus/uc/ForEachParamStatement.hpp
+  presonus/uc/ForEachStatement.hpp
+  presonus/uc/IncludeElement.hpp
+  presonus/uc/ParamElement.hpp
+  presonus/uc/ParamListElement.hpp
+  presonus/uc/RootElement.hpp
   presonus/FileRequestCompletionHandler.hpp
   presonus/IDAWDialogHandler.hpp
   presonus/panel/GPIOControlGroup.hpp

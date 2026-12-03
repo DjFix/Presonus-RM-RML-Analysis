@@ -1,3 +1,4 @@
+#include "presonus/uc/element.hpp"
 #include "presonus/uc/meta_element.hpp"
 
 #include <cstring>
@@ -9,4 +10,9 @@ bool MetaElement::isClass(const char *className) const {
                      className ? className : "") == 0;
 }
 
+const MetaElement &MetaElement::Unknown() {
+  static const MetaElement unknownMetaElement("",
+                                              &Element::createElement<Element>);
+  return unknownMetaElement;
+}
 } // namespace Presonus::UC

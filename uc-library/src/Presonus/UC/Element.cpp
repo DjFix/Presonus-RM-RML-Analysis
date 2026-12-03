@@ -2,6 +2,9 @@
 
 #include "presonus/uc/meta_element.hpp"
 
+#include "presonus/uc/ElementFactory.hpp"
+#include <limits>
+#include <memory>
 #include <new>
 #include <stdexcept>
 
@@ -70,4 +73,35 @@ bool Element::save(ElementAttributes &attributes) const {
   return true;
 }
 
+void Element::takeElements(Element &source) {
+  for (const auto *ancestor = this; ancestor; ancestor = ancestor->parent_)
+    if (ancestor == &source)
+      throw std::invalid_argument(
+          "Element cannot take children from itself or an ancestor");
+
+  const int incoming = source.children_.count();
+  if (incoming > std::numeric_limits<int>::max() - children_.count())
+    throw std::bad_alloc();
+  if (children_.count() + incoming > children_.getCapacity() &&
+      !children_.resize(children_.count() + incoming))
+    throw std::bad_alloc();
+
+  for (auto *child : source.children_) {
+    children_.add(child);
+    child->parent_ = this;
+  }
+  source.children_.removeAll();
+}
+
+Element *Element::findClassElement(const char *name, bool create) {
+  for (auto *child : children_)
+    if (child->isElementClass(name))
+      return child;
+  if (!create)
+    return nullptr;
+  std::unique_ptr<Element> child(
+      ElementFactory::instance().createElement(name));
+  addChild(child.get());
+  return child.release();
+}
 } // namespace Presonus::UC

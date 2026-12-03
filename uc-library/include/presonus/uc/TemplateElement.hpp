@@ -11,6 +11,10 @@ public:
   bool load(const ElementAttributes &attributes) override;
   bool save(ElementAttributes &attributes) const override;
 
+  // Independent, lifetime-bound source-port access to actual accepted storage.
+  const char *inheritName() const { return inherit_.str(); }
+  const char *paramListName() const { return paramlist_.str(); }
+
 private:
   Core::CString64 inherit_{};
   Core::CString64 paramlist_{};

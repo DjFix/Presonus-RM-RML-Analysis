@@ -10,6 +10,8 @@ struct MidiEndpointAccess;
 
 namespace Presonus::UC {
 
+struct ServerInfo;
+
 // Portable projection from the recovered getInfo writes. The string fields
 // borrow storage from the endpoint, and getInfo preserves the leading field.
 struct MidiEndpointInfo {
@@ -30,6 +32,7 @@ public:
   virtual ~MidiEndpoint();
 
   void getInfo(MidiEndpointInfo &) const;
+  bool getServerInfo(ServerInfo &) const;
   MidiConnection *findConnectionForHandler(IMidiEventHandler *) const;
   bool sendFrom(const MidiEvent &);
   void addConnection(MidiConnection *);

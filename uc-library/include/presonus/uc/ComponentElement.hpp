@@ -11,6 +11,9 @@ public:
   bool load(const ElementAttributes &attributes) override;
   bool save(ElementAttributes &attributes) const override;
 
+  // Independent source-port access to actual accepted storage.
+  const char *templateName() const { return template_.str(); }
+
 private:
   Core::CString64 template_{};
   Core::CString64 name_{};

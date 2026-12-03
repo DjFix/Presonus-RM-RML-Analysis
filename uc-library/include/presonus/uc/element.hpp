@@ -44,6 +44,10 @@ public:
   Element(const Element &) = delete;
   Element &operator=(const Element &) = delete;
 
+  template <class T> static Element *createElement(const MetaElement &metadata);
+  Element *findClassElement(const char *className, bool create);
+  void takeElements(Element &source);
+
   bool parseValue(double &value, const char *source) const;
   bool isEmpty() const;
   const MetaElement &getMetaElement() const;

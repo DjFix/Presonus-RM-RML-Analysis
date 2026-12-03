@@ -1,4 +1,12 @@
 set(PRESONUS_common_SOURCES
+  src/Presonus/UC/ElementFactory.cpp
+  src/Presonus/UC/FallbackElement.cpp
+  src/Presonus/UC/ForEachParamStatement.cpp
+  src/Presonus/UC/ForEachStatement.cpp
+  src/Presonus/UC/IncludeElement.cpp
+  src/Presonus/UC/ParamElement.cpp
+  src/Presonus/UC/ParamListElement.cpp
+  src/Presonus/UC/RootElement.cpp
   src/Presonus/DAWChannelGroupInit.cpp
   src/Presonus/Mixer/PreDelayFormatterT9.cpp
   src/Presonus/Mixer/FxReverbNumFormatter.cpp
@@ -342,6 +350,7 @@ set(PRESONUS_cs18_SOURCES
   src/Presonus/Surface/ChannelInfoPageComponent.cpp
   src/Presonus/Surface/MixSettingsPageComponent.cpp
   src/Presonus/Surface/FatChannelClipboard.cpp
+  src/Presonus/Surface/FatChannelClipboardPaste.cpp
   src/Presonus/Surface/ScenesPageComponent.cpp
   src/Presonus/Surface/GatePageComponent.cpp
   src/Presonus/Surface/PageHeaderComponent.cpp
@@ -734,6 +743,15 @@ set(PRESONUS_rm_SOURCES
   src/Presonus/MeterManager.cpp
 )
 set(PRESONUS_PUBLIC_HEADERS
+  presonus/uc/DescriptorCollections.hpp
+  presonus/uc/ElementFactory.hpp
+  presonus/uc/FallbackElement.hpp
+  presonus/uc/ForEachParamStatement.hpp
+  presonus/uc/ForEachStatement.hpp
+  presonus/uc/IncludeElement.hpp
+  presonus/uc/ParamElement.hpp
+  presonus/uc/ParamListElement.hpp
+  presonus/uc/RootElement.hpp
   presonus/FileRequestCompletionHandler.hpp
   presonus/uc/ParamHelper.hpp
   presonus/mixer/FxTypeFormatter.hpp
@@ -1532,3 +1550,23 @@ set_property(SOURCE src/Presonus/UC/UDPDiscoveryProtocol.cpp APPEND PROPERTY COM
 # Preserve the observed unsized deleting-destructor boundary.
 set_property(SOURCE src/FileRequestCompletionHandler.cpp APPEND PROPERTY COMPILE_OPTIONS
   -fno-rtti -fno-lto -fno-sized-deallocation)
+
+# Preserve the unsized delete observations validated for the descriptor source port.
+set_property(SOURCE
+  src/Presonus/UC/Element.cpp
+  src/Presonus/UC/MetaElement.cpp
+  src/Presonus/UC/ElementFactory.cpp
+  src/Presonus/UC/RootElement.cpp
+  src/Presonus/UC/ParamElement.cpp
+  src/Presonus/UC/ParamListElement.cpp
+  src/Presonus/UC/ForEachStatement.cpp
+  src/Presonus/UC/ForEachParamStatement.cpp
+  src/Presonus/UC/IncludeElement.cpp
+  src/Presonus/UC/FallbackElement.cpp
+  src/Presonus/UC/TemplateElement.cpp
+  src/Presonus/UC/ComponentElement.cpp
+  src/Presonus/UC/ParamRange.cpp
+  APPEND PROPERTY COMPILE_OPTIONS -fno-sized-deallocation)
+set_property(SOURCE src/Presonus/Surface/FatChannelClipboard.cpp
+  src/Presonus/Surface/FatChannelClipboardPaste.cpp
+  APPEND PROPERTY COMPILE_OPTIONS -fno-rtti)

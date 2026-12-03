@@ -34,9 +34,9 @@ Current counts come exclusively from the operational SQLite registry. Markdown a
 
 | Бинарь | Всего | Готовы | Объявления уточняются | Восстановлено | Core | libpng | zlib | Не принято без библиотек | Из них частично |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| CS18AI surface 13840 | 8062 | 841 | 1879 | 2720 | 2376 | 409 | 67 | 2490 | 0 |
-| RM/RML mixer 13731 | 7336 | 884 | 2043 | 2927 | 1598 | 0 | 67 | 2744 | 0 |
-| Итого (сумма бинарей) | 15398 | 1725 | 3922 | 5647 | 3974 | 409 | 134 | 5234 | 0 |
+| CS18AI surface 13840 | 8062 | 871 | 1879 | 2750 | 2376 | 409 | 67 | 2460 | 0 |
+| RM/RML mixer 13731 | 7336 | 914 | 2043 | 2957 | 1598 | 0 | 67 | 2714 | 0 |
+| Итого (сумма бинарей) | 15398 | 1785 | 3922 | 5707 | 3974 | 409 | 134 | 5174 | 0 |
 
 ### Непересекающиеся группы исходных mangled-имён
 
@@ -44,8 +44,8 @@ Current counts come exclusively from the operational SQLite registry. Markdown a
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
 | CS18AI surface 13840 (только в этом бинаре) | 3063 | 119 | 862 | 981 | 932 | 409 | 0 | 741 | 0 |
 | RM/RML mixer 13731 (только в этом бинаре) | 2337 | 163 | 1031 | 1194 | 154 | 0 | 0 | 989 | 0 |
-| Общие символы | 4999 | 720 | 1009 | 1729 | 1444 | 0 | 67 | 1759 | 14 |
-| Итого уникальных имён | 10399 | 1002 | 2902 | 3904 | 2530 | 409 | 67 | 3489 | 14 |
+| Общие символы | 4999 | 750 | 1009 | 1759 | 1444 | 0 | 67 | 1729 | 14 |
+| Итого уникальных имён | 10399 | 1032 | 2902 | 3934 | 2530 | 409 | 67 | 3459 | 14 |
 
 «Не принято» означает отсутствие принятой ready/pending записи, а не отсутствие исходного кода. Наличие реализации и очередь приёмки проверяются отдельно.
 
@@ -67,24 +67,36 @@ Core — все записи библиотечной политики, вклю
 
 | Исходники | Определение в сборке | Следующий шаг | ELF-идентичностей | Имен с этой отметкой |
 |---|---|---|---:|---:|
+| source_files_observed | definition_observed | add_exact_target_validation_and_return_contract_research | 1 | 1 |
+| source_files_observed | definition_observed | body_gap | 6 | 3 |
 | source_files_observed | definition_observed | body_gap_and_provider_contract | 1 | 1 |
+| source_files_observed | definition_observed | body_gap_then_contract_provider_research | 4 | 4 |
 | source_files_observed | definition_observed | contract_provider_research_then_body_gap_repair | 2 | 2 |
+| source_files_observed | definition_observed | contract_provider_research_then_extend_lifecycle_validation | 2 | 2 |
 | source_files_observed | definition_observed | contract_provider_research_then_extend_validation | 3 | 3 |
 | source_files_observed | definition_observed | contract_research_and_extend_validation | 1 | 1 |
+| candidate_source_observed | not_observed_in_checked_archives | correct_wrong_helper_after_real_provider_review | 1 | 1 |
+| candidate_source_observed | not_observed_in_checked_archives | declaration_provider_identity_review | 2 | 2 |
 | source_files_observed | definition_observed | extend_current_source_validation | 1 | 1 |
 | source_files_observed | definition_observed | extend_deleting_variant_validation | 1 | 1 |
 | source_files_observed | definition_observed | extend_deleting_variant_validation_and_provider_binding | 1 | 1 |
 | source_files_observed | definition_observed | extend_exact_identity_validation_then_contract_research | 3 | 3 |
+| source_files_observed | definition_observed | extend_existing_validation | 6 | 6 |
 | source_files_observed | definition_observed | extend_existing_variant_validation_pending_authorization | 1 | 1 |
+| source_files_observed | definition_observed | extend_lifecycle_validation | 4 | 2 |
 | source_files_observed | definition_observed | extend_server_native_validation_with_unresolved_return_contract | 1 | 1 |
-| source_files_observed | definition_observed | extend_validation | 24 | 24 |
+| source_files_observed | definition_observed | extend_validation | 28 | 28 |
 | source_files_observed | definition_observed | extend_validation_and_contract_provider_research | 3 | 3 |
+| source_files_observed | definition_observed | extend_validation_and_provider_contract_review | 1 | 1 |
 | source_files_observed | definition_observed | extend_validation_existing_D0 | 3 | 3 |
 | source_files_observed | definition_observed | extend_validation_existing_implementation | 3 | 3 |
+| source_files_observed | definition_observed | extend_validation_then_contract_review | 2 | 2 |
 | source_files_observed | definition_observed | extend_validation_with_explicit_source_port_contract | 1 | 1 |
 | source_files_observed | definition_observed | extend_variant_validation | 1 | 1 |
 | unknown | not_observed_in_checked_archives | inspect_implementation_presence | 4718 | 3116 |
-| candidate_source_observed | not_observed_in_checked_archives | integrate_candidate | 184 | 96 |
+| candidate_source_observed | not_observed_in_checked_archives | integrate_candidate | 116 | 58 |
+| candidate_source_observed | not_observed_in_checked_archives | integrate_existing_candidate_with_current_dependencies | 2 | 2 |
+| candidate_source_observed | not_observed_in_checked_archives | integrate_existing_nonconst_overload | 2 | 2 |
 | candidate_source_observed | not_observed_in_checked_archives | integrate_retained_background_writer_and_store_delta | 5 | 5 |
 | candidate_source_observed | not_observed_in_checked_archives | integrate_retained_dca_roster_methods | 3 | 3 |
 | candidate_source_observed | not_observed_in_checked_archives | integrate_retained_gpio_destructor_bounded_domain | 4 | 2 |
@@ -93,6 +105,7 @@ Core — все записи библиотечной политики, вклю
 | candidate_source_observed | not_observed_in_checked_archives | integrate_retained_servercomponent_delta | 10 | 5 |
 | source_files_observed | definition_observed | investigate_existing_base_lifecycle_contract | 6 | 6 |
 | source_files_observed | definition_observed | investigate_existing_constructor_contract | 8 | 4 |
+| source_files_observed | definition_observed | lifecycle_ownership_contract_research_then_body_or_validation_extension | 1 | 1 |
 | candidate_source_observed | not_observed_in_checked_archives | reconcile_clipboard_provider_contract_then_integrate | 3 | 3 |
 | candidate_source_observed | not_observed_in_checked_archives | reconcile_dsp_readout_contract_and_integrate_limiter_constructor | 2 | 2 |
 | candidate_source_observed | not_observed_in_checked_archives | reconcile_rack_diagnostic_header_and_providers | 5 | 5 |
@@ -100,6 +113,7 @@ Core — все записи библиотечной политики, вклю
 | candidate_source_observed | not_observed_in_checked_archives | recover_mapping_header_and_reconcile_owned_roster | 2 | 2 |
 | candidate_source_observed | not_observed_in_checked_archives | recover_panel_version_header_contract | 3 | 3 |
 | candidate_source_observed | not_observed_in_checked_archives | recover_retained_header_and_reconcile_dispatch_contract | 8 | 8 |
+| source_files_observed | definition_observed | repair_existing_body | 2 | 1 |
 | source_files_observed | definition_observed | repair_existing_body_after_contract_context | 3 | 3 |
 | source_files_observed | definition_observed | repair_existing_implementation | 3 | 3 |
 | source_files_observed | definition_observed | repair_existing_lifecycle_body | 18 | 9 |
@@ -107,8 +121,9 @@ Core — все записи библиотечной политики, вклю
 | source_files_observed | definition_observed | repair_existing_lifecycle_body_after_owned_contract | 12 | 12 |
 | source_files_observed | definition_observed | resolve_base_ownership_body_gap_then_extend_exact_variant_validation | 2 | 2 |
 | source_files_observed | definition_observed | resolve_lifecycle_provider_contract_then_implement_missing_cleanup_and_extend_exact_variant_validation | 3 | 3 |
+| candidate_source_observed | not_observed_in_checked_archives | resolve_original_reentry_ownership_contract | 1 | 1 |
 | candidate_source_observed | not_observed_in_checked_archives | review_candidate_dependencies | 3 | 3 |
-| source_files_observed | definition_observed | review_existing | 168 | 134 |
+| source_files_observed | definition_observed | review_existing | 135 | 107 |
 
 Только непринятые прикладные символы. Это наблюдения наличия, а не семантическая приёмка. Перед исполнением проверяются хеши, дата наблюдения и текущий владелец. unknown не означает отсутствие кода. Имена в разных строках могут пересекаться по ELF.
 

@@ -15,4 +15,9 @@ bool FatChannelClipboard::CopyPasteFilter::shouldSave(int type, const char *,
     return true;
   return parameter->getTag() == 218;
 }
+bool FatChannelClipboard::CopyPasteFilter::shouldLoad(int type,
+                                                      const char *name,
+                                                      void *object) const {
+  return shouldSave(type, name, object);
+}
 } // namespace Presonus::Surface

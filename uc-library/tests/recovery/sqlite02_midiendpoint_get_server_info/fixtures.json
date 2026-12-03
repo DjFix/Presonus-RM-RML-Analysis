@@ -1,0 +1,707 @@
+{
+  "engine": "Unicorn 2.1.4",
+  "servers": [
+    {
+      "id": 71,
+      "strings": [
+        "local",
+        "Desk",
+        "",
+        "Rev A"
+      ],
+      "flags": 305419896
+    },
+    {
+      "id": -41,
+      "strings": [
+        "also local",
+        "Aux",
+        "Monitor",
+        "Rev B"
+      ],
+      "flags": 1
+    },
+    {
+      "id": 71,
+      "strings": [
+        "shadow",
+        "Remote",
+        "Unselected",
+        ""
+      ],
+      "flags": 286331153
+    },
+    {
+      "id": 812,
+      "strings": [
+        "remote",
+        "",
+        "Rack",
+        "Rev C"
+      ],
+      "flags": 4275878552
+    }
+  ],
+  "initial": {
+    "size": 1771465110,
+    "strings": [
+      "set 1",
+      "set 2",
+      "set 3",
+      "set 4"
+    ],
+    "flags": 536870914
+  },
+  "entries": [
+    {
+      "original": {
+        "address": 994008,
+        "anchor": "cdb79f49fcc96c6bac98d4460a20f6f72820bc0bd145b4f74d180aae71a04203",
+        "architecture": "arm",
+        "elf": "9320c53b9bccf379a823ce4b24822b29eae4f5558f9221925c935adfc7a16f07",
+        "elf_path": "rootfs/RML16AI_Rack_13731/home/root/mixer",
+        "file_offset": 961240,
+        "firmware": "RM/RML mixer 13731",
+        "mangled": "_ZNK8Presonus2UC12MidiEndpoint13getServerInfoERNS0_10ServerInfoE",
+        "range_hex": "0dc0a0e130d82de988209fe504b04ce2003092e50040a0e1010013e30150a0e10a00000a441094e56c009fe50020a0e373ddffeb003050e20300a00130a89d080510a0e1eedcffeb0100a0e330a89de80200a0e13f61fceb000050e3f0ffff0a34009fe5f9dfffeb28009fe5bc5ffceb28109fe528209fe51c009fe59660fcebe7ffffea0040a0e108009fe5ab5ffceb0400a0e15760fceb0084490060874900a0a90e00f4394500",
+        "range_sha256": "3cb8b7743c4b16839a55284920ecc76210bea92cf767bc30253602a4e6e5758c",
+        "role": "server",
+        "section": 12,
+        "section_name": ".text",
+        "size": 168
+      },
+      "dependencies": [
+        {
+          "mangled": "_ZNK8Presonus2UC15ServerRegistrar4findEib",
+          "address": 958684,
+          "size": 172,
+          "section": 12,
+          "section_name": ".text",
+          "file_offset": 925916,
+          "range_sha256": "336cb310fc29ceac53e29488af41bd2477242557ec983e2cd0e11e1ab7694c47",
+          "range_hex": "0dc0a0e170d82de9084090e504b04ce2000054e30050a0e10260a0e10d0000da042090e5000092e5083190e5030051e170a89d0800c0a0e301c08ce204005ce1040000aa0c0192e7083190e5030051e1f8ffff1a70a89de8000056e30100000a0000a0e370a89de81cc095e500005ce3faffffda184095e5000094e5083190e5030051e170a89d080620a0e1012082e20c0052e1f1ffffaa020194e7083190e5030051e1f8ffff1a70a89de8"
+        },
+        {
+          "mangled": "_ZNK8Presonus2UC6Server7getInfoERNS0_10ServerInfoE",
+          "address": 958172,
+          "size": 56,
+          "section": 12,
+          "section_name": ".text",
+          "file_offset": 925404,
+          "range_sha256": "a6b000ea8d86cf1393a104adb3d09d9d20aef12a211a5f3da048eedccf9da0ad",
+          "range_hex": "0dc0a0e110d82de9043080e204b04ce2442080e284c080e2c44080e2043081e5082081e50cc081e5104081e5043190e5143081e510a89de8"
+        }
+      ],
+      "cases": [
+        {
+          "local": [],
+          "remote": [],
+          "requested": 71,
+          "distractor": -41,
+          "calls": [
+            [
+              "lookup",
+              71,
+              false
+            ]
+          ],
+          "writes": [],
+          "selected": null,
+          "status": 0,
+          "result": {
+            "size": 1771465110,
+            "strings": [
+              "set 1",
+              "set 2",
+              "set 3",
+              "set 4"
+            ],
+            "flags": 536870914
+          }
+        },
+        {
+          "local": [
+            0,
+            1
+          ],
+          "remote": [
+            2,
+            3
+          ],
+          "requested": 71,
+          "distractor": 812,
+          "calls": [
+            [
+              "lookup",
+              71,
+              false
+            ],
+            [
+              "getInfo",
+              0
+            ]
+          ],
+          "writes": [
+            [
+              4,
+              8474628
+            ],
+            [
+              8,
+              8474692
+            ],
+            [
+              12,
+              8474756
+            ],
+            [
+              16,
+              8474820
+            ],
+            [
+              20,
+              305419896
+            ]
+          ],
+          "selected": 0,
+          "status": 1,
+          "result": {
+            "size": 1771465110,
+            "strings": [
+              "local",
+              "Desk",
+              "",
+              "Rev A"
+            ],
+            "flags": 305419896
+          }
+        },
+        {
+          "local": [
+            0,
+            1
+          ],
+          "remote": [
+            2,
+            3
+          ],
+          "requested": -41,
+          "distractor": 71,
+          "calls": [
+            [
+              "lookup",
+              -41,
+              false
+            ],
+            [
+              "getInfo",
+              1
+            ]
+          ],
+          "writes": [
+            [
+              4,
+              8478724
+            ],
+            [
+              8,
+              8478788
+            ],
+            [
+              12,
+              8478852
+            ],
+            [
+              16,
+              8478916
+            ],
+            [
+              20,
+              1
+            ]
+          ],
+          "selected": 1,
+          "status": 1,
+          "result": {
+            "size": 1771465110,
+            "strings": [
+              "also local",
+              "Aux",
+              "Monitor",
+              "Rev B"
+            ],
+            "flags": 1
+          }
+        },
+        {
+          "local": [
+            0,
+            1
+          ],
+          "remote": [
+            2,
+            3
+          ],
+          "requested": 812,
+          "distractor": 71,
+          "calls": [
+            [
+              "lookup",
+              812,
+              false
+            ],
+            [
+              "getInfo",
+              3
+            ]
+          ],
+          "writes": [
+            [
+              4,
+              8486916
+            ],
+            [
+              8,
+              8486980
+            ],
+            [
+              12,
+              8487044
+            ],
+            [
+              16,
+              8487108
+            ],
+            [
+              20,
+              4275878552
+            ]
+          ],
+          "selected": 3,
+          "status": 1,
+          "result": {
+            "size": 1771465110,
+            "strings": [
+              "remote",
+              "",
+              "Rack",
+              "Rev C"
+            ],
+            "flags": 4275878552
+          }
+        },
+        {
+          "local": [
+            0,
+            1
+          ],
+          "remote": [
+            2,
+            3
+          ],
+          "requested": 888,
+          "distractor": 812,
+          "calls": [
+            [
+              "lookup",
+              888,
+              false
+            ]
+          ],
+          "writes": [],
+          "selected": null,
+          "status": 0,
+          "result": {
+            "size": 1771465110,
+            "strings": [
+              "set 1",
+              "set 2",
+              "set 3",
+              "set 4"
+            ],
+            "flags": 536870914
+          }
+        },
+        {
+          "local": [],
+          "remote": [
+            2,
+            3
+          ],
+          "requested": 71,
+          "distractor": 812,
+          "calls": [
+            [
+              "lookup",
+              71,
+              false
+            ],
+            [
+              "getInfo",
+              2
+            ]
+          ],
+          "writes": [
+            [
+              4,
+              8482820
+            ],
+            [
+              8,
+              8482884
+            ],
+            [
+              12,
+              8482948
+            ],
+            [
+              16,
+              8483012
+            ],
+            [
+              20,
+              286331153
+            ]
+          ],
+          "selected": 2,
+          "status": 1,
+          "result": {
+            "size": 1771465110,
+            "strings": [
+              "shadow",
+              "Remote",
+              "Unselected",
+              ""
+            ],
+            "flags": 286331153
+          }
+        }
+      ]
+    },
+    {
+      "original": {
+        "address": 270728,
+        "anchor": "edcd1860f94448e3cd262068a43082cba1fe622eb868107d12d91d5c2bf638b3",
+        "architecture": "arm",
+        "elf": "304c6cd1f7b4319c4f82ceaa241ab59736a0a6a8495dc2a980d855ec5aa449a0",
+        "elf_path": "rootfs/CS18_v13840/home/root/surface",
+        "file_offset": 237960,
+        "firmware": "CS18AI surface 13840",
+        "mangled": "_ZNK8Presonus2UC12MidiEndpoint13getServerInfoERNS0_10ServerInfoE",
+        "range_hex": "0dc0a0e130d82de988209fe504b04ce2003092e50040a0e1010013e30150a0e10a00000a441094e56c009fe50020a0e35dddffeb003050e20300a00130a89d080510a0e1d8dcffeb0100a0e330a89de80200a0e1f823ffeb000050e3f0ffff0a34009fe5e3dfffeb28009fe56022ffeb28109fe528209fe51c009fe54623ffebe7ffffea0040a0e108009fe55222ffeb0400a0e10423ffebe410250044142500f89f0300ac262400",
+        "range_sha256": "3d8329d0e37f8bd73fb550ca6905e000913ef0c67d1279799853e8183cd8815b",
+        "role": "client",
+        "section": 12,
+        "section_name": ".text",
+        "size": 168
+      },
+      "dependencies": [
+        {
+          "mangled": "_ZNK8Presonus2UC15ServerRegistrar4findEib",
+          "address": 235316,
+          "size": 172,
+          "section": 12,
+          "section_name": ".text",
+          "file_offset": 202548,
+          "range_sha256": "336cb310fc29ceac53e29488af41bd2477242557ec983e2cd0e11e1ab7694c47",
+          "range_hex": "0dc0a0e170d82de9084090e504b04ce2000054e30050a0e10260a0e10d0000da042090e5000092e5083190e5030051e170a89d0800c0a0e301c08ce204005ce1040000aa0c0192e7083190e5030051e1f8ffff1a70a89de8000056e30100000a0000a0e370a89de81cc095e500005ce3faffffda184095e5000094e5083190e5030051e170a89d080620a0e1012082e20c0052e1f1ffffaa020194e7083190e5030051e1f8ffff1a70a89de8"
+        },
+        {
+          "mangled": "_ZNK8Presonus2UC6Server7getInfoERNS0_10ServerInfoE",
+          "address": 234804,
+          "size": 56,
+          "section": 12,
+          "section_name": ".text",
+          "file_offset": 202036,
+          "range_sha256": "a6b000ea8d86cf1393a104adb3d09d9d20aef12a211a5f3da048eedccf9da0ad",
+          "range_hex": "0dc0a0e110d82de9043080e204b04ce2442080e284c080e2c44080e2043081e5082081e50cc081e5104081e5043190e5143081e510a89de8"
+        }
+      ],
+      "cases": [
+        {
+          "local": [],
+          "remote": [],
+          "requested": 71,
+          "distractor": -41,
+          "calls": [
+            [
+              "lookup",
+              71,
+              false
+            ]
+          ],
+          "writes": [],
+          "selected": null,
+          "status": 0,
+          "result": {
+            "size": 1771465110,
+            "strings": [
+              "set 1",
+              "set 2",
+              "set 3",
+              "set 4"
+            ],
+            "flags": 536870914
+          }
+        },
+        {
+          "local": [
+            0,
+            1
+          ],
+          "remote": [
+            2,
+            3
+          ],
+          "requested": 71,
+          "distractor": 812,
+          "calls": [
+            [
+              "lookup",
+              71,
+              false
+            ],
+            [
+              "getInfo",
+              0
+            ]
+          ],
+          "writes": [
+            [
+              4,
+              8474628
+            ],
+            [
+              8,
+              8474692
+            ],
+            [
+              12,
+              8474756
+            ],
+            [
+              16,
+              8474820
+            ],
+            [
+              20,
+              305419896
+            ]
+          ],
+          "selected": 0,
+          "status": 1,
+          "result": {
+            "size": 1771465110,
+            "strings": [
+              "local",
+              "Desk",
+              "",
+              "Rev A"
+            ],
+            "flags": 305419896
+          }
+        },
+        {
+          "local": [
+            0,
+            1
+          ],
+          "remote": [
+            2,
+            3
+          ],
+          "requested": -41,
+          "distractor": 71,
+          "calls": [
+            [
+              "lookup",
+              -41,
+              false
+            ],
+            [
+              "getInfo",
+              1
+            ]
+          ],
+          "writes": [
+            [
+              4,
+              8478724
+            ],
+            [
+              8,
+              8478788
+            ],
+            [
+              12,
+              8478852
+            ],
+            [
+              16,
+              8478916
+            ],
+            [
+              20,
+              1
+            ]
+          ],
+          "selected": 1,
+          "status": 1,
+          "result": {
+            "size": 1771465110,
+            "strings": [
+              "also local",
+              "Aux",
+              "Monitor",
+              "Rev B"
+            ],
+            "flags": 1
+          }
+        },
+        {
+          "local": [
+            0,
+            1
+          ],
+          "remote": [
+            2,
+            3
+          ],
+          "requested": 812,
+          "distractor": 71,
+          "calls": [
+            [
+              "lookup",
+              812,
+              false
+            ],
+            [
+              "getInfo",
+              3
+            ]
+          ],
+          "writes": [
+            [
+              4,
+              8486916
+            ],
+            [
+              8,
+              8486980
+            ],
+            [
+              12,
+              8487044
+            ],
+            [
+              16,
+              8487108
+            ],
+            [
+              20,
+              4275878552
+            ]
+          ],
+          "selected": 3,
+          "status": 1,
+          "result": {
+            "size": 1771465110,
+            "strings": [
+              "remote",
+              "",
+              "Rack",
+              "Rev C"
+            ],
+            "flags": 4275878552
+          }
+        },
+        {
+          "local": [
+            0,
+            1
+          ],
+          "remote": [
+            2,
+            3
+          ],
+          "requested": 888,
+          "distractor": 812,
+          "calls": [
+            [
+              "lookup",
+              888,
+              false
+            ]
+          ],
+          "writes": [],
+          "selected": null,
+          "status": 0,
+          "result": {
+            "size": 1771465110,
+            "strings": [
+              "set 1",
+              "set 2",
+              "set 3",
+              "set 4"
+            ],
+            "flags": 536870914
+          }
+        },
+        {
+          "local": [],
+          "remote": [
+            2,
+            3
+          ],
+          "requested": 71,
+          "distractor": 812,
+          "calls": [
+            [
+              "lookup",
+              71,
+              false
+            ],
+            [
+              "getInfo",
+              2
+            ]
+          ],
+          "writes": [
+            [
+              4,
+              8482820
+            ],
+            [
+              8,
+              8482884
+            ],
+            [
+              12,
+              8482948
+            ],
+            [
+              16,
+              8483012
+            ],
+            [
+              20,
+              286331153
+            ]
+          ],
+          "selected": 2,
+          "status": 1,
+          "result": {
+            "size": 1771465110,
+            "strings": [
+              "shadow",
+              "Remote",
+              "Unselected",
+              ""
+            ],
+            "flags": 286331153
+          }
+        }
+      ]
+    }
+  ]
+}
