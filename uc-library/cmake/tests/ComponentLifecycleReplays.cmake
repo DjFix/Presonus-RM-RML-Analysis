@@ -424,3 +424,30 @@ if(BUILD_TESTING AND PRESONUS_ENABLE_UPSTREAM_CORE)
   add_test(NAME DAWChannelGroupUsedCountReplay_reset COMMAND "${PRESONUS_REPOSITORY_ROOT}/uc-library/.venv/bin/python" "uc-library/tests/recovery/sqlite07_daw_channel_group_dc1e422955/check.py" "replay" "--fixture" "uc-library/tests/recovery/sqlite07_daw_channel_group_dc1e422955/fixtures.json" "--exe" "$<TARGET_FILE:DAWChannelGroupUsedCountReplay>")
   set_tests_properties(DAWChannelGroupUsedCountReplay_reset PROPERTIES WORKING_DIRECTORY "${PRESONUS_REPOSITORY_ROOT}")
 endif()
+
+# FileRequestCompletionHandler: bounded abstract lifecycle only.
+if(BUILD_TESTING)
+  file(SHA256 "${CMAKE_CURRENT_SOURCE_DIR}/tests/recovery/file_request_completion_d0/fixtures.json" file_request_fixture_sha)
+  if(NOT file_request_fixture_sha STREQUAL "3229df835504615881cc6310be49f7e4a6829b59905437e72bb038c0a4653b49")
+    message(FATAL_ERROR "FileRequestCompletionLifecycleReplay fixture mismatch")
+  endif()
+  add_executable(FileRequestCompletionLifecycleReplay
+    tests/recovery/file_request_completion_d0/Replay.cpp
+    tests/recovery/file_request_completion_d0/ProviderAnchor.cpp)
+  target_compile_features(FileRequestCompletionLifecycleReplay PRIVATE cxx_std_20)
+  target_compile_options(FileRequestCompletionLifecycleReplay PRIVATE -fno-rtti -fno-lto -fno-sized-deallocation)
+  target_link_libraries(FileRequestCompletionLifecycleReplay PRIVATE presonus::rm_components)
+  target_link_options(FileRequestCompletionLifecycleReplay PRIVATE -Wl,--wrap=_ZdlPv -Wl,--no-demangle
+    "-Wl,-Map,${CMAKE_BINARY_DIR}/FileRequestCompletionLifecycleReplay.map")
+  add_test(NAME FileRequestCompletionLifecycleReplay COMMAND
+    "${CMAKE_CURRENT_SOURCE_DIR}/.venv/bin/python" -B
+    "${CMAKE_CURRENT_SOURCE_DIR}/tests/recovery/file_request_completion_d0/check.py" replay
+    --repository "${PRESONUS_REPOSITORY_ROOT}"
+    --scratch "${PRESONUS_REPOSITORY_ROOT}/temp/test-work/file-request-completion-d0"
+    --canonical-build "${CMAKE_BINARY_DIR}"
+    --exe "$<TARGET_FILE:FileRequestCompletionLifecycleReplay>"
+    --object "${CMAKE_BINARY_DIR}/CMakeFiles/presonus_rm_objects.dir/src/FileRequestCompletionHandler.cpp.o"
+    --fixtures "${CMAKE_CURRENT_SOURCE_DIR}/tests/recovery/file_request_completion_d0/fixtures.json")
+  set_tests_properties(FileRequestCompletionLifecycleReplay PROPERTIES
+    WORKING_DIRECTORY "${PRESONUS_REPOSITORY_ROOT}")
+endif()

@@ -179,6 +179,7 @@ set(PRESONUS_common_SOURCES
   src/Presonus/UC/ClientStateTracking.cpp
   src/Presonus/UC/NetworkActivityManager.cpp
   src/Presonus/UC/MessageQueue.cpp
+  src/Presonus/UC/NetworkListener.cpp
   src/Presonus/UC/MutableMessageEvent.cpp
   src/Presonus/UC/MessageAttributesEvent.cpp
   src/Presonus/UC/MessageAttributes.cpp
@@ -520,6 +521,7 @@ set(PRESONUS_cs18_SOURCES
   src/Presonus/Surface/FirmwareUpdateLifecycle.cpp
 )
 set(PRESONUS_rm_SOURCES
+  src/FileRequestCompletionHandler.cpp
   src/Presonus/Dsp/ControlSuspender.cpp
   src/Presonus/Dsp/EQ8Controller.cpp
   src/Presonus/Dsp/SimpleController.cpp
@@ -732,6 +734,7 @@ set(PRESONUS_rm_SOURCES
   src/Presonus/MeterManager.cpp
 )
 set(PRESONUS_PUBLIC_HEADERS
+  presonus/FileRequestCompletionHandler.hpp
   presonus/uc/ParamHelper.hpp
   presonus/mixer/FxTypeFormatter.hpp
   presonus/mixer/XmenFormatterInitializer.hpp
@@ -1525,3 +1528,7 @@ set_property(SOURCE src/Presonus/UC/MulticastConnectionProcess.cpp APPEND PROPER
 set_property(SOURCE src/Presonus/UC/MulticastDatagramProvider.cpp APPEND PROPERTY COMPILE_OPTIONS "-std=c++17;-O2;-Ulinux")
 set_property(SOURCE src/Presonus/UC/UDPDiscoveryLifecycle.cpp APPEND PROPERTY COMPILE_OPTIONS "-std=c++17;-O2;-Ulinux")
 set_property(SOURCE src/Presonus/UC/UDPDiscoveryProtocol.cpp APPEND PROPERTY COMPILE_OPTIONS "-std=c++17;-O2;-Ulinux")
+
+# Preserve the observed unsized deleting-destructor boundary.
+set_property(SOURCE src/FileRequestCompletionHandler.cpp APPEND PROPERTY COMPILE_OPTIONS
+  -fno-rtti -fno-lto -fno-sized-deallocation)

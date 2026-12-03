@@ -24,6 +24,7 @@ def sha(path):return hashlib.sha256(path.read_bytes()).hexdigest()
 # Native deleting destructors use unsized delete; retain explicit per-TU contracts.
 # These expected sources are reviewed literals, never learned from compile_commands.
 PORTABLE_COMPONENT_NO_RTTI_SOURCES = frozenset({
+    'src/FileRequestCompletionHandler.cpp',
     'src/ColorButton.cpp',
     'src/DefaultMeterInterpolator.cpp',
     'src/IconManager.cpp',
@@ -87,6 +88,7 @@ PORTABLE_COMPONENT_NO_RTTI_SOURCES = frozenset({
     'src/surface_panel/DigitalPotControl.cpp',
 })
 NO_SIZED_DEALLOCATION_SOURCES = frozenset({
+    'src/FileRequestCompletionHandler.cpp',
     'src/DefaultMeterInterpolator.cpp',
     'src/LPFControl.cpp',
     'src/Presonus/DAWDeviceFolder.cpp',

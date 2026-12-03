@@ -1,0 +1,10 @@
+# Proposed append inside existing BUILD_TESTING scope.
+add_executable(recovery_seven_seg_d1 tests/recovery/seven_seg_d1/Replay.cpp)
+target_link_libraries(recovery_seven_seg_d1 PRIVATE presonus_uc panel_hal_core_rtti)
+target_compile_options(recovery_seven_seg_d1 PRIVATE -UNDEBUG -Ulinux -fno-sized-deallocation)
+file(SHA256 "${PRESONUS_REPOSITORY_ROOT}/uc-library/tests/recovery/seven_seg_d1/fixtures.json" _seven_seg_d1_fixture_sha)
+if(NOT _seven_seg_d1_fixture_sha STREQUAL "f52dab3e74912e147f996f184950dbe637c541dd4c5e77e1dd0fb227439a61ce")
+  message(FATAL_ERROR "SevenSeg D1 fixture hash changed")
+endif()
+add_test(NAME recovery_seven_seg_d1 COMMAND "${PRESONUS_REPOSITORY_ROOT}/uc-library/.venv/bin/python" -B "uc-library/tests/recovery/seven_seg_d1/check.py" "$<TARGET_FILE:recovery_seven_seg_d1>" "uc-library/tests/recovery/seven_seg_d1/fixtures.json" --scratch "${PRESONUS_REPOSITORY_ROOT}/temp/test-work/seven_seg_d1")
+set_tests_properties(recovery_seven_seg_d1 PROPERTIES WORKING_DIRECTORY "${PRESONUS_REPOSITORY_ROOT}")
