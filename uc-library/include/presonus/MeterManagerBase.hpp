@@ -1,6 +1,7 @@
 #pragma once
 #include "core/public/corevector.h"
 #include "core/system/corethread.h"
+#include "presonus/MeterManagerRosters.hpp"
 #include "presonus/uc/client_event_values.hpp"
 #include "presonus/uc/connection_interfaces.hpp"
 #include "presonus/uc/events.hpp"
@@ -9,6 +10,7 @@
 #include <atomic>
 #include <cstdint>
 #include <map>
+#include <memory>
 #include <stdexcept>
 #include <variant>
 
@@ -80,6 +82,12 @@ public:
     mutableOrigins_ = &origins;
     envelopeCodec_ = &envelopeCodec;
   }
+  MeterManagerBase(presonus::meter::OwnedRostersTag,
+                   presonus::meter::Environment *, UC::INetworkManager &);
+  ~MeterManagerBase() override;
+  // Explicit owned base mode supports its original primary/sections vectors.
+  // Secondary selector0/1 kind1 belongs to MeterManager and is rejected here.
+  MeterMaid *getSourcePortMeterMaid(int index, int selector, int kind);
   void sendToExternalClients(Core::FixedSizeVector<int, 100> &,
                              UC::MeterEvent &, int);
   void startup();
@@ -95,11 +103,13 @@ public:
   std::array<Core::FixedSizeVector<int, 100>, 6> sourcePortClients;
 
 private:
+  std::unique_ptr<presonus::meter::ManagerRosters> ownedRosters_;
   UC::IConnection *external_ = nullptr;
   presonus::meter::MutableMeterOrigins *mutableOrigins_ = nullptr;
   presonus::uc::Meter8FactoryCodec *envelopeCodec_ = nullptr;
 
 protected:
+  presonus::meter::ManagerRosters &sourcePortOwnedRosters();
   // The roster owns its non-null entries. The original return declaration
   // remains unresolved.
   void deleteAll(Core::Vector<MeterMaid *> &roster);

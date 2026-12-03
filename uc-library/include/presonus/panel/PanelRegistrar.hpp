@@ -13,6 +13,7 @@ struct PanelRegistrarPortState {
   // Explicit initialized source-port input for the word consumed by %d.
   // Original field name/declaration/initialization/layout remain unresolved.
   std::int32_t descriptionNumber = 0;
+  int panelVersion = 0, secondaryVersion = 0;
 };
 } // namespace presonus::panel_binding
 namespace Presonus::Panel {
@@ -28,6 +29,9 @@ public:
     return state_.descriptionNumber;
   }
   void start();
+  int getPanelVersion(bool);
+  int getPanelVersion();
+  int queryPanelVersion(bool);
   void resetBoard(int mode, int board);
   void onProgress(const char *, float);
   void bootComplete();

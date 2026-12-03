@@ -185,6 +185,11 @@ public:
   int registerHandler(int &, IEventHandler *) override;
   int unregisterHandler(IEventHandler *) override;
   int sendEvent(const Event &, int) override;
+  // Independent factory identity, not an original interface/layout claim.
+  EventFactory &sourcePortEventFactory() { return state_.factory; }
+  presonus::uc::BasicConnectionTypedValues &sourcePortTypedValues() {
+    return presonus::uc::DispatcherSourceAccess::values(state_.dispatcher);
+  }
   int handleEvent(void *, const Event &) override;
   int sendChunks(const MessageEvent &);
   bool hasOutgoingEvents();

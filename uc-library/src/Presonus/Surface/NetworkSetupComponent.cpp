@@ -1,10 +1,13 @@
 #include "presonus/surface/NetworkSetupComponent.hpp"
 #include "core/portable/corepersistence.h"
 #include "core/system/coredebug.h"
+#include "presonus/PageComponent.hpp"
+#include "presonus/network/WIFIManager.hpp"
 #include "presonus/surface/MidiMixerHandler.hpp"
 #include "presonus/surface/RadioToggleButton.hpp"
 #include "presonus/uc/NetworkItem.hpp"
 #include <cstring>
+#include <stdexcept>
 namespace presonus::surface {
 int SurfaceNetworkProvider::localAddresses(Core::Sockets::IPAddress *list,
                                            int capacity) const {
@@ -293,5 +296,35 @@ int NetworkSetupComponent::getTargetType() const {
 int NetworkSetupComponent::getWiredNetworkAssignMode() const {
   auto *p = state_.parameters.getParameterByTag(24);
   return p ? static_cast<int>(p->getValue()) : 0;
+}
+} // namespace Presonus::Surface
+
+namespace Presonus::Surface {
+void NetworkSetupComponent::networkChanged(const Presonus::WIFIManager &) {
+  setupLocalIP();
+}
+void NetworkSetupComponent::setupLocalIP() {
+  if (!state_.page)
+    throw std::logic_error("real PageComponent visibility binding required");
+  if (!state_.page->isVisible())
+    return;
+  if (auto *parameter = state_.parameters.getParameterByTag(18)) {
+    parameter->fromString(Presonus::WIFIManager::instance().getEthernetIP(),
+                          false);
+    Core::DebugPrintf("NetworkSetupComponent::setupLocalIP: wired IP = %s\n",
+                      Presonus::WIFIManager::instance().getEthernetIP());
+  }
+  if (auto *parameter = state_.parameters.getParameterByTag(26)) {
+    parameter->fromString(Presonus::WIFIManager::instance().getWifiIP(), false);
+    Core::DebugPrintf("NetworkSetupComponent::setupLocalIP: wireless IP = %s\n",
+                      Presonus::WIFIManager::instance().getWifiIP());
+  }
+  if (auto *parameter = state_.parameters.getParameterByTag(19)) {
+    Core::CString128 text;
+    parameter->toString(text.getBuffer(), 128);
+    if (!text.str()[0])
+      parameter->fromString(Presonus::WIFIManager::instance().getEthernetIP(),
+                            false);
+  }
 }
 } // namespace Presonus::Surface

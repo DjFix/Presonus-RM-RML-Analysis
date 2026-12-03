@@ -11,47 +11,63 @@ ManagerRosters::~ManagerRosters() {
 namespace Presonus {
 void MeterManager::getProperty(Core::Property &) {}
 void MeterManager::release() {}
+MeterManager::MeterManager(presonus::meter::OwnedRostersTag tag,
+                           presonus::meter::Environment *environment,
+                           UC::INetworkManager &network)
+    : MeterManagerBase(tag, environment, network),
+      rosters_(sourcePortOwnedRosters()), ownsRosters_(true) {}
+MeterManager::~MeterManager() {
+  if (ownsRosters_) {
+    // Native derived secondary roster precedes base primary/section cleanup.
+    deleteAll(rosters_.secondary);
+  }
+}
 MeterMaid *MeterManager::getMeterMaid(int index, int selector, int kind) {
-  auto *roster = &rosters_.primary;
+  return sourcePortGetMeterMaid(rosters_, index, selector, kind);
+}
+MeterMaid *
+MeterManager::sourcePortGetMeterMaid(presonus::meter::ManagerRosters &rosters,
+                                     int index, int selector, int kind) {
+  auto *roster = &rosters.primary;
   switch (selector) {
   case 0:
     break;
   case 1:
-    index = index * 2 + rosters_.word1564;
+    index = index * 2 + rosters.word1564;
     break;
   case 4:
-    roster = &rosters_.sections;
+    roster = &rosters.sections;
     break;
   case 5:
-    roster = &rosters_.sections;
-    index += rosters_.word156c;
+    roster = &rosters.sections;
+    index += rosters.word156c;
     break;
   case 6:
-    roster = &rosters_.sections;
-    index += rosters_.word156c + rosters_.word1570;
+    roster = &rosters.sections;
+    index += rosters.word156c + rosters.word1570;
     break;
   case 7:
-    roster = &rosters_.sections;
-    index += rosters_.word156c + rosters_.word1570 + rosters_.word1574 +
+    roster = &rosters.sections;
+    index += rosters.word156c + rosters.word1570 + rosters.word1574 +
              (kind == 4 ? 1 : 0);
     break;
   case 8:
-    roster = &rosters_.sections;
-    index += rosters_.word156c + rosters_.word1570 + rosters_.word1574 +
-             rosters_.word1578;
+    roster = &rosters.sections;
+    index += rosters.word156c + rosters.word1570 + rosters.word1574 +
+             rosters.word1578;
     break;
   default:
     index = -1;
     break;
   }
-  if (roster == &rosters_.primary && kind == 1)
-    roster = &rosters_.secondary;
+  if (roster == &rosters.primary && kind == 1)
+    roster = &rosters.secondary;
   MeterMaid *result = index < roster->count() ? roster->at(index) : nullptr;
   if (!result) {
     result = new MeterMaid;
     roster->add(result);
   }
-  if (roster == &rosters_.primary && kind == 3)
+  if (roster == &rosters.primary && kind == 3)
     result->state_.mode = true;
   return result;
 }

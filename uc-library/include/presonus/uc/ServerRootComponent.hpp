@@ -1,5 +1,6 @@
 #pragma once
 #include "presonus/uc/server_implementation.hpp"
+#include "presonus/uc/server_parameter_codecs.hpp"
 #include <memory>
 
 #include "core/public/coretypes.h"
@@ -10,6 +11,7 @@ namespace Presonus::UC {
 struct BinaryEvent;
 struct MusicInputEvent;
 struct TimeCodeEvent;
+class NetworkManager;
 
 // Portable primary-component subset. Native secondary bases and lifecycle are
 // outside this interface.
@@ -26,7 +28,20 @@ public:
 
   DECLARE_CORE_CLASS_(0x53765274, ServerRootComponent)
   void *castTo(int typeId) override;
-  ServerRootComponent *getRoot();
+  ServerRootComponent *getRoot() override;
+  ServerImplementation *sourcePortServerImplementation() const {
+    return ownedImplementation_.get();
+  }
+  void bindSourcePortParameterSender(NetworkManager &, int serverIdentifier);
+  const presonus::uc::ServerParameterCodecs &sourcePortParameterCodecs() const {
+    return parameterCodecs_;
+  }
+  bool sourcePortParameterNotificationsSuppressed() const {
+    return parameterNotificationsSuppressed_;
+  }
+  void sourcePortSuppressParameterNotifications(bool value) {
+    parameterNotificationsSuppressed_ = value;
+  }
   Core::abs_time getSystemTime() const;
   void receiveEvent(const BinaryEvent &);
   void receiveEvent(const MusicInputEvent &);
@@ -36,6 +51,10 @@ public:
 
 private:
   std::unique_ptr<ServerImplementation> ownedImplementation_;
+  presonus::uc::ServerParameterCodecs parameterCodecs_;
+  // Independent source-port gate for native root byte+0x90; meaning/layout
+  // unproved.
+  bool parameterNotificationsSuppressed_ = false;
 };
 
 } // namespace Presonus::UC

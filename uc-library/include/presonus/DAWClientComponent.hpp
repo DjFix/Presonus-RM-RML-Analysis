@@ -3,8 +3,15 @@
 #include "presonus/surface/CapturePageComponent.hpp"
 #include "presonus/uc/ClientRootComponent.hpp"
 
+#include "core/public/corestringbuffer.h"
+#include "presonus/IDAWTimeInfo.hpp"
+#include "presonus/IDAWTimeInfoFactory.hpp"
 #include <cstdint>
+#include <memory>
 
+namespace presonus::dawclient {
+struct OwnedLifecycleTag {};
+} // namespace presonus::dawclient
 namespace Presonus {
 
 class IDAWDialogHandler;
@@ -18,6 +25,26 @@ public:
   static constexpr int kTypeID = 0x64774343;
   static constexpr int __typeid() { return kTypeID; }
   using ClientRootComponent::ClientRootComponent;
+  DAWClientComponent(const char *name, presonus::dawclient::OwnedLifecycleTag,
+                     std::unique_ptr<UC::ClientImplementation> implementation);
+  ~DAWClientComponent() override;
+  // Explicit production intake for the original AdviseCommands branch only.
+  // Uses actual pinned Attributes/Queue providers; no ownership insertion API.
+  void receiveSourcePortCommands(const UC::MessageAttributes &);
+  struct CommandDescription {
+    Core::CStringBuffer<128> category, name, reserved, displayCategory,
+        displayName;
+    int sourcePortFlags = 0;
+  };
+  struct CommandCategory {
+    Core::CStringBuffer<128> displayName;
+    Core::Vector<CommandDescription *> commands;
+    ~CommandCategory();
+  };
+  int sourcePortCategoryCount() const { return ownedCategories_.count(); }
+  const CommandCategory &sourcePortCategory(int index) const {
+    return *ownedCategories_.at(index);
+  }
 
   void *castTo(int typeId) override;
   DAWChannel *getFocusChannel();
@@ -47,6 +74,12 @@ public:
   // callbacks in this subset require a stable registration list.
   bool addSourcePortObserver(IDAWComponentObserver &observer);
   bool removeSourcePortObserver(IDAWComponentObserver &observer);
+
+private:
+  bool ownedLifecycle_ = false;
+  std::unique_ptr<IDAWTimeInfo> ownedTimeInfo_;
+  Core::Vector<CommandCategory *> ownedCategories_;
+  void clearOwnedCategories();
 
 protected:
   // Portable state for derived application assembly. These declarations

@@ -135,7 +135,11 @@ def main():
   read_transition=json.loads(a.read_transition.read_text());assert read_transition['version']==1
   original=ROOT/PACKETS/a.task/'CONTEXT.json';assert read_transition['contexts'][a.task]==dict(path=str(original.relative_to(ROOT)),sha256=digest(original))
   approved=read_transition['accepted_Connection_generation'];assert digest(ROOT/approved['path'])==approved['sha256']
-  assert set(read_transition['read_transitions'])=={'uc-library/include/presonus/uc/connection.hpp','uc-library/include/presonus/uc/event_factory.hpp','uc-library/include/presonus/uc/network_activity_manager.hpp','uc-library/include/presonus/uc/network_manager_services.hpp','uc-library/include/presonus/uc/socket_channel.hpp','uc-library/src/Presonus/UC/basic_connection.cpp'}
+  base_reads={'uc-library/include/presonus/uc/connection.hpp','uc-library/include/presonus/uc/event_factory.hpp','uc-library/include/presonus/uc/network_activity_manager.hpp','uc-library/include/presonus/uc/network_manager_services.hpp','uc-library/include/presonus/uc/socket_channel.hpp','uc-library/src/Presonus/UC/basic_connection.cpp'}
+  meter_reads={'uc-library/src/Presonus/MeterManagerBase.cpp','uc-library/src/Presonus/MeterManager.cpp','uc-library/include/presonus/MeterManagerBase.hpp','uc-library/include/presonus/MeterManager.hpp'}
+  next47_owner=read_transition.get('accepted_next47_generation')
+  assert set(read_transition['read_transitions'])==(base_reads|meter_reads if next47_owner else base_reads)
+  if next47_owner:assert digest(ROOT/next47_owner['path'])==next47_owner['sha256']
  additional_reads=read_transition.get('additional_scoped_reads',{}) if read_transition else {}
  if additional_reads:
   assert set(additional_reads)=={'uc-library/include/presonus/noaa/ucnet_handler.hpp','uc-library/include/presonus/noaa/ucnet_handler_state.hpp','uc-library/include/presonus/uc/DicePacketQueue.hpp','uc-library/src/Presonus/NOAA/TCardUCNetHandlerIO.cpp'}
@@ -146,7 +150,7 @@ def main():
    row=read_transition['read_transitions'][path];assert row['previous_sha256']==h
    assert digest(ROOT/row['previous_frozen']['path'])==row['previous_frozen']['sha256']==h
    assert digest(ROOT/row['current_frozen']['path'])==row['current_frozen']['sha256']==row['current_sha256']==digest(path)
-   owner=row['accepted_current_source_owner_review'];assert owner==read_transition['accepted_Connection_generation'] and digest(ROOT/owner['path'])==owner['sha256']
+   owner=row['accepted_current_source_owner_review'];expected_owner=next47_owner if next47_owner and path in meter_reads|{'uc-library/include/presonus/uc/network_manager_services.hpp'} else read_transition['accepted_Connection_generation'];assert owner==expected_owner and digest(ROOT/owner['path'])==owner['sha256']
   elif path in additional_reads:
    row=additional_reads[path];assert row['previous_sha256']==h
    assert digest(ROOT/row['previous_frozen']['path'])==row['previous_frozen']['sha256']==h

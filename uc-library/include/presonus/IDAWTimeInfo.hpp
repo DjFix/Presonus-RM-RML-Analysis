@@ -1,6 +1,7 @@
 #pragma once
 #include <array>
 #include <cstdint>
+#include <stdexcept>
 
 namespace presonus::dawtime {
 // Independent borrowed source-port observation state. This is not an original
@@ -13,6 +14,7 @@ struct DispatchState {
 // Partial source-port interfaces. Original full virtual interface and layout
 // remain unresolved. Pointer return const qualification is provisional.
 namespace Presonus {
+class DAWClientComponent;
 class IDAWTimeInfo {
 public:
   // State must outlive this object, so the destructor's dispatch reset remains
@@ -20,6 +22,11 @@ public:
   explicit IDAWTimeInfo(presonus::dawtime::DispatchState &state) noexcept
       : dispatchState_(state) {}
   virtual ~IDAWTimeInfo();
+  // Original init slot established; void remains provisional. Existing direct
+  // borrowed interface construction is retained as a partial source adapter.
+  virtual void init(DAWClientComponent *) {
+    throw std::logic_error("IDAWTimeInfo partial borrowed adapter has no init");
+  }
 
 protected:
   // Independent owned observation state for a derived source-port lifecycle.

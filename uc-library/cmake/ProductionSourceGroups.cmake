@@ -1,4 +1,8 @@
 set(PRESONUS_common_SOURCES
+  src/Presonus/DAWClientLifecycle.cpp
+  src/Presonus/UC/ServerImplementationSendToClients.cpp
+  src/Presonus/UC/ServerRootParameterSender.cpp
+  src/Presonus/UC/ServerComponentParameterChanges.cpp
   src/Presonus/Panel/ControlRegistrarInputRouting.cpp
   src/Presonus/UC/ElementFactory.cpp
   src/Presonus/UC/FallbackElement.cpp
@@ -534,6 +538,13 @@ set(PRESONUS_cs18_SOURCES
   src/Presonus/Surface/FirmwareUpdateLifecycle.cpp
 )
 set(PRESONUS_rm_SOURCES
+  src/Presonus/Panel/PanelRegistrarVersion.cpp
+  src/Presonus/Panel/RackPanelUartTest.cpp
+  src/Presonus/Panel/RackPanelDiagnosticLights.cpp
+  src/Presonus/StormMixSceneLifecycle.cpp
+  src/Presonus/MeterOwnedLifecycle.cpp
+  src/Presonus/StormMuteGroupLifecycle.cpp
+  src/Presonus/StormMuteGroupInitialization.cpp
   src/Presonus/Panel/PanelRegistrarStart.cpp
   src/Presonus/Panel/FxPresetComponentInitialization.cpp
   src/Presonus/Panel/FxPresetComponentPersistence.cpp
@@ -752,6 +763,10 @@ set(PRESONUS_rm_SOURCES
   src/Presonus/MeterManager.cpp
 )
 set(PRESONUS_PUBLIC_HEADERS
+  presonus/IDAWTimeInfoFactory.hpp
+  presonus/MeterManagerRosters.hpp
+  presonus/mixer/OwnedMixerResources.hpp
+  presonus/uc/server_parameter_codecs.hpp
   presonus/panel/registrar_input_binding.hpp
   presonus/uc/DescriptorCollections.hpp
   presonus/uc/ElementFactory.hpp
@@ -1581,3 +1596,26 @@ set_property(SOURCE
 set_property(SOURCE src/Presonus/Surface/FatChannelClipboard.cpp
   src/Presonus/Surface/FatChannelClipboardPaste.cpp
   APPEND PROPERTY COMPILE_OPTIONS -fno-rtti)
+
+# Next30 actual provider compiler modes; no test registration here.
+set_property(SOURCE
+  "${PRESONUS_LIBRARY_SOURCE}/src/Presonus/UC/ServerImplementationSendToClients.cpp"
+  "${PRESONUS_LIBRARY_SOURCE}/src/Presonus/UC/ServerRootParameterSender.cpp"
+  "${PRESONUS_LIBRARY_SOURCE}/src/Presonus/UC/ServerComponentParameterChanges.cpp"
+  APPEND PROPERTY COMPILE_OPTIONS -std=c++20 -frtti -fno-lto)
+
+# Accepted no-RTTI provider modes for new lifecycle and Panel TUs.
+set_property(SOURCE
+  "${PRESONUS_LIBRARY_SOURCE}/src/Presonus/DAWClientLifecycle.cpp"
+  "${PRESONUS_LIBRARY_SOURCE}/src/Presonus/StormMixSceneLifecycle.cpp"
+  "${PRESONUS_LIBRARY_SOURCE}/src/Presonus/StormMuteGroupLifecycle.cpp"
+  "${PRESONUS_LIBRARY_SOURCE}/src/Presonus/StormMuteGroupInitialization.cpp"
+  "${PRESONUS_LIBRARY_SOURCE}/src/Presonus/Panel/PanelRegistrarVersion.cpp"
+  "${PRESONUS_LIBRARY_SOURCE}/src/Presonus/Panel/RackPanelUartTest.cpp"
+  "${PRESONUS_LIBRARY_SOURCE}/src/Presonus/Panel/RackPanelDiagnosticLights.cpp"
+  APPEND PROPERTY COMPILE_OPTIONS -fno-rtti -fno-lto)
+
+# The out-of-line base destructor owns RTTI needed by MeterManager.
+set_property(SOURCE
+  "${PRESONUS_LIBRARY_SOURCE}/src/Presonus/MeterOwnedLifecycle.cpp"
+  APPEND PROPERTY COMPILE_OPTIONS -std=c++17 -frtti -fno-lto)

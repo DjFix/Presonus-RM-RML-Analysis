@@ -1,0 +1,4595 @@
+{
+  "version": 1,
+  "elf_sha256": "9320c53b9bccf379a823ce4b24822b29eae4f5558f9221925c935adfc7a16f07",
+  "ranges": [
+    {
+      "mangled": "_ZN8Presonus5Panel14PanelRegistrar15getPanelVersionEv",
+      "address": 340816,
+      "size": 24,
+      "section": ".text",
+      "section_index": 12,
+      "file_offset": 308048,
+      "sha256": "529470a372292405d9c51531489a73f82758157803392ef58b5aef5ffe67f4c1"
+    },
+    {
+      "mangled": "_ZN8Presonus5Panel14PanelRegistrar17queryPanelVersionEb",
+      "address": 340840,
+      "size": 20,
+      "section": ".text",
+      "section_index": 12,
+      "file_offset": 308072,
+      "sha256": "90de9cb869af6eef7729f90ddb00fa90e65810c81bd774dfd668bff17a5d17b1"
+    },
+    {
+      "mangled": "_ZN8Presonus5Panel14PanelRegistrar15getPanelVersionEb",
+      "address": 340472,
+      "size": 344,
+      "section": ".text",
+      "section_index": 12,
+      "file_offset": 307704,
+      "sha256": "3ea9c395bada673c73d09dcd41ec8df37ca7135a507b64a3a2cc46c111734a6e"
+    },
+    {
+      "mangled": "_ZN8Presonus5Panel18RackPanelComponent8uartTestEv",
+      "address": 521212,
+      "size": 104,
+      "section": ".text",
+      "section_index": 12,
+      "file_offset": 488444,
+      "sha256": "35ae9b84a6c035191d3f974054d835a08aad6d0a475aebe87376170076e20428"
+    }
+  ],
+  "policy": "Original four application instruction ranges only; exact source ELF and section ranges verified. Core time/sleep/debug and IPanelPort are named captured boundaries. No Core instruction execution, syscall forwarding, host device/network IO, original return declarations/layout/ARM ABI/hardware claims. Finite fixture scripts do not cap production retries. Direct port fixtures are independent boundary observations, not ProtocolComm native equivalence.",
+  "cases": [
+    {
+      "id": "entry0-choice0-v0",
+      "header": [
+        0,
+        0,
+        0,
+        0,
+        999999,
+        0,
+        -37
+      ],
+      "reads": [
+        [
+          1,
+          71,
+          0
+        ]
+      ],
+      "times": [
+        0
+      ],
+      "input": "0 0 0 0 999999 0 -37 1 1 1 71 0 0",
+      "output": "0 0 222 1 1 0 W0:67000000;T0;R0:1:71:0;Dpanel:0:0:0:222;",
+      "executed_instructions": 54,
+      "pc_sequence_sha256": "a5bf04ab6d37d2b6d14457a5c0f4eaf0dacb15dd6435cb226d041a37122e809f",
+      "native_writes": [
+        [
+          164,
+          4,
+          0
+        ],
+        [
+          164,
+          4,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "entry0-choice0-v1",
+      "header": [
+        0,
+        0,
+        0,
+        0,
+        999999,
+        0,
+        -37
+      ],
+      "reads": [
+        [
+          1,
+          71,
+          1
+        ]
+      ],
+      "times": [
+        0
+      ],
+      "input": "0 0 0 0 999999 0 -37 1 1 1 71 1 0",
+      "output": "1 1 222 1 1 0 W0:67000000;T0;R0:1:71:1;Dpanel:1:1:1:222;",
+      "executed_instructions": 54,
+      "pc_sequence_sha256": "a5bf04ab6d37d2b6d14457a5c0f4eaf0dacb15dd6435cb226d041a37122e809f",
+      "native_writes": [
+        [
+          164,
+          4,
+          0
+        ],
+        [
+          164,
+          4,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "entry0-choice0-v291",
+      "header": [
+        0,
+        0,
+        0,
+        0,
+        999999,
+        0,
+        -37
+      ],
+      "reads": [
+        [
+          1,
+          71,
+          291
+        ]
+      ],
+      "times": [
+        0
+      ],
+      "input": "0 0 0 0 999999 0 -37 1 1 1 71 291 0",
+      "output": "291 291 222 1 1 0 W0:67000000;T0;R0:1:71:291;Dpanel:291:291:291:222;",
+      "executed_instructions": 54,
+      "pc_sequence_sha256": "a5bf04ab6d37d2b6d14457a5c0f4eaf0dacb15dd6435cb226d041a37122e809f",
+      "native_writes": [
+        [
+          164,
+          4,
+          0
+        ],
+        [
+          164,
+          4,
+          291
+        ]
+      ]
+    },
+    {
+      "id": "entry0-choice0-v4095",
+      "header": [
+        0,
+        0,
+        0,
+        0,
+        999999,
+        0,
+        -37
+      ],
+      "reads": [
+        [
+          1,
+          71,
+          4095
+        ]
+      ],
+      "times": [
+        0
+      ],
+      "input": "0 0 0 0 999999 0 -37 1 1 1 71 4095 0",
+      "output": "4095 4095 222 1 1 0 W0:67000000;T0;R0:1:71:4095;Dpanel:4095:4095:4095:222;",
+      "executed_instructions": 54,
+      "pc_sequence_sha256": "a5bf04ab6d37d2b6d14457a5c0f4eaf0dacb15dd6435cb226d041a37122e809f",
+      "native_writes": [
+        [
+          164,
+          4,
+          0
+        ],
+        [
+          164,
+          4,
+          4095
+        ]
+      ]
+    },
+    {
+      "id": "entry0-choice0-v32768",
+      "header": [
+        0,
+        0,
+        0,
+        0,
+        999999,
+        0,
+        -37
+      ],
+      "reads": [
+        [
+          1,
+          71,
+          32768
+        ]
+      ],
+      "times": [
+        0
+      ],
+      "input": "0 0 0 0 999999 0 -37 1 1 1 71 32768 0",
+      "output": "32768 32768 222 1 1 0 W0:67000000;T0;R0:1:71:32768;Dpanel:32768:32768:32768:222;",
+      "executed_instructions": 54,
+      "pc_sequence_sha256": "a5bf04ab6d37d2b6d14457a5c0f4eaf0dacb15dd6435cb226d041a37122e809f",
+      "native_writes": [
+        [
+          164,
+          4,
+          0
+        ],
+        [
+          164,
+          4,
+          32768
+        ]
+      ]
+    },
+    {
+      "id": "entry0-choice0-v65535",
+      "header": [
+        0,
+        0,
+        0,
+        0,
+        999999,
+        0,
+        -37
+      ],
+      "reads": [
+        [
+          1,
+          71,
+          65535
+        ]
+      ],
+      "times": [
+        0
+      ],
+      "input": "0 0 0 0 999999 0 -37 1 1 1 71 65535 0",
+      "output": "65535 65535 222 1 1 0 W0:67000000;T0;R0:1:71:65535;Dpanel:65535:65535:65535:222;",
+      "executed_instructions": 54,
+      "pc_sequence_sha256": "a5bf04ab6d37d2b6d14457a5c0f4eaf0dacb15dd6435cb226d041a37122e809f",
+      "native_writes": [
+        [
+          164,
+          4,
+          0
+        ],
+        [
+          164,
+          4,
+          65535
+        ]
+      ]
+    },
+    {
+      "id": "entry0-choice1-v0",
+      "header": [
+        0,
+        1,
+        0,
+        0,
+        999999,
+        0,
+        -37
+      ],
+      "reads": [
+        [
+          1,
+          71,
+          0
+        ]
+      ],
+      "times": [
+        0
+      ],
+      "input": "0 1 0 0 999999 0 -37 1 1 1 71 0 0",
+      "output": "0 111 0 1 1 0 W1:67000000;T0;R1:1:71:0;Dlcd:0:0:111:0;",
+      "executed_instructions": 54,
+      "pc_sequence_sha256": "f81cdccf69d2b61365e61c5e7dc2577308b66391a2946c1f2e5063efb24a1bea",
+      "native_writes": [
+        [
+          196,
+          4,
+          0
+        ],
+        [
+          196,
+          4,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "entry0-choice1-v1",
+      "header": [
+        0,
+        1,
+        0,
+        0,
+        999999,
+        0,
+        -37
+      ],
+      "reads": [
+        [
+          1,
+          71,
+          1
+        ]
+      ],
+      "times": [
+        0
+      ],
+      "input": "0 1 0 0 999999 0 -37 1 1 1 71 1 0",
+      "output": "1 111 1 1 1 0 W1:67000000;T0;R1:1:71:1;Dlcd:1:1:111:1;",
+      "executed_instructions": 54,
+      "pc_sequence_sha256": "f81cdccf69d2b61365e61c5e7dc2577308b66391a2946c1f2e5063efb24a1bea",
+      "native_writes": [
+        [
+          196,
+          4,
+          0
+        ],
+        [
+          196,
+          4,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "entry0-choice1-v291",
+      "header": [
+        0,
+        1,
+        0,
+        0,
+        999999,
+        0,
+        -37
+      ],
+      "reads": [
+        [
+          1,
+          71,
+          291
+        ]
+      ],
+      "times": [
+        0
+      ],
+      "input": "0 1 0 0 999999 0 -37 1 1 1 71 291 0",
+      "output": "291 111 291 1 1 0 W1:67000000;T0;R1:1:71:291;Dlcd:291:291:111:291;",
+      "executed_instructions": 54,
+      "pc_sequence_sha256": "f81cdccf69d2b61365e61c5e7dc2577308b66391a2946c1f2e5063efb24a1bea",
+      "native_writes": [
+        [
+          196,
+          4,
+          0
+        ],
+        [
+          196,
+          4,
+          291
+        ]
+      ]
+    },
+    {
+      "id": "entry0-choice1-v4095",
+      "header": [
+        0,
+        1,
+        0,
+        0,
+        999999,
+        0,
+        -37
+      ],
+      "reads": [
+        [
+          1,
+          71,
+          4095
+        ]
+      ],
+      "times": [
+        0
+      ],
+      "input": "0 1 0 0 999999 0 -37 1 1 1 71 4095 0",
+      "output": "4095 111 4095 1 1 0 W1:67000000;T0;R1:1:71:4095;Dlcd:4095:4095:111:4095;",
+      "executed_instructions": 54,
+      "pc_sequence_sha256": "f81cdccf69d2b61365e61c5e7dc2577308b66391a2946c1f2e5063efb24a1bea",
+      "native_writes": [
+        [
+          196,
+          4,
+          0
+        ],
+        [
+          196,
+          4,
+          4095
+        ]
+      ]
+    },
+    {
+      "id": "entry0-choice1-v32768",
+      "header": [
+        0,
+        1,
+        0,
+        0,
+        999999,
+        0,
+        -37
+      ],
+      "reads": [
+        [
+          1,
+          71,
+          32768
+        ]
+      ],
+      "times": [
+        0
+      ],
+      "input": "0 1 0 0 999999 0 -37 1 1 1 71 32768 0",
+      "output": "32768 111 32768 1 1 0 W1:67000000;T0;R1:1:71:32768;Dlcd:32768:32768:111:32768;",
+      "executed_instructions": 54,
+      "pc_sequence_sha256": "f81cdccf69d2b61365e61c5e7dc2577308b66391a2946c1f2e5063efb24a1bea",
+      "native_writes": [
+        [
+          196,
+          4,
+          0
+        ],
+        [
+          196,
+          4,
+          32768
+        ]
+      ]
+    },
+    {
+      "id": "entry0-choice1-v65535",
+      "header": [
+        0,
+        1,
+        0,
+        0,
+        999999,
+        0,
+        -37
+      ],
+      "reads": [
+        [
+          1,
+          71,
+          65535
+        ]
+      ],
+      "times": [
+        0
+      ],
+      "input": "0 1 0 0 999999 0 -37 1 1 1 71 65535 0",
+      "output": "65535 111 65535 1 1 0 W1:67000000;T0;R1:1:71:65535;Dlcd:65535:65535:111:65535;",
+      "executed_instructions": 54,
+      "pc_sequence_sha256": "f81cdccf69d2b61365e61c5e7dc2577308b66391a2946c1f2e5063efb24a1bea",
+      "native_writes": [
+        [
+          196,
+          4,
+          0
+        ],
+        [
+          196,
+          4,
+          65535
+        ]
+      ]
+    },
+    {
+      "id": "entry1-choice0-v0",
+      "header": [
+        1,
+        0,
+        0,
+        0,
+        999999,
+        0,
+        -37
+      ],
+      "reads": [
+        [
+          1,
+          71,
+          0
+        ]
+      ],
+      "times": [
+        0
+      ],
+      "input": "1 0 0 0 999999 0 -37 1 1 1 71 0 0",
+      "output": "0 0 222 1 1 0 W0:67000000;T0;R0:1:71:0;Dpanel:0:0:0:222;",
+      "executed_instructions": 60,
+      "pc_sequence_sha256": "cbe2d2c3f508206d783216d1330615a4567f407ef135ab388fef63a82afece85",
+      "native_writes": [
+        [
+          164,
+          4,
+          0
+        ],
+        [
+          164,
+          4,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "entry1-choice0-v1",
+      "header": [
+        1,
+        0,
+        0,
+        0,
+        999999,
+        0,
+        -37
+      ],
+      "reads": [
+        [
+          1,
+          71,
+          1
+        ]
+      ],
+      "times": [
+        0
+      ],
+      "input": "1 0 0 0 999999 0 -37 1 1 1 71 1 0",
+      "output": "1 1 222 1 1 0 W0:67000000;T0;R0:1:71:1;Dpanel:1:1:1:222;",
+      "executed_instructions": 60,
+      "pc_sequence_sha256": "cbe2d2c3f508206d783216d1330615a4567f407ef135ab388fef63a82afece85",
+      "native_writes": [
+        [
+          164,
+          4,
+          0
+        ],
+        [
+          164,
+          4,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "entry1-choice0-v291",
+      "header": [
+        1,
+        0,
+        0,
+        0,
+        999999,
+        0,
+        -37
+      ],
+      "reads": [
+        [
+          1,
+          71,
+          291
+        ]
+      ],
+      "times": [
+        0
+      ],
+      "input": "1 0 0 0 999999 0 -37 1 1 1 71 291 0",
+      "output": "291 291 222 1 1 0 W0:67000000;T0;R0:1:71:291;Dpanel:291:291:291:222;",
+      "executed_instructions": 60,
+      "pc_sequence_sha256": "cbe2d2c3f508206d783216d1330615a4567f407ef135ab388fef63a82afece85",
+      "native_writes": [
+        [
+          164,
+          4,
+          0
+        ],
+        [
+          164,
+          4,
+          291
+        ]
+      ]
+    },
+    {
+      "id": "entry1-choice0-v4095",
+      "header": [
+        1,
+        0,
+        0,
+        0,
+        999999,
+        0,
+        -37
+      ],
+      "reads": [
+        [
+          1,
+          71,
+          4095
+        ]
+      ],
+      "times": [
+        0
+      ],
+      "input": "1 0 0 0 999999 0 -37 1 1 1 71 4095 0",
+      "output": "4095 4095 222 1 1 0 W0:67000000;T0;R0:1:71:4095;Dpanel:4095:4095:4095:222;",
+      "executed_instructions": 60,
+      "pc_sequence_sha256": "cbe2d2c3f508206d783216d1330615a4567f407ef135ab388fef63a82afece85",
+      "native_writes": [
+        [
+          164,
+          4,
+          0
+        ],
+        [
+          164,
+          4,
+          4095
+        ]
+      ]
+    },
+    {
+      "id": "entry1-choice0-v32768",
+      "header": [
+        1,
+        0,
+        0,
+        0,
+        999999,
+        0,
+        -37
+      ],
+      "reads": [
+        [
+          1,
+          71,
+          32768
+        ]
+      ],
+      "times": [
+        0
+      ],
+      "input": "1 0 0 0 999999 0 -37 1 1 1 71 32768 0",
+      "output": "32768 32768 222 1 1 0 W0:67000000;T0;R0:1:71:32768;Dpanel:32768:32768:32768:222;",
+      "executed_instructions": 60,
+      "pc_sequence_sha256": "cbe2d2c3f508206d783216d1330615a4567f407ef135ab388fef63a82afece85",
+      "native_writes": [
+        [
+          164,
+          4,
+          0
+        ],
+        [
+          164,
+          4,
+          32768
+        ]
+      ]
+    },
+    {
+      "id": "entry1-choice0-v65535",
+      "header": [
+        1,
+        0,
+        0,
+        0,
+        999999,
+        0,
+        -37
+      ],
+      "reads": [
+        [
+          1,
+          71,
+          65535
+        ]
+      ],
+      "times": [
+        0
+      ],
+      "input": "1 0 0 0 999999 0 -37 1 1 1 71 65535 0",
+      "output": "65535 65535 222 1 1 0 W0:67000000;T0;R0:1:71:65535;Dpanel:65535:65535:65535:222;",
+      "executed_instructions": 60,
+      "pc_sequence_sha256": "cbe2d2c3f508206d783216d1330615a4567f407ef135ab388fef63a82afece85",
+      "native_writes": [
+        [
+          164,
+          4,
+          0
+        ],
+        [
+          164,
+          4,
+          65535
+        ]
+      ]
+    },
+    {
+      "id": "entry1-choice1-v0",
+      "header": [
+        1,
+        1,
+        0,
+        0,
+        999999,
+        0,
+        -37
+      ],
+      "reads": [
+        [
+          1,
+          71,
+          0
+        ]
+      ],
+      "times": [
+        0
+      ],
+      "input": "1 1 0 0 999999 0 -37 1 1 1 71 0 0",
+      "output": "0 0 222 1 1 0 W0:67000000;T0;R0:1:71:0;Dpanel:0:0:0:222;",
+      "executed_instructions": 60,
+      "pc_sequence_sha256": "cbe2d2c3f508206d783216d1330615a4567f407ef135ab388fef63a82afece85",
+      "native_writes": [
+        [
+          164,
+          4,
+          0
+        ],
+        [
+          164,
+          4,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "entry1-choice1-v1",
+      "header": [
+        1,
+        1,
+        0,
+        0,
+        999999,
+        0,
+        -37
+      ],
+      "reads": [
+        [
+          1,
+          71,
+          1
+        ]
+      ],
+      "times": [
+        0
+      ],
+      "input": "1 1 0 0 999999 0 -37 1 1 1 71 1 0",
+      "output": "1 1 222 1 1 0 W0:67000000;T0;R0:1:71:1;Dpanel:1:1:1:222;",
+      "executed_instructions": 60,
+      "pc_sequence_sha256": "cbe2d2c3f508206d783216d1330615a4567f407ef135ab388fef63a82afece85",
+      "native_writes": [
+        [
+          164,
+          4,
+          0
+        ],
+        [
+          164,
+          4,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "entry1-choice1-v291",
+      "header": [
+        1,
+        1,
+        0,
+        0,
+        999999,
+        0,
+        -37
+      ],
+      "reads": [
+        [
+          1,
+          71,
+          291
+        ]
+      ],
+      "times": [
+        0
+      ],
+      "input": "1 1 0 0 999999 0 -37 1 1 1 71 291 0",
+      "output": "291 291 222 1 1 0 W0:67000000;T0;R0:1:71:291;Dpanel:291:291:291:222;",
+      "executed_instructions": 60,
+      "pc_sequence_sha256": "cbe2d2c3f508206d783216d1330615a4567f407ef135ab388fef63a82afece85",
+      "native_writes": [
+        [
+          164,
+          4,
+          0
+        ],
+        [
+          164,
+          4,
+          291
+        ]
+      ]
+    },
+    {
+      "id": "entry1-choice1-v4095",
+      "header": [
+        1,
+        1,
+        0,
+        0,
+        999999,
+        0,
+        -37
+      ],
+      "reads": [
+        [
+          1,
+          71,
+          4095
+        ]
+      ],
+      "times": [
+        0
+      ],
+      "input": "1 1 0 0 999999 0 -37 1 1 1 71 4095 0",
+      "output": "4095 4095 222 1 1 0 W0:67000000;T0;R0:1:71:4095;Dpanel:4095:4095:4095:222;",
+      "executed_instructions": 60,
+      "pc_sequence_sha256": "cbe2d2c3f508206d783216d1330615a4567f407ef135ab388fef63a82afece85",
+      "native_writes": [
+        [
+          164,
+          4,
+          0
+        ],
+        [
+          164,
+          4,
+          4095
+        ]
+      ]
+    },
+    {
+      "id": "entry1-choice1-v32768",
+      "header": [
+        1,
+        1,
+        0,
+        0,
+        999999,
+        0,
+        -37
+      ],
+      "reads": [
+        [
+          1,
+          71,
+          32768
+        ]
+      ],
+      "times": [
+        0
+      ],
+      "input": "1 1 0 0 999999 0 -37 1 1 1 71 32768 0",
+      "output": "32768 32768 222 1 1 0 W0:67000000;T0;R0:1:71:32768;Dpanel:32768:32768:32768:222;",
+      "executed_instructions": 60,
+      "pc_sequence_sha256": "cbe2d2c3f508206d783216d1330615a4567f407ef135ab388fef63a82afece85",
+      "native_writes": [
+        [
+          164,
+          4,
+          0
+        ],
+        [
+          164,
+          4,
+          32768
+        ]
+      ]
+    },
+    {
+      "id": "entry1-choice1-v65535",
+      "header": [
+        1,
+        1,
+        0,
+        0,
+        999999,
+        0,
+        -37
+      ],
+      "reads": [
+        [
+          1,
+          71,
+          65535
+        ]
+      ],
+      "times": [
+        0
+      ],
+      "input": "1 1 0 0 999999 0 -37 1 1 1 71 65535 0",
+      "output": "65535 65535 222 1 1 0 W0:67000000;T0;R0:1:71:65535;Dpanel:65535:65535:65535:222;",
+      "executed_instructions": 60,
+      "pc_sequence_sha256": "cbe2d2c3f508206d783216d1330615a4567f407ef135ab388fef63a82afece85",
+      "native_writes": [
+        [
+          164,
+          4,
+          0
+        ],
+        [
+          164,
+          4,
+          65535
+        ]
+      ]
+    },
+    {
+      "id": "entry2-choice0-v0",
+      "header": [
+        2,
+        0,
+        0,
+        0,
+        999999,
+        0,
+        -37
+      ],
+      "reads": [
+        [
+          1,
+          71,
+          0
+        ]
+      ],
+      "times": [
+        0
+      ],
+      "input": "2 0 0 0 999999 0 -37 1 1 1 71 0 0",
+      "output": "0 0 222 1 1 0 W0:67000000;T0;R0:1:71:0;Dpanel:0:0:0:222;",
+      "executed_instructions": 59,
+      "pc_sequence_sha256": "5da9f66b621dee33f58353b8f316904e95f424a9fddb698126c48a2566455c63",
+      "native_writes": [
+        [
+          164,
+          4,
+          0
+        ],
+        [
+          164,
+          4,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "entry2-choice0-v1",
+      "header": [
+        2,
+        0,
+        0,
+        0,
+        999999,
+        0,
+        -37
+      ],
+      "reads": [
+        [
+          1,
+          71,
+          1
+        ]
+      ],
+      "times": [
+        0
+      ],
+      "input": "2 0 0 0 999999 0 -37 1 1 1 71 1 0",
+      "output": "1 1 222 1 1 0 W0:67000000;T0;R0:1:71:1;Dpanel:1:1:1:222;",
+      "executed_instructions": 59,
+      "pc_sequence_sha256": "5da9f66b621dee33f58353b8f316904e95f424a9fddb698126c48a2566455c63",
+      "native_writes": [
+        [
+          164,
+          4,
+          0
+        ],
+        [
+          164,
+          4,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "entry2-choice0-v291",
+      "header": [
+        2,
+        0,
+        0,
+        0,
+        999999,
+        0,
+        -37
+      ],
+      "reads": [
+        [
+          1,
+          71,
+          291
+        ]
+      ],
+      "times": [
+        0
+      ],
+      "input": "2 0 0 0 999999 0 -37 1 1 1 71 291 0",
+      "output": "291 291 222 1 1 0 W0:67000000;T0;R0:1:71:291;Dpanel:291:291:291:222;",
+      "executed_instructions": 59,
+      "pc_sequence_sha256": "5da9f66b621dee33f58353b8f316904e95f424a9fddb698126c48a2566455c63",
+      "native_writes": [
+        [
+          164,
+          4,
+          0
+        ],
+        [
+          164,
+          4,
+          291
+        ]
+      ]
+    },
+    {
+      "id": "entry2-choice0-v4095",
+      "header": [
+        2,
+        0,
+        0,
+        0,
+        999999,
+        0,
+        -37
+      ],
+      "reads": [
+        [
+          1,
+          71,
+          4095
+        ]
+      ],
+      "times": [
+        0
+      ],
+      "input": "2 0 0 0 999999 0 -37 1 1 1 71 4095 0",
+      "output": "4095 4095 222 1 1 0 W0:67000000;T0;R0:1:71:4095;Dpanel:4095:4095:4095:222;",
+      "executed_instructions": 59,
+      "pc_sequence_sha256": "5da9f66b621dee33f58353b8f316904e95f424a9fddb698126c48a2566455c63",
+      "native_writes": [
+        [
+          164,
+          4,
+          0
+        ],
+        [
+          164,
+          4,
+          4095
+        ]
+      ]
+    },
+    {
+      "id": "entry2-choice0-v32768",
+      "header": [
+        2,
+        0,
+        0,
+        0,
+        999999,
+        0,
+        -37
+      ],
+      "reads": [
+        [
+          1,
+          71,
+          32768
+        ]
+      ],
+      "times": [
+        0
+      ],
+      "input": "2 0 0 0 999999 0 -37 1 1 1 71 32768 0",
+      "output": "32768 32768 222 1 1 0 W0:67000000;T0;R0:1:71:32768;Dpanel:32768:32768:32768:222;",
+      "executed_instructions": 59,
+      "pc_sequence_sha256": "5da9f66b621dee33f58353b8f316904e95f424a9fddb698126c48a2566455c63",
+      "native_writes": [
+        [
+          164,
+          4,
+          0
+        ],
+        [
+          164,
+          4,
+          32768
+        ]
+      ]
+    },
+    {
+      "id": "entry2-choice0-v65535",
+      "header": [
+        2,
+        0,
+        0,
+        0,
+        999999,
+        0,
+        -37
+      ],
+      "reads": [
+        [
+          1,
+          71,
+          65535
+        ]
+      ],
+      "times": [
+        0
+      ],
+      "input": "2 0 0 0 999999 0 -37 1 1 1 71 65535 0",
+      "output": "65535 65535 222 1 1 0 W0:67000000;T0;R0:1:71:65535;Dpanel:65535:65535:65535:222;",
+      "executed_instructions": 59,
+      "pc_sequence_sha256": "5da9f66b621dee33f58353b8f316904e95f424a9fddb698126c48a2566455c63",
+      "native_writes": [
+        [
+          164,
+          4,
+          0
+        ],
+        [
+          164,
+          4,
+          65535
+        ]
+      ]
+    },
+    {
+      "id": "entry2-choice1-v0",
+      "header": [
+        2,
+        1,
+        0,
+        0,
+        999999,
+        0,
+        -37
+      ],
+      "reads": [
+        [
+          1,
+          71,
+          0
+        ]
+      ],
+      "times": [
+        0
+      ],
+      "input": "2 1 0 0 999999 0 -37 1 1 1 71 0 0",
+      "output": "0 111 0 1 1 0 W1:67000000;T0;R1:1:71:0;Dlcd:0:0:111:0;",
+      "executed_instructions": 59,
+      "pc_sequence_sha256": "cf21b1e92391cf2ef6a5fd1b91949c1ba71ba196aac66cceafe1ba1bde33a874",
+      "native_writes": [
+        [
+          196,
+          4,
+          0
+        ],
+        [
+          196,
+          4,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "entry2-choice1-v1",
+      "header": [
+        2,
+        1,
+        0,
+        0,
+        999999,
+        0,
+        -37
+      ],
+      "reads": [
+        [
+          1,
+          71,
+          1
+        ]
+      ],
+      "times": [
+        0
+      ],
+      "input": "2 1 0 0 999999 0 -37 1 1 1 71 1 0",
+      "output": "1 111 1 1 1 0 W1:67000000;T0;R1:1:71:1;Dlcd:1:1:111:1;",
+      "executed_instructions": 59,
+      "pc_sequence_sha256": "cf21b1e92391cf2ef6a5fd1b91949c1ba71ba196aac66cceafe1ba1bde33a874",
+      "native_writes": [
+        [
+          196,
+          4,
+          0
+        ],
+        [
+          196,
+          4,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "entry2-choice1-v291",
+      "header": [
+        2,
+        1,
+        0,
+        0,
+        999999,
+        0,
+        -37
+      ],
+      "reads": [
+        [
+          1,
+          71,
+          291
+        ]
+      ],
+      "times": [
+        0
+      ],
+      "input": "2 1 0 0 999999 0 -37 1 1 1 71 291 0",
+      "output": "291 111 291 1 1 0 W1:67000000;T0;R1:1:71:291;Dlcd:291:291:111:291;",
+      "executed_instructions": 59,
+      "pc_sequence_sha256": "cf21b1e92391cf2ef6a5fd1b91949c1ba71ba196aac66cceafe1ba1bde33a874",
+      "native_writes": [
+        [
+          196,
+          4,
+          0
+        ],
+        [
+          196,
+          4,
+          291
+        ]
+      ]
+    },
+    {
+      "id": "entry2-choice1-v4095",
+      "header": [
+        2,
+        1,
+        0,
+        0,
+        999999,
+        0,
+        -37
+      ],
+      "reads": [
+        [
+          1,
+          71,
+          4095
+        ]
+      ],
+      "times": [
+        0
+      ],
+      "input": "2 1 0 0 999999 0 -37 1 1 1 71 4095 0",
+      "output": "4095 111 4095 1 1 0 W1:67000000;T0;R1:1:71:4095;Dlcd:4095:4095:111:4095;",
+      "executed_instructions": 59,
+      "pc_sequence_sha256": "cf21b1e92391cf2ef6a5fd1b91949c1ba71ba196aac66cceafe1ba1bde33a874",
+      "native_writes": [
+        [
+          196,
+          4,
+          0
+        ],
+        [
+          196,
+          4,
+          4095
+        ]
+      ]
+    },
+    {
+      "id": "entry2-choice1-v32768",
+      "header": [
+        2,
+        1,
+        0,
+        0,
+        999999,
+        0,
+        -37
+      ],
+      "reads": [
+        [
+          1,
+          71,
+          32768
+        ]
+      ],
+      "times": [
+        0
+      ],
+      "input": "2 1 0 0 999999 0 -37 1 1 1 71 32768 0",
+      "output": "32768 111 32768 1 1 0 W1:67000000;T0;R1:1:71:32768;Dlcd:32768:32768:111:32768;",
+      "executed_instructions": 59,
+      "pc_sequence_sha256": "cf21b1e92391cf2ef6a5fd1b91949c1ba71ba196aac66cceafe1ba1bde33a874",
+      "native_writes": [
+        [
+          196,
+          4,
+          0
+        ],
+        [
+          196,
+          4,
+          32768
+        ]
+      ]
+    },
+    {
+      "id": "entry2-choice1-v65535",
+      "header": [
+        2,
+        1,
+        0,
+        0,
+        999999,
+        0,
+        -37
+      ],
+      "reads": [
+        [
+          1,
+          71,
+          65535
+        ]
+      ],
+      "times": [
+        0
+      ],
+      "input": "2 1 0 0 999999 0 -37 1 1 1 71 65535 0",
+      "output": "65535 111 65535 1 1 0 W1:67000000;T0;R1:1:71:65535;Dlcd:65535:65535:111:65535;",
+      "executed_instructions": 59,
+      "pc_sequence_sha256": "cf21b1e92391cf2ef6a5fd1b91949c1ba71ba196aac66cceafe1ba1bde33a874",
+      "native_writes": [
+        [
+          196,
+          4,
+          0
+        ],
+        [
+          196,
+          4,
+          65535
+        ]
+      ]
+    },
+    {
+      "id": "entry3-choice0-v0",
+      "header": [
+        3,
+        0,
+        0,
+        0,
+        999999,
+        0,
+        -37
+      ],
+      "reads": [
+        [
+          1,
+          71,
+          0
+        ]
+      ],
+      "times": [
+        0
+      ],
+      "input": "3 0 0 0 999999 0 -37 1 1 1 71 0 0",
+      "output": "0 0 222 1 1 0 Dbegin;W0:67000000;T0;R0:1:71:0;Dpanel:0:0:0:222;Dreturned:0;Dend:FAILED;",
+      "executed_instructions": 80,
+      "pc_sequence_sha256": "eafe14375eb522c47e87d707fc8377e385bfe64066b65c28c148ea3063a4a5ce",
+      "native_writes": [
+        [
+          164,
+          4,
+          0
+        ],
+        [
+          164,
+          4,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "entry3-choice0-v1",
+      "header": [
+        3,
+        0,
+        0,
+        0,
+        999999,
+        0,
+        -37
+      ],
+      "reads": [
+        [
+          1,
+          71,
+          1
+        ]
+      ],
+      "times": [
+        0
+      ],
+      "input": "3 0 0 0 999999 0 -37 1 1 1 71 1 0",
+      "output": "0 1 222 1 1 0 Dbegin;W0:67000000;T0;R0:1:71:1;Dpanel:1:1:1:222;Dreturned:1;Dend:PASSED;",
+      "executed_instructions": 80,
+      "pc_sequence_sha256": "eafe14375eb522c47e87d707fc8377e385bfe64066b65c28c148ea3063a4a5ce",
+      "native_writes": [
+        [
+          164,
+          4,
+          0
+        ],
+        [
+          164,
+          4,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "entry3-choice0-v291",
+      "header": [
+        3,
+        0,
+        0,
+        0,
+        999999,
+        0,
+        -37
+      ],
+      "reads": [
+        [
+          1,
+          71,
+          291
+        ]
+      ],
+      "times": [
+        0
+      ],
+      "input": "3 0 0 0 999999 0 -37 1 1 1 71 291 0",
+      "output": "0 291 222 1 1 0 Dbegin;W0:67000000;T0;R0:1:71:291;Dpanel:291:291:291:222;Dreturned:291;Dend:PASSED;",
+      "executed_instructions": 80,
+      "pc_sequence_sha256": "eafe14375eb522c47e87d707fc8377e385bfe64066b65c28c148ea3063a4a5ce",
+      "native_writes": [
+        [
+          164,
+          4,
+          0
+        ],
+        [
+          164,
+          4,
+          291
+        ]
+      ]
+    },
+    {
+      "id": "entry3-choice0-v4095",
+      "header": [
+        3,
+        0,
+        0,
+        0,
+        999999,
+        0,
+        -37
+      ],
+      "reads": [
+        [
+          1,
+          71,
+          4095
+        ]
+      ],
+      "times": [
+        0
+      ],
+      "input": "3 0 0 0 999999 0 -37 1 1 1 71 4095 0",
+      "output": "0 4095 222 1 1 0 Dbegin;W0:67000000;T0;R0:1:71:4095;Dpanel:4095:4095:4095:222;Dreturned:4095;Dend:PASSED;",
+      "executed_instructions": 80,
+      "pc_sequence_sha256": "eafe14375eb522c47e87d707fc8377e385bfe64066b65c28c148ea3063a4a5ce",
+      "native_writes": [
+        [
+          164,
+          4,
+          0
+        ],
+        [
+          164,
+          4,
+          4095
+        ]
+      ]
+    },
+    {
+      "id": "entry3-choice0-v32768",
+      "header": [
+        3,
+        0,
+        0,
+        0,
+        999999,
+        0,
+        -37
+      ],
+      "reads": [
+        [
+          1,
+          71,
+          32768
+        ]
+      ],
+      "times": [
+        0
+      ],
+      "input": "3 0 0 0 999999 0 -37 1 1 1 71 32768 0",
+      "output": "0 32768 222 1 1 0 Dbegin;W0:67000000;T0;R0:1:71:32768;Dpanel:32768:32768:32768:222;Dreturned:32768;Dend:PASSED;",
+      "executed_instructions": 80,
+      "pc_sequence_sha256": "eafe14375eb522c47e87d707fc8377e385bfe64066b65c28c148ea3063a4a5ce",
+      "native_writes": [
+        [
+          164,
+          4,
+          0
+        ],
+        [
+          164,
+          4,
+          32768
+        ]
+      ]
+    },
+    {
+      "id": "entry3-choice0-v65535",
+      "header": [
+        3,
+        0,
+        0,
+        0,
+        999999,
+        0,
+        -37
+      ],
+      "reads": [
+        [
+          1,
+          71,
+          65535
+        ]
+      ],
+      "times": [
+        0
+      ],
+      "input": "3 0 0 0 999999 0 -37 1 1 1 71 65535 0",
+      "output": "0 65535 222 1 1 0 Dbegin;W0:67000000;T0;R0:1:71:65535;Dpanel:65535:65535:65535:222;Dreturned:65535;Dend:PASSED;",
+      "executed_instructions": 80,
+      "pc_sequence_sha256": "eafe14375eb522c47e87d707fc8377e385bfe64066b65c28c148ea3063a4a5ce",
+      "native_writes": [
+        [
+          164,
+          4,
+          0
+        ],
+        [
+          164,
+          4,
+          65535
+        ]
+      ]
+    },
+    {
+      "id": "entry3-choice1-v0",
+      "header": [
+        3,
+        1,
+        0,
+        0,
+        999999,
+        0,
+        -37
+      ],
+      "reads": [
+        [
+          1,
+          71,
+          0
+        ]
+      ],
+      "times": [
+        0
+      ],
+      "input": "3 1 0 0 999999 0 -37 1 1 1 71 0 0",
+      "output": "0 0 222 1 1 0 Dbegin;W0:67000000;T0;R0:1:71:0;Dpanel:0:0:0:222;Dreturned:0;Dend:FAILED;",
+      "executed_instructions": 80,
+      "pc_sequence_sha256": "eafe14375eb522c47e87d707fc8377e385bfe64066b65c28c148ea3063a4a5ce",
+      "native_writes": [
+        [
+          164,
+          4,
+          0
+        ],
+        [
+          164,
+          4,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "entry3-choice1-v1",
+      "header": [
+        3,
+        1,
+        0,
+        0,
+        999999,
+        0,
+        -37
+      ],
+      "reads": [
+        [
+          1,
+          71,
+          1
+        ]
+      ],
+      "times": [
+        0
+      ],
+      "input": "3 1 0 0 999999 0 -37 1 1 1 71 1 0",
+      "output": "0 1 222 1 1 0 Dbegin;W0:67000000;T0;R0:1:71:1;Dpanel:1:1:1:222;Dreturned:1;Dend:PASSED;",
+      "executed_instructions": 80,
+      "pc_sequence_sha256": "eafe14375eb522c47e87d707fc8377e385bfe64066b65c28c148ea3063a4a5ce",
+      "native_writes": [
+        [
+          164,
+          4,
+          0
+        ],
+        [
+          164,
+          4,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "entry3-choice1-v291",
+      "header": [
+        3,
+        1,
+        0,
+        0,
+        999999,
+        0,
+        -37
+      ],
+      "reads": [
+        [
+          1,
+          71,
+          291
+        ]
+      ],
+      "times": [
+        0
+      ],
+      "input": "3 1 0 0 999999 0 -37 1 1 1 71 291 0",
+      "output": "0 291 222 1 1 0 Dbegin;W0:67000000;T0;R0:1:71:291;Dpanel:291:291:291:222;Dreturned:291;Dend:PASSED;",
+      "executed_instructions": 80,
+      "pc_sequence_sha256": "eafe14375eb522c47e87d707fc8377e385bfe64066b65c28c148ea3063a4a5ce",
+      "native_writes": [
+        [
+          164,
+          4,
+          0
+        ],
+        [
+          164,
+          4,
+          291
+        ]
+      ]
+    },
+    {
+      "id": "entry3-choice1-v4095",
+      "header": [
+        3,
+        1,
+        0,
+        0,
+        999999,
+        0,
+        -37
+      ],
+      "reads": [
+        [
+          1,
+          71,
+          4095
+        ]
+      ],
+      "times": [
+        0
+      ],
+      "input": "3 1 0 0 999999 0 -37 1 1 1 71 4095 0",
+      "output": "0 4095 222 1 1 0 Dbegin;W0:67000000;T0;R0:1:71:4095;Dpanel:4095:4095:4095:222;Dreturned:4095;Dend:PASSED;",
+      "executed_instructions": 80,
+      "pc_sequence_sha256": "eafe14375eb522c47e87d707fc8377e385bfe64066b65c28c148ea3063a4a5ce",
+      "native_writes": [
+        [
+          164,
+          4,
+          0
+        ],
+        [
+          164,
+          4,
+          4095
+        ]
+      ]
+    },
+    {
+      "id": "entry3-choice1-v32768",
+      "header": [
+        3,
+        1,
+        0,
+        0,
+        999999,
+        0,
+        -37
+      ],
+      "reads": [
+        [
+          1,
+          71,
+          32768
+        ]
+      ],
+      "times": [
+        0
+      ],
+      "input": "3 1 0 0 999999 0 -37 1 1 1 71 32768 0",
+      "output": "0 32768 222 1 1 0 Dbegin;W0:67000000;T0;R0:1:71:32768;Dpanel:32768:32768:32768:222;Dreturned:32768;Dend:PASSED;",
+      "executed_instructions": 80,
+      "pc_sequence_sha256": "eafe14375eb522c47e87d707fc8377e385bfe64066b65c28c148ea3063a4a5ce",
+      "native_writes": [
+        [
+          164,
+          4,
+          0
+        ],
+        [
+          164,
+          4,
+          32768
+        ]
+      ]
+    },
+    {
+      "id": "entry3-choice1-v65535",
+      "header": [
+        3,
+        1,
+        0,
+        0,
+        999999,
+        0,
+        -37
+      ],
+      "reads": [
+        [
+          1,
+          71,
+          65535
+        ]
+      ],
+      "times": [
+        0
+      ],
+      "input": "3 1 0 0 999999 0 -37 1 1 1 71 65535 0",
+      "output": "0 65535 222 1 1 0 Dbegin;W0:67000000;T0;R0:1:71:65535;Dpanel:65535:65535:65535:222;Dreturned:65535;Dend:PASSED;",
+      "executed_instructions": 80,
+      "pc_sequence_sha256": "eafe14375eb522c47e87d707fc8377e385bfe64066b65c28c148ea3063a4a5ce",
+      "native_writes": [
+        [
+          164,
+          4,
+          0
+        ],
+        [
+          164,
+          4,
+          65535
+        ]
+      ]
+    },
+    {
+      "id": "nonzero-0--2147483648",
+      "header": [
+        0,
+        0,
+        0,
+        0,
+        999999,
+        0,
+        -37
+      ],
+      "reads": [
+        [
+          -2147483648,
+          71,
+          17185
+        ]
+      ],
+      "times": [
+        0
+      ],
+      "input": "0 0 0 0 999999 0 -37 1 1 -2147483648 71 17185 0",
+      "output": "17185 17185 222 1 1 0 W0:67000000;T0;R0:-2147483648:71:17185;Dpanel:17185:17185:17185:222;",
+      "executed_instructions": 54,
+      "pc_sequence_sha256": "a5bf04ab6d37d2b6d14457a5c0f4eaf0dacb15dd6435cb226d041a37122e809f",
+      "native_writes": [
+        [
+          164,
+          4,
+          0
+        ],
+        [
+          164,
+          4,
+          17185
+        ]
+      ]
+    },
+    {
+      "id": "nonzero-0--1",
+      "header": [
+        0,
+        0,
+        0,
+        0,
+        999999,
+        0,
+        -37
+      ],
+      "reads": [
+        [
+          -1,
+          71,
+          17185
+        ]
+      ],
+      "times": [
+        0
+      ],
+      "input": "0 0 0 0 999999 0 -37 1 1 -1 71 17185 0",
+      "output": "17185 17185 222 1 1 0 W0:67000000;T0;R0:-1:71:17185;Dpanel:17185:17185:17185:222;",
+      "executed_instructions": 54,
+      "pc_sequence_sha256": "a5bf04ab6d37d2b6d14457a5c0f4eaf0dacb15dd6435cb226d041a37122e809f",
+      "native_writes": [
+        [
+          164,
+          4,
+          0
+        ],
+        [
+          164,
+          4,
+          17185
+        ]
+      ]
+    },
+    {
+      "id": "nonzero-0-2",
+      "header": [
+        0,
+        0,
+        0,
+        0,
+        999999,
+        0,
+        -37
+      ],
+      "reads": [
+        [
+          2,
+          71,
+          17185
+        ]
+      ],
+      "times": [
+        0
+      ],
+      "input": "0 0 0 0 999999 0 -37 1 1 2 71 17185 0",
+      "output": "17185 17185 222 1 1 0 W0:67000000;T0;R0:2:71:17185;Dpanel:17185:17185:17185:222;",
+      "executed_instructions": 54,
+      "pc_sequence_sha256": "a5bf04ab6d37d2b6d14457a5c0f4eaf0dacb15dd6435cb226d041a37122e809f",
+      "native_writes": [
+        [
+          164,
+          4,
+          0
+        ],
+        [
+          164,
+          4,
+          17185
+        ]
+      ]
+    },
+    {
+      "id": "nonzero-0-2147483647",
+      "header": [
+        0,
+        0,
+        0,
+        0,
+        999999,
+        0,
+        -37
+      ],
+      "reads": [
+        [
+          2147483647,
+          71,
+          17185
+        ]
+      ],
+      "times": [
+        0
+      ],
+      "input": "0 0 0 0 999999 0 -37 1 1 2147483647 71 17185 0",
+      "output": "17185 17185 222 1 1 0 W0:67000000;T0;R0:2147483647:71:17185;Dpanel:17185:17185:17185:222;",
+      "executed_instructions": 54,
+      "pc_sequence_sha256": "a5bf04ab6d37d2b6d14457a5c0f4eaf0dacb15dd6435cb226d041a37122e809f",
+      "native_writes": [
+        [
+          164,
+          4,
+          0
+        ],
+        [
+          164,
+          4,
+          17185
+        ]
+      ]
+    },
+    {
+      "id": "wrong-type-0-0",
+      "header": [
+        0,
+        0,
+        0,
+        0,
+        999999,
+        0,
+        -37
+      ],
+      "reads": [
+        [
+          1,
+          0,
+          123
+        ],
+        [
+          1,
+          71,
+          321
+        ]
+      ],
+      "times": [
+        0,
+        1000000000
+      ],
+      "input": "0 0 0 0 999999 0 -37 2 2 1 0 123 1 71 321 0 1000000000",
+      "output": "321 321 222 2 2 0 W0:67000000;T0;R0:1:0:123;T1000000000;S10;R0:1:71:321;Dpanel:321:321:321:222;",
+      "executed_instructions": 77,
+      "pc_sequence_sha256": "f7de3ecb9ad0c60abecef5522fc5549c85412797db4302dc4edfa13a01147da9",
+      "native_writes": [
+        [
+          164,
+          4,
+          0
+        ],
+        [
+          164,
+          4,
+          321
+        ]
+      ]
+    },
+    {
+      "id": "wrong-type-0-327",
+      "header": [
+        0,
+        0,
+        0,
+        0,
+        999999,
+        0,
+        -37
+      ],
+      "reads": [
+        [
+          1,
+          327,
+          123
+        ],
+        [
+          1,
+          71,
+          321
+        ]
+      ],
+      "times": [
+        0,
+        1000000000
+      ],
+      "input": "0 0 0 0 999999 0 -37 2 2 1 327 123 1 71 321 0 1000000000",
+      "output": "321 321 222 2 2 0 W0:67000000;T0;R0:1:327:123;T1000000000;S10;R0:1:71:321;Dpanel:321:321:321:222;",
+      "executed_instructions": 77,
+      "pc_sequence_sha256": "f7de3ecb9ad0c60abecef5522fc5549c85412797db4302dc4edfa13a01147da9",
+      "native_writes": [
+        [
+          164,
+          4,
+          0
+        ],
+        [
+          164,
+          4,
+          321
+        ]
+      ]
+    },
+    {
+      "id": "wrong-type-0-18176",
+      "header": [
+        0,
+        0,
+        0,
+        0,
+        999999,
+        0,
+        -37
+      ],
+      "reads": [
+        [
+          1,
+          18176,
+          123
+        ],
+        [
+          1,
+          71,
+          321
+        ]
+      ],
+      "times": [
+        0,
+        1000000000
+      ],
+      "input": "0 0 0 0 999999 0 -37 2 2 1 18176 123 1 71 321 0 1000000000",
+      "output": "321 321 222 2 2 0 W0:67000000;T0;R0:1:18176:123;T1000000000;S10;R0:1:71:321;Dpanel:321:321:321:222;",
+      "executed_instructions": 77,
+      "pc_sequence_sha256": "f7de3ecb9ad0c60abecef5522fc5549c85412797db4302dc4edfa13a01147da9",
+      "native_writes": [
+        [
+          164,
+          4,
+          0
+        ],
+        [
+          164,
+          4,
+          321
+        ]
+      ]
+    },
+    {
+      "id": "wrong-type-0-65535",
+      "header": [
+        0,
+        0,
+        0,
+        0,
+        999999,
+        0,
+        -37
+      ],
+      "reads": [
+        [
+          1,
+          65535,
+          123
+        ],
+        [
+          1,
+          71,
+          321
+        ]
+      ],
+      "times": [
+        0,
+        1000000000
+      ],
+      "input": "0 0 0 0 999999 0 -37 2 2 1 65535 123 1 71 321 0 1000000000",
+      "output": "321 321 222 2 2 0 W0:67000000;T0;R0:1:65535:123;T1000000000;S10;R0:1:71:321;Dpanel:321:321:321:222;",
+      "executed_instructions": 77,
+      "pc_sequence_sha256": "f7de3ecb9ad0c60abecef5522fc5549c85412797db4302dc4edfa13a01147da9",
+      "native_writes": [
+        [
+          164,
+          4,
+          0
+        ],
+        [
+          164,
+          4,
+          321
+        ]
+      ]
+    },
+    {
+      "id": "zero-read-0",
+      "header": [
+        0,
+        0,
+        0,
+        0,
+        999999,
+        0,
+        -37
+      ],
+      "reads": [
+        [
+          0,
+          71,
+          666
+        ],
+        [
+          1,
+          71,
+          777
+        ]
+      ],
+      "times": [
+        0,
+        1000000000
+      ],
+      "input": "0 0 0 0 999999 0 -37 2 2 0 71 666 1 71 777 0 1000000000",
+      "output": "777 777 222 2 2 0 W0:67000000;T0;R0:0:71:666;T1000000000;S10;R0:1:71:777;Dpanel:777:777:777:222;",
+      "executed_instructions": 74,
+      "pc_sequence_sha256": "151b30b457f69336f10222732c9dc11fd15a0426738e71eb3d2264b8987c34f7",
+      "native_writes": [
+        [
+          164,
+          4,
+          0
+        ],
+        [
+          164,
+          4,
+          777
+        ]
+      ]
+    },
+    {
+      "id": "boundary-retry-0-999999999",
+      "header": [
+        0,
+        0,
+        0,
+        0,
+        999999,
+        0,
+        -37
+      ],
+      "reads": [
+        [
+          0,
+          71,
+          123
+        ],
+        [
+          1,
+          71,
+          321
+        ]
+      ],
+      "times": [
+        0,
+        999999999
+      ],
+      "input": "0 0 0 0 999999 0 -37 2 2 0 71 123 1 71 321 0 999999999",
+      "output": "321 321 222 2 2 0 W0:67000000;T0;R0:0:71:123;T999999999;S10;R0:1:71:321;Dpanel:321:321:321:222;",
+      "executed_instructions": 74,
+      "pc_sequence_sha256": "151b30b457f69336f10222732c9dc11fd15a0426738e71eb3d2264b8987c34f7",
+      "native_writes": [
+        [
+          164,
+          4,
+          0
+        ],
+        [
+          164,
+          4,
+          321
+        ]
+      ]
+    },
+    {
+      "id": "boundary-retry-0-1000000000",
+      "header": [
+        0,
+        0,
+        0,
+        0,
+        999999,
+        0,
+        -37
+      ],
+      "reads": [
+        [
+          0,
+          71,
+          123
+        ],
+        [
+          1,
+          71,
+          321
+        ]
+      ],
+      "times": [
+        0,
+        1000000000
+      ],
+      "input": "0 0 0 0 999999 0 -37 2 2 0 71 123 1 71 321 0 1000000000",
+      "output": "321 321 222 2 2 0 W0:67000000;T0;R0:0:71:123;T1000000000;S10;R0:1:71:321;Dpanel:321:321:321:222;",
+      "executed_instructions": 74,
+      "pc_sequence_sha256": "151b30b457f69336f10222732c9dc11fd15a0426738e71eb3d2264b8987c34f7",
+      "native_writes": [
+        [
+          164,
+          4,
+          0
+        ],
+        [
+          164,
+          4,
+          321
+        ]
+      ]
+    },
+    {
+      "id": "boundary-retry-0-1000000001",
+      "header": [
+        0,
+        0,
+        0,
+        0,
+        999999,
+        0,
+        -37
+      ],
+      "reads": [
+        [
+          0,
+          71,
+          123
+        ],
+        [
+          1,
+          71,
+          321
+        ]
+      ],
+      "times": [
+        0,
+        1000000001
+      ],
+      "input": "0 0 0 0 999999 0 -37 2 2 0 71 123 1 71 321 0 1000000001",
+      "output": "321 321 222 2 2 0 W0:67000000;T0;R0:0:71:123;T1000000001;S10;R0:1:71:321;Dpanel:321:321:321:222;",
+      "executed_instructions": 74,
+      "pc_sequence_sha256": "151b30b457f69336f10222732c9dc11fd15a0426738e71eb3d2264b8987c34f7",
+      "native_writes": [
+        [
+          164,
+          4,
+          0
+        ],
+        [
+          164,
+          4,
+          321
+        ]
+      ]
+    },
+    {
+      "id": "boundary-retry-0-1000999999",
+      "header": [
+        0,
+        0,
+        0,
+        0,
+        999999,
+        0,
+        -37
+      ],
+      "reads": [
+        [
+          0,
+          71,
+          123
+        ],
+        [
+          1,
+          71,
+          321
+        ]
+      ],
+      "times": [
+        0,
+        1000999999
+      ],
+      "input": "0 0 0 0 999999 0 -37 2 2 0 71 123 1 71 321 0 1000999999",
+      "output": "321 321 222 2 2 0 W0:67000000;T0;R0:0:71:123;T1000999999;S10;R0:1:71:321;Dpanel:321:321:321:222;",
+      "executed_instructions": 74,
+      "pc_sequence_sha256": "151b30b457f69336f10222732c9dc11fd15a0426738e71eb3d2264b8987c34f7",
+      "native_writes": [
+        [
+          164,
+          4,
+          0
+        ],
+        [
+          164,
+          4,
+          321
+        ]
+      ]
+    },
+    {
+      "id": "expired-0",
+      "header": [
+        0,
+        0,
+        0,
+        0,
+        999999,
+        0,
+        -37
+      ],
+      "reads": [
+        [
+          0,
+          71,
+          123
+        ]
+      ],
+      "times": [
+        0,
+        1001000000
+      ],
+      "input": "0 0 0 0 999999 0 -37 1 2 0 71 123 0 1001000000",
+      "output": "0 0 222 1 2 0 W0:67000000;T0;R0:0:71:123;T1001000000;Dfail;",
+      "executed_instructions": 53,
+      "pc_sequence_sha256": "a7fb6702fb4fbe6246dac721c3ef07e51ce826683cc2265ae8acdad42cbbe6bd",
+      "native_writes": [
+        [
+          164,
+          4,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "success-no-expiry-check-0",
+      "header": [
+        0,
+        0,
+        0,
+        0,
+        999999,
+        0,
+        -37
+      ],
+      "reads": [
+        [
+          0,
+          71,
+          123
+        ],
+        [
+          1,
+          71,
+          321
+        ]
+      ],
+      "times": [
+        0,
+        1000000000
+      ],
+      "input": "0 0 0 0 999999 0 -37 2 2 0 71 123 1 71 321 0 1000000000",
+      "output": "321 321 222 2 2 0 W0:67000000;T0;R0:0:71:123;T1000000000;S10;R0:1:71:321;Dpanel:321:321:321:222;",
+      "executed_instructions": 74,
+      "pc_sequence_sha256": "151b30b457f69336f10222732c9dc11fd15a0426738e71eb3d2264b8987c34f7",
+      "native_writes": [
+        [
+          164,
+          4,
+          0
+        ],
+        [
+          164,
+          4,
+          321
+        ]
+      ]
+    },
+    {
+      "id": "clock-0--1--1000001",
+      "header": [
+        0,
+        0,
+        0,
+        0,
+        999999,
+        0,
+        -37
+      ],
+      "reads": [
+        [
+          0,
+          0,
+          123
+        ],
+        [
+          1,
+          71,
+          321
+        ]
+      ],
+      "times": [
+        -1,
+        -1000001
+      ],
+      "input": "0 0 0 0 999999 0 -37 2 2 0 0 123 1 71 321 -1 -1000001",
+      "output": "321 321 222 2 2 0 W0:67000000;T-1;R0:0:0:123;T-1000001;S10;R0:1:71:321;Dpanel:321:321:321:222;",
+      "executed_instructions": 72,
+      "pc_sequence_sha256": "26f2461aad8565154a4b9e8724a57781d301c8d60b9c75a80a7894a908d6af49",
+      "native_writes": [
+        [
+          164,
+          4,
+          0
+        ],
+        [
+          164,
+          4,
+          321
+        ]
+      ]
+    },
+    {
+      "id": "clock-0--9223372036854775808--9223372035854775808",
+      "header": [
+        0,
+        0,
+        0,
+        0,
+        999999,
+        0,
+        -37
+      ],
+      "reads": [
+        [
+          0,
+          0,
+          123
+        ],
+        [
+          1,
+          71,
+          321
+        ]
+      ],
+      "times": [
+        -9223372036854775808,
+        -9223372035854775808
+      ],
+      "input": "0 0 0 0 999999 0 -37 2 2 0 0 123 1 71 321 -9223372036854775808 -9223372035854775808",
+      "output": "321 321 222 2 2 0 W0:67000000;T-9223372036854775808;R0:0:0:123;T-9223372035854775808;S10;R0:1:71:321;Dpanel:321:321:321:222;",
+      "executed_instructions": 74,
+      "pc_sequence_sha256": "151b30b457f69336f10222732c9dc11fd15a0426738e71eb3d2264b8987c34f7",
+      "native_writes": [
+        [
+          164,
+          4,
+          0
+        ],
+        [
+          164,
+          4,
+          321
+        ]
+      ]
+    },
+    {
+      "id": "clock-0-9223372036854775807--9223372036854775808",
+      "header": [
+        0,
+        0,
+        0,
+        0,
+        999999,
+        0,
+        -37
+      ],
+      "reads": [
+        [
+          0,
+          0,
+          123
+        ],
+        [
+          1,
+          71,
+          321
+        ]
+      ],
+      "times": [
+        9223372036854775807,
+        -9223372036854775808
+      ],
+      "input": "0 0 0 0 999999 0 -37 2 2 0 0 123 1 71 321 9223372036854775807 -9223372036854775808",
+      "output": "321 321 222 2 2 0 W0:67000000;T9223372036854775807;R0:0:0:123;T-9223372036854775808;S10;R0:1:71:321;Dpanel:321:321:321:222;",
+      "executed_instructions": 72,
+      "pc_sequence_sha256": "26f2461aad8565154a4b9e8724a57781d301c8d60b9c75a80a7894a908d6af49",
+      "native_writes": [
+        [
+          164,
+          4,
+          0
+        ],
+        [
+          164,
+          4,
+          321
+        ]
+      ]
+    },
+    {
+      "id": "clock-0-4294967295999999-4294968296000000",
+      "header": [
+        0,
+        0,
+        0,
+        0,
+        999999,
+        0,
+        -37
+      ],
+      "reads": [
+        [
+          0,
+          0,
+          123
+        ],
+        [
+          1,
+          71,
+          321
+        ]
+      ],
+      "times": [
+        4294967295999999,
+        4294968296000000
+      ],
+      "input": "0 0 0 0 999999 0 -37 2 2 0 0 123 1 71 321 4294967295999999 4294968296000000",
+      "output": "0 0 222 1 2 0 W0:67000000;T4294967295999999;R0:0:0:123;T4294968296000000;Dfail;",
+      "executed_instructions": 53,
+      "pc_sequence_sha256": "a7fb6702fb4fbe6246dac721c3ef07e51ce826683cc2265ae8acdad42cbbe6bd",
+      "native_writes": [
+        [
+          164,
+          4,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "clock-0--4294967296000000--4294966295000000",
+      "header": [
+        0,
+        0,
+        0,
+        0,
+        999999,
+        0,
+        -37
+      ],
+      "reads": [
+        [
+          0,
+          0,
+          123
+        ],
+        [
+          1,
+          71,
+          321
+        ]
+      ],
+      "times": [
+        -4294967296000000,
+        -4294966295000000
+      ],
+      "input": "0 0 0 0 999999 0 -37 2 2 0 0 123 1 71 321 -4294967296000000 -4294966295000000",
+      "output": "0 0 222 1 2 0 W0:67000000;T-4294967296000000;R0:0:0:123;T-4294966295000000;Dfail;",
+      "executed_instructions": 53,
+      "pc_sequence_sha256": "a7fb6702fb4fbe6246dac721c3ef07e51ce826683cc2265ae8acdad42cbbe6bd",
+      "native_writes": [
+        [
+          164,
+          4,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "retain-port-0-1-0",
+      "header": [
+        0,
+        0,
+        1,
+        0,
+        999999,
+        0,
+        -37
+      ],
+      "reads": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          71,
+          456
+        ]
+      ],
+      "times": [
+        0,
+        0
+      ],
+      "input": "0 0 1 0 999999 0 -37 2 2 0 0 0 1 71 456 0 0",
+      "output": "456 456 -92 2 2 0 W0:67000000;T0;R0:0:0:0;T0;S10;R0:1:71:456;Dpanel:456:456:456:-92;",
+      "executed_instructions": 74,
+      "pc_sequence_sha256": "151b30b457f69336f10222732c9dc11fd15a0426738e71eb3d2264b8987c34f7",
+      "native_writes": [
+        [
+          164,
+          4,
+          0
+        ],
+        [
+          164,
+          4,
+          456
+        ]
+      ]
+    },
+    {
+      "id": "retain-port-0-0-1",
+      "header": [
+        0,
+        0,
+        0,
+        1,
+        999999,
+        0,
+        -37
+      ],
+      "reads": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          71,
+          456
+        ]
+      ],
+      "times": [
+        0,
+        0
+      ],
+      "input": "0 0 0 1 999999 0 -37 2 2 0 0 0 1 71 456 0 0",
+      "output": "456 456 -92 2 2 0 W0:67000000;T0;R0:0:0:0;T0;S10;R0:1:71:456;Dpanel:456:456:456:-92;",
+      "executed_instructions": 74,
+      "pc_sequence_sha256": "151b30b457f69336f10222732c9dc11fd15a0426738e71eb3d2264b8987c34f7",
+      "native_writes": [
+        [
+          164,
+          4,
+          0
+        ],
+        [
+          164,
+          4,
+          456
+        ]
+      ]
+    },
+    {
+      "id": "retain-port-0-1-1",
+      "header": [
+        0,
+        0,
+        1,
+        1,
+        999999,
+        0,
+        -37
+      ],
+      "reads": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          71,
+          456
+        ]
+      ],
+      "times": [
+        0,
+        0
+      ],
+      "input": "0 0 1 1 999999 0 -37 2 2 0 0 0 1 71 456 0 0",
+      "output": "456 456 -92 2 2 0 W0:67000000;T0;R0:0:0:0;T0;S10;R0:1:71:456;Dpanel:456:456:456:-92;",
+      "executed_instructions": 74,
+      "pc_sequence_sha256": "151b30b457f69336f10222732c9dc11fd15a0426738e71eb3d2264b8987c34f7",
+      "native_writes": [
+        [
+          164,
+          4,
+          0
+        ],
+        [
+          164,
+          4,
+          456
+        ]
+      ]
+    },
+    {
+      "id": "mutation-timeout-0",
+      "header": [
+        0,
+        0,
+        1,
+        1,
+        999999,
+        0,
+        -37
+      ],
+      "reads": [
+        [
+          0,
+          71,
+          123
+        ]
+      ],
+      "times": [
+        0,
+        1001000000
+      ],
+      "input": "0 0 1 1 999999 0 -37 1 2 0 71 123 0 1001000000",
+      "output": "0 -91 -92 1 2 0 W0:67000000;T0;R0:0:71:123;T1001000000;Dfail;",
+      "executed_instructions": 53,
+      "pc_sequence_sha256": "a7fb6702fb4fbe6246dac721c3ef07e51ce826683cc2265ae8acdad42cbbe6bd",
+      "native_writes": [
+        [
+          164,
+          4,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "cache-reload-0--2147483648",
+      "header": [
+        0,
+        0,
+        0,
+        0,
+        -2147483648,
+        0,
+        -37
+      ],
+      "reads": [
+        [
+          1,
+          71,
+          4660
+        ]
+      ],
+      "times": [
+        0
+      ],
+      "input": "0 0 0 0 -2147483648 0 -37 1 1 1 71 4660 0",
+      "output": "-2147483648 -2147483648 222 1 1 0 W0:67000000;T0;R0:1:71:4660;Dpanel:4660:4660:4660:222;",
+      "executed_instructions": 54,
+      "pc_sequence_sha256": "a5bf04ab6d37d2b6d14457a5c0f4eaf0dacb15dd6435cb226d041a37122e809f",
+      "native_writes": [
+        [
+          164,
+          4,
+          0
+        ],
+        [
+          164,
+          4,
+          4660
+        ]
+      ]
+    },
+    {
+      "id": "cache-reload-0--1",
+      "header": [
+        0,
+        0,
+        0,
+        0,
+        -1,
+        0,
+        -37
+      ],
+      "reads": [
+        [
+          1,
+          71,
+          4660
+        ]
+      ],
+      "times": [
+        0
+      ],
+      "input": "0 0 0 0 -1 0 -37 1 1 1 71 4660 0",
+      "output": "-1 -1 222 1 1 0 W0:67000000;T0;R0:1:71:4660;Dpanel:4660:4660:4660:222;",
+      "executed_instructions": 54,
+      "pc_sequence_sha256": "a5bf04ab6d37d2b6d14457a5c0f4eaf0dacb15dd6435cb226d041a37122e809f",
+      "native_writes": [
+        [
+          164,
+          4,
+          0
+        ],
+        [
+          164,
+          4,
+          4660
+        ]
+      ]
+    },
+    {
+      "id": "cache-reload-0-0",
+      "header": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        -37
+      ],
+      "reads": [
+        [
+          1,
+          71,
+          4660
+        ]
+      ],
+      "times": [
+        0
+      ],
+      "input": "0 0 0 0 0 0 -37 1 1 1 71 4660 0",
+      "output": "0 0 222 1 1 0 W0:67000000;T0;R0:1:71:4660;Dpanel:4660:4660:4660:222;",
+      "executed_instructions": 54,
+      "pc_sequence_sha256": "a5bf04ab6d37d2b6d14457a5c0f4eaf0dacb15dd6435cb226d041a37122e809f",
+      "native_writes": [
+        [
+          164,
+          4,
+          0
+        ],
+        [
+          164,
+          4,
+          4660
+        ]
+      ]
+    },
+    {
+      "id": "cache-reload-0-2147483647",
+      "header": [
+        0,
+        0,
+        0,
+        0,
+        2147483647,
+        0,
+        -37
+      ],
+      "reads": [
+        [
+          1,
+          71,
+          4660
+        ]
+      ],
+      "times": [
+        0
+      ],
+      "input": "0 0 0 0 2147483647 0 -37 1 1 1 71 4660 0",
+      "output": "2147483647 2147483647 222 1 1 0 W0:67000000;T0;R0:1:71:4660;Dpanel:4660:4660:4660:222;",
+      "executed_instructions": 54,
+      "pc_sequence_sha256": "a5bf04ab6d37d2b6d14457a5c0f4eaf0dacb15dd6435cb226d041a37122e809f",
+      "native_writes": [
+        [
+          164,
+          4,
+          0
+        ],
+        [
+          164,
+          4,
+          4660
+        ]
+      ]
+    },
+    {
+      "id": "nonzero-1--2147483648",
+      "header": [
+        0,
+        1,
+        0,
+        0,
+        999999,
+        0,
+        -37
+      ],
+      "reads": [
+        [
+          -2147483648,
+          71,
+          17185
+        ]
+      ],
+      "times": [
+        0
+      ],
+      "input": "0 1 0 0 999999 0 -37 1 1 -2147483648 71 17185 0",
+      "output": "17185 111 17185 1 1 0 W1:67000000;T0;R1:-2147483648:71:17185;Dlcd:17185:17185:111:17185;",
+      "executed_instructions": 54,
+      "pc_sequence_sha256": "f81cdccf69d2b61365e61c5e7dc2577308b66391a2946c1f2e5063efb24a1bea",
+      "native_writes": [
+        [
+          196,
+          4,
+          0
+        ],
+        [
+          196,
+          4,
+          17185
+        ]
+      ]
+    },
+    {
+      "id": "nonzero-1--1",
+      "header": [
+        0,
+        1,
+        0,
+        0,
+        999999,
+        0,
+        -37
+      ],
+      "reads": [
+        [
+          -1,
+          71,
+          17185
+        ]
+      ],
+      "times": [
+        0
+      ],
+      "input": "0 1 0 0 999999 0 -37 1 1 -1 71 17185 0",
+      "output": "17185 111 17185 1 1 0 W1:67000000;T0;R1:-1:71:17185;Dlcd:17185:17185:111:17185;",
+      "executed_instructions": 54,
+      "pc_sequence_sha256": "f81cdccf69d2b61365e61c5e7dc2577308b66391a2946c1f2e5063efb24a1bea",
+      "native_writes": [
+        [
+          196,
+          4,
+          0
+        ],
+        [
+          196,
+          4,
+          17185
+        ]
+      ]
+    },
+    {
+      "id": "nonzero-1-2",
+      "header": [
+        0,
+        1,
+        0,
+        0,
+        999999,
+        0,
+        -37
+      ],
+      "reads": [
+        [
+          2,
+          71,
+          17185
+        ]
+      ],
+      "times": [
+        0
+      ],
+      "input": "0 1 0 0 999999 0 -37 1 1 2 71 17185 0",
+      "output": "17185 111 17185 1 1 0 W1:67000000;T0;R1:2:71:17185;Dlcd:17185:17185:111:17185;",
+      "executed_instructions": 54,
+      "pc_sequence_sha256": "f81cdccf69d2b61365e61c5e7dc2577308b66391a2946c1f2e5063efb24a1bea",
+      "native_writes": [
+        [
+          196,
+          4,
+          0
+        ],
+        [
+          196,
+          4,
+          17185
+        ]
+      ]
+    },
+    {
+      "id": "nonzero-1-2147483647",
+      "header": [
+        0,
+        1,
+        0,
+        0,
+        999999,
+        0,
+        -37
+      ],
+      "reads": [
+        [
+          2147483647,
+          71,
+          17185
+        ]
+      ],
+      "times": [
+        0
+      ],
+      "input": "0 1 0 0 999999 0 -37 1 1 2147483647 71 17185 0",
+      "output": "17185 111 17185 1 1 0 W1:67000000;T0;R1:2147483647:71:17185;Dlcd:17185:17185:111:17185;",
+      "executed_instructions": 54,
+      "pc_sequence_sha256": "f81cdccf69d2b61365e61c5e7dc2577308b66391a2946c1f2e5063efb24a1bea",
+      "native_writes": [
+        [
+          196,
+          4,
+          0
+        ],
+        [
+          196,
+          4,
+          17185
+        ]
+      ]
+    },
+    {
+      "id": "wrong-type-1-0",
+      "header": [
+        0,
+        1,
+        0,
+        0,
+        999999,
+        0,
+        -37
+      ],
+      "reads": [
+        [
+          1,
+          0,
+          123
+        ],
+        [
+          1,
+          71,
+          321
+        ]
+      ],
+      "times": [
+        0,
+        1000000000
+      ],
+      "input": "0 1 0 0 999999 0 -37 2 2 1 0 123 1 71 321 0 1000000000",
+      "output": "321 111 321 2 2 0 W1:67000000;T0;R1:1:0:123;T1000000000;S10;R1:1:71:321;Dlcd:321:321:111:321;",
+      "executed_instructions": 77,
+      "pc_sequence_sha256": "2ac6788c0dd872cbe48d3a34ea43887057ad3338ae1165269295fdff157ba7ea",
+      "native_writes": [
+        [
+          196,
+          4,
+          0
+        ],
+        [
+          196,
+          4,
+          321
+        ]
+      ]
+    },
+    {
+      "id": "wrong-type-1-327",
+      "header": [
+        0,
+        1,
+        0,
+        0,
+        999999,
+        0,
+        -37
+      ],
+      "reads": [
+        [
+          1,
+          327,
+          123
+        ],
+        [
+          1,
+          71,
+          321
+        ]
+      ],
+      "times": [
+        0,
+        1000000000
+      ],
+      "input": "0 1 0 0 999999 0 -37 2 2 1 327 123 1 71 321 0 1000000000",
+      "output": "321 111 321 2 2 0 W1:67000000;T0;R1:1:327:123;T1000000000;S10;R1:1:71:321;Dlcd:321:321:111:321;",
+      "executed_instructions": 77,
+      "pc_sequence_sha256": "2ac6788c0dd872cbe48d3a34ea43887057ad3338ae1165269295fdff157ba7ea",
+      "native_writes": [
+        [
+          196,
+          4,
+          0
+        ],
+        [
+          196,
+          4,
+          321
+        ]
+      ]
+    },
+    {
+      "id": "wrong-type-1-18176",
+      "header": [
+        0,
+        1,
+        0,
+        0,
+        999999,
+        0,
+        -37
+      ],
+      "reads": [
+        [
+          1,
+          18176,
+          123
+        ],
+        [
+          1,
+          71,
+          321
+        ]
+      ],
+      "times": [
+        0,
+        1000000000
+      ],
+      "input": "0 1 0 0 999999 0 -37 2 2 1 18176 123 1 71 321 0 1000000000",
+      "output": "321 111 321 2 2 0 W1:67000000;T0;R1:1:18176:123;T1000000000;S10;R1:1:71:321;Dlcd:321:321:111:321;",
+      "executed_instructions": 77,
+      "pc_sequence_sha256": "2ac6788c0dd872cbe48d3a34ea43887057ad3338ae1165269295fdff157ba7ea",
+      "native_writes": [
+        [
+          196,
+          4,
+          0
+        ],
+        [
+          196,
+          4,
+          321
+        ]
+      ]
+    },
+    {
+      "id": "wrong-type-1-65535",
+      "header": [
+        0,
+        1,
+        0,
+        0,
+        999999,
+        0,
+        -37
+      ],
+      "reads": [
+        [
+          1,
+          65535,
+          123
+        ],
+        [
+          1,
+          71,
+          321
+        ]
+      ],
+      "times": [
+        0,
+        1000000000
+      ],
+      "input": "0 1 0 0 999999 0 -37 2 2 1 65535 123 1 71 321 0 1000000000",
+      "output": "321 111 321 2 2 0 W1:67000000;T0;R1:1:65535:123;T1000000000;S10;R1:1:71:321;Dlcd:321:321:111:321;",
+      "executed_instructions": 77,
+      "pc_sequence_sha256": "2ac6788c0dd872cbe48d3a34ea43887057ad3338ae1165269295fdff157ba7ea",
+      "native_writes": [
+        [
+          196,
+          4,
+          0
+        ],
+        [
+          196,
+          4,
+          321
+        ]
+      ]
+    },
+    {
+      "id": "zero-read-1",
+      "header": [
+        0,
+        1,
+        0,
+        0,
+        999999,
+        0,
+        -37
+      ],
+      "reads": [
+        [
+          0,
+          71,
+          666
+        ],
+        [
+          1,
+          71,
+          777
+        ]
+      ],
+      "times": [
+        0,
+        1000000000
+      ],
+      "input": "0 1 0 0 999999 0 -37 2 2 0 71 666 1 71 777 0 1000000000",
+      "output": "777 111 777 2 2 0 W1:67000000;T0;R1:0:71:666;T1000000000;S10;R1:1:71:777;Dlcd:777:777:111:777;",
+      "executed_instructions": 74,
+      "pc_sequence_sha256": "7e2d453846f564807373147cf484abb9e00f2d121758fd7ffce525af02a0301a",
+      "native_writes": [
+        [
+          196,
+          4,
+          0
+        ],
+        [
+          196,
+          4,
+          777
+        ]
+      ]
+    },
+    {
+      "id": "boundary-retry-1-999999999",
+      "header": [
+        0,
+        1,
+        0,
+        0,
+        999999,
+        0,
+        -37
+      ],
+      "reads": [
+        [
+          0,
+          71,
+          123
+        ],
+        [
+          1,
+          71,
+          321
+        ]
+      ],
+      "times": [
+        0,
+        999999999
+      ],
+      "input": "0 1 0 0 999999 0 -37 2 2 0 71 123 1 71 321 0 999999999",
+      "output": "321 111 321 2 2 0 W1:67000000;T0;R1:0:71:123;T999999999;S10;R1:1:71:321;Dlcd:321:321:111:321;",
+      "executed_instructions": 74,
+      "pc_sequence_sha256": "7e2d453846f564807373147cf484abb9e00f2d121758fd7ffce525af02a0301a",
+      "native_writes": [
+        [
+          196,
+          4,
+          0
+        ],
+        [
+          196,
+          4,
+          321
+        ]
+      ]
+    },
+    {
+      "id": "boundary-retry-1-1000000000",
+      "header": [
+        0,
+        1,
+        0,
+        0,
+        999999,
+        0,
+        -37
+      ],
+      "reads": [
+        [
+          0,
+          71,
+          123
+        ],
+        [
+          1,
+          71,
+          321
+        ]
+      ],
+      "times": [
+        0,
+        1000000000
+      ],
+      "input": "0 1 0 0 999999 0 -37 2 2 0 71 123 1 71 321 0 1000000000",
+      "output": "321 111 321 2 2 0 W1:67000000;T0;R1:0:71:123;T1000000000;S10;R1:1:71:321;Dlcd:321:321:111:321;",
+      "executed_instructions": 74,
+      "pc_sequence_sha256": "7e2d453846f564807373147cf484abb9e00f2d121758fd7ffce525af02a0301a",
+      "native_writes": [
+        [
+          196,
+          4,
+          0
+        ],
+        [
+          196,
+          4,
+          321
+        ]
+      ]
+    },
+    {
+      "id": "boundary-retry-1-1000000001",
+      "header": [
+        0,
+        1,
+        0,
+        0,
+        999999,
+        0,
+        -37
+      ],
+      "reads": [
+        [
+          0,
+          71,
+          123
+        ],
+        [
+          1,
+          71,
+          321
+        ]
+      ],
+      "times": [
+        0,
+        1000000001
+      ],
+      "input": "0 1 0 0 999999 0 -37 2 2 0 71 123 1 71 321 0 1000000001",
+      "output": "321 111 321 2 2 0 W1:67000000;T0;R1:0:71:123;T1000000001;S10;R1:1:71:321;Dlcd:321:321:111:321;",
+      "executed_instructions": 74,
+      "pc_sequence_sha256": "7e2d453846f564807373147cf484abb9e00f2d121758fd7ffce525af02a0301a",
+      "native_writes": [
+        [
+          196,
+          4,
+          0
+        ],
+        [
+          196,
+          4,
+          321
+        ]
+      ]
+    },
+    {
+      "id": "boundary-retry-1-1000999999",
+      "header": [
+        0,
+        1,
+        0,
+        0,
+        999999,
+        0,
+        -37
+      ],
+      "reads": [
+        [
+          0,
+          71,
+          123
+        ],
+        [
+          1,
+          71,
+          321
+        ]
+      ],
+      "times": [
+        0,
+        1000999999
+      ],
+      "input": "0 1 0 0 999999 0 -37 2 2 0 71 123 1 71 321 0 1000999999",
+      "output": "321 111 321 2 2 0 W1:67000000;T0;R1:0:71:123;T1000999999;S10;R1:1:71:321;Dlcd:321:321:111:321;",
+      "executed_instructions": 74,
+      "pc_sequence_sha256": "7e2d453846f564807373147cf484abb9e00f2d121758fd7ffce525af02a0301a",
+      "native_writes": [
+        [
+          196,
+          4,
+          0
+        ],
+        [
+          196,
+          4,
+          321
+        ]
+      ]
+    },
+    {
+      "id": "expired-1",
+      "header": [
+        0,
+        1,
+        0,
+        0,
+        999999,
+        0,
+        -37
+      ],
+      "reads": [
+        [
+          0,
+          71,
+          123
+        ]
+      ],
+      "times": [
+        0,
+        1001000000
+      ],
+      "input": "0 1 0 0 999999 0 -37 1 2 0 71 123 0 1001000000",
+      "output": "0 111 0 1 2 0 W1:67000000;T0;R1:0:71:123;T1001000000;Dfail;",
+      "executed_instructions": 53,
+      "pc_sequence_sha256": "a7fb6702fb4fbe6246dac721c3ef07e51ce826683cc2265ae8acdad42cbbe6bd",
+      "native_writes": [
+        [
+          196,
+          4,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "success-no-expiry-check-1",
+      "header": [
+        0,
+        1,
+        0,
+        0,
+        999999,
+        0,
+        -37
+      ],
+      "reads": [
+        [
+          0,
+          71,
+          123
+        ],
+        [
+          1,
+          71,
+          321
+        ]
+      ],
+      "times": [
+        0,
+        1000000000
+      ],
+      "input": "0 1 0 0 999999 0 -37 2 2 0 71 123 1 71 321 0 1000000000",
+      "output": "321 111 321 2 2 0 W1:67000000;T0;R1:0:71:123;T1000000000;S10;R1:1:71:321;Dlcd:321:321:111:321;",
+      "executed_instructions": 74,
+      "pc_sequence_sha256": "7e2d453846f564807373147cf484abb9e00f2d121758fd7ffce525af02a0301a",
+      "native_writes": [
+        [
+          196,
+          4,
+          0
+        ],
+        [
+          196,
+          4,
+          321
+        ]
+      ]
+    },
+    {
+      "id": "clock-1--1--1000001",
+      "header": [
+        0,
+        1,
+        0,
+        0,
+        999999,
+        0,
+        -37
+      ],
+      "reads": [
+        [
+          0,
+          0,
+          123
+        ],
+        [
+          1,
+          71,
+          321
+        ]
+      ],
+      "times": [
+        -1,
+        -1000001
+      ],
+      "input": "0 1 0 0 999999 0 -37 2 2 0 0 123 1 71 321 -1 -1000001",
+      "output": "321 111 321 2 2 0 W1:67000000;T-1;R1:0:0:123;T-1000001;S10;R1:1:71:321;Dlcd:321:321:111:321;",
+      "executed_instructions": 72,
+      "pc_sequence_sha256": "21582bcb8cde54d7fcf366e659dd6a1b892b3db582dc9de9d9a47c3e24ba61b3",
+      "native_writes": [
+        [
+          196,
+          4,
+          0
+        ],
+        [
+          196,
+          4,
+          321
+        ]
+      ]
+    },
+    {
+      "id": "clock-1--9223372036854775808--9223372035854775808",
+      "header": [
+        0,
+        1,
+        0,
+        0,
+        999999,
+        0,
+        -37
+      ],
+      "reads": [
+        [
+          0,
+          0,
+          123
+        ],
+        [
+          1,
+          71,
+          321
+        ]
+      ],
+      "times": [
+        -9223372036854775808,
+        -9223372035854775808
+      ],
+      "input": "0 1 0 0 999999 0 -37 2 2 0 0 123 1 71 321 -9223372036854775808 -9223372035854775808",
+      "output": "321 111 321 2 2 0 W1:67000000;T-9223372036854775808;R1:0:0:123;T-9223372035854775808;S10;R1:1:71:321;Dlcd:321:321:111:321;",
+      "executed_instructions": 74,
+      "pc_sequence_sha256": "7e2d453846f564807373147cf484abb9e00f2d121758fd7ffce525af02a0301a",
+      "native_writes": [
+        [
+          196,
+          4,
+          0
+        ],
+        [
+          196,
+          4,
+          321
+        ]
+      ]
+    },
+    {
+      "id": "clock-1-9223372036854775807--9223372036854775808",
+      "header": [
+        0,
+        1,
+        0,
+        0,
+        999999,
+        0,
+        -37
+      ],
+      "reads": [
+        [
+          0,
+          0,
+          123
+        ],
+        [
+          1,
+          71,
+          321
+        ]
+      ],
+      "times": [
+        9223372036854775807,
+        -9223372036854775808
+      ],
+      "input": "0 1 0 0 999999 0 -37 2 2 0 0 123 1 71 321 9223372036854775807 -9223372036854775808",
+      "output": "321 111 321 2 2 0 W1:67000000;T9223372036854775807;R1:0:0:123;T-9223372036854775808;S10;R1:1:71:321;Dlcd:321:321:111:321;",
+      "executed_instructions": 72,
+      "pc_sequence_sha256": "21582bcb8cde54d7fcf366e659dd6a1b892b3db582dc9de9d9a47c3e24ba61b3",
+      "native_writes": [
+        [
+          196,
+          4,
+          0
+        ],
+        [
+          196,
+          4,
+          321
+        ]
+      ]
+    },
+    {
+      "id": "clock-1-4294967295999999-4294968296000000",
+      "header": [
+        0,
+        1,
+        0,
+        0,
+        999999,
+        0,
+        -37
+      ],
+      "reads": [
+        [
+          0,
+          0,
+          123
+        ],
+        [
+          1,
+          71,
+          321
+        ]
+      ],
+      "times": [
+        4294967295999999,
+        4294968296000000
+      ],
+      "input": "0 1 0 0 999999 0 -37 2 2 0 0 123 1 71 321 4294967295999999 4294968296000000",
+      "output": "0 111 0 1 2 0 W1:67000000;T4294967295999999;R1:0:0:123;T4294968296000000;Dfail;",
+      "executed_instructions": 53,
+      "pc_sequence_sha256": "a7fb6702fb4fbe6246dac721c3ef07e51ce826683cc2265ae8acdad42cbbe6bd",
+      "native_writes": [
+        [
+          196,
+          4,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "clock-1--4294967296000000--4294966295000000",
+      "header": [
+        0,
+        1,
+        0,
+        0,
+        999999,
+        0,
+        -37
+      ],
+      "reads": [
+        [
+          0,
+          0,
+          123
+        ],
+        [
+          1,
+          71,
+          321
+        ]
+      ],
+      "times": [
+        -4294967296000000,
+        -4294966295000000
+      ],
+      "input": "0 1 0 0 999999 0 -37 2 2 0 0 123 1 71 321 -4294967296000000 -4294966295000000",
+      "output": "0 111 0 1 2 0 W1:67000000;T-4294967296000000;R1:0:0:123;T-4294966295000000;Dfail;",
+      "executed_instructions": 53,
+      "pc_sequence_sha256": "a7fb6702fb4fbe6246dac721c3ef07e51ce826683cc2265ae8acdad42cbbe6bd",
+      "native_writes": [
+        [
+          196,
+          4,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "retain-port-1-1-0",
+      "header": [
+        0,
+        1,
+        1,
+        0,
+        999999,
+        0,
+        -37
+      ],
+      "reads": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          71,
+          456
+        ]
+      ],
+      "times": [
+        0,
+        0
+      ],
+      "input": "0 1 1 0 999999 0 -37 2 2 0 0 0 1 71 456 0 0",
+      "output": "456 -91 456 2 2 0 W1:67000000;T0;R1:0:0:0;T0;S10;R1:1:71:456;Dlcd:456:456:-91:456;",
+      "executed_instructions": 74,
+      "pc_sequence_sha256": "7e2d453846f564807373147cf484abb9e00f2d121758fd7ffce525af02a0301a",
+      "native_writes": [
+        [
+          196,
+          4,
+          0
+        ],
+        [
+          196,
+          4,
+          456
+        ]
+      ]
+    },
+    {
+      "id": "retain-port-1-0-1",
+      "header": [
+        0,
+        1,
+        0,
+        1,
+        999999,
+        0,
+        -37
+      ],
+      "reads": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          71,
+          456
+        ]
+      ],
+      "times": [
+        0,
+        0
+      ],
+      "input": "0 1 0 1 999999 0 -37 2 2 0 0 0 1 71 456 0 0",
+      "output": "456 -91 456 2 2 0 W1:67000000;T0;R1:0:0:0;T0;S10;R1:1:71:456;Dlcd:456:456:-91:456;",
+      "executed_instructions": 74,
+      "pc_sequence_sha256": "7e2d453846f564807373147cf484abb9e00f2d121758fd7ffce525af02a0301a",
+      "native_writes": [
+        [
+          196,
+          4,
+          0
+        ],
+        [
+          196,
+          4,
+          456
+        ]
+      ]
+    },
+    {
+      "id": "retain-port-1-1-1",
+      "header": [
+        0,
+        1,
+        1,
+        1,
+        999999,
+        0,
+        -37
+      ],
+      "reads": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          71,
+          456
+        ]
+      ],
+      "times": [
+        0,
+        0
+      ],
+      "input": "0 1 1 1 999999 0 -37 2 2 0 0 0 1 71 456 0 0",
+      "output": "456 -91 456 2 2 0 W1:67000000;T0;R1:0:0:0;T0;S10;R1:1:71:456;Dlcd:456:456:-91:456;",
+      "executed_instructions": 74,
+      "pc_sequence_sha256": "7e2d453846f564807373147cf484abb9e00f2d121758fd7ffce525af02a0301a",
+      "native_writes": [
+        [
+          196,
+          4,
+          0
+        ],
+        [
+          196,
+          4,
+          456
+        ]
+      ]
+    },
+    {
+      "id": "mutation-timeout-1",
+      "header": [
+        0,
+        1,
+        1,
+        1,
+        999999,
+        0,
+        -37
+      ],
+      "reads": [
+        [
+          0,
+          71,
+          123
+        ]
+      ],
+      "times": [
+        0,
+        1001000000
+      ],
+      "input": "0 1 1 1 999999 0 -37 1 2 0 71 123 0 1001000000",
+      "output": "0 -91 -92 1 2 0 W1:67000000;T0;R1:0:71:123;T1001000000;Dfail;",
+      "executed_instructions": 53,
+      "pc_sequence_sha256": "a7fb6702fb4fbe6246dac721c3ef07e51ce826683cc2265ae8acdad42cbbe6bd",
+      "native_writes": [
+        [
+          196,
+          4,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "cache-reload-1--2147483648",
+      "header": [
+        0,
+        1,
+        0,
+        0,
+        -2147483648,
+        0,
+        -37
+      ],
+      "reads": [
+        [
+          1,
+          71,
+          4660
+        ]
+      ],
+      "times": [
+        0
+      ],
+      "input": "0 1 0 0 -2147483648 0 -37 1 1 1 71 4660 0",
+      "output": "-2147483648 111 -2147483648 1 1 0 W1:67000000;T0;R1:1:71:4660;Dlcd:4660:4660:111:4660;",
+      "executed_instructions": 54,
+      "pc_sequence_sha256": "f81cdccf69d2b61365e61c5e7dc2577308b66391a2946c1f2e5063efb24a1bea",
+      "native_writes": [
+        [
+          196,
+          4,
+          0
+        ],
+        [
+          196,
+          4,
+          4660
+        ]
+      ]
+    },
+    {
+      "id": "cache-reload-1--1",
+      "header": [
+        0,
+        1,
+        0,
+        0,
+        -1,
+        0,
+        -37
+      ],
+      "reads": [
+        [
+          1,
+          71,
+          4660
+        ]
+      ],
+      "times": [
+        0
+      ],
+      "input": "0 1 0 0 -1 0 -37 1 1 1 71 4660 0",
+      "output": "-1 111 -1 1 1 0 W1:67000000;T0;R1:1:71:4660;Dlcd:4660:4660:111:4660;",
+      "executed_instructions": 54,
+      "pc_sequence_sha256": "f81cdccf69d2b61365e61c5e7dc2577308b66391a2946c1f2e5063efb24a1bea",
+      "native_writes": [
+        [
+          196,
+          4,
+          0
+        ],
+        [
+          196,
+          4,
+          4660
+        ]
+      ]
+    },
+    {
+      "id": "cache-reload-1-0",
+      "header": [
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        -37
+      ],
+      "reads": [
+        [
+          1,
+          71,
+          4660
+        ]
+      ],
+      "times": [
+        0
+      ],
+      "input": "0 1 0 0 0 0 -37 1 1 1 71 4660 0",
+      "output": "0 111 0 1 1 0 W1:67000000;T0;R1:1:71:4660;Dlcd:4660:4660:111:4660;",
+      "executed_instructions": 54,
+      "pc_sequence_sha256": "f81cdccf69d2b61365e61c5e7dc2577308b66391a2946c1f2e5063efb24a1bea",
+      "native_writes": [
+        [
+          196,
+          4,
+          0
+        ],
+        [
+          196,
+          4,
+          4660
+        ]
+      ]
+    },
+    {
+      "id": "cache-reload-1-2147483647",
+      "header": [
+        0,
+        1,
+        0,
+        0,
+        2147483647,
+        0,
+        -37
+      ],
+      "reads": [
+        [
+          1,
+          71,
+          4660
+        ]
+      ],
+      "times": [
+        0
+      ],
+      "input": "0 1 0 0 2147483647 0 -37 1 1 1 71 4660 0",
+      "output": "2147483647 111 2147483647 1 1 0 W1:67000000;T0;R1:1:71:4660;Dlcd:4660:4660:111:4660;",
+      "executed_instructions": 54,
+      "pc_sequence_sha256": "f81cdccf69d2b61365e61c5e7dc2577308b66391a2946c1f2e5063efb24a1bea",
+      "native_writes": [
+        [
+          196,
+          4,
+          0
+        ],
+        [
+          196,
+          4,
+          4660
+        ]
+      ]
+    },
+    {
+      "id": "ignored-write--2147483648",
+      "header": [
+        0,
+        0,
+        0,
+        0,
+        999999,
+        0,
+        -2147483648
+      ],
+      "reads": [
+        [
+          1,
+          71,
+          4660
+        ]
+      ],
+      "times": [
+        0
+      ],
+      "input": "0 0 0 0 999999 0 -2147483648 1 1 1 71 4660 0",
+      "output": "4660 4660 222 1 1 0 W0:67000000;T0;R0:1:71:4660;Dpanel:4660:4660:4660:222;",
+      "executed_instructions": 54,
+      "pc_sequence_sha256": "a5bf04ab6d37d2b6d14457a5c0f4eaf0dacb15dd6435cb226d041a37122e809f",
+      "native_writes": [
+        [
+          164,
+          4,
+          0
+        ],
+        [
+          164,
+          4,
+          4660
+        ]
+      ]
+    },
+    {
+      "id": "ignored-write--1",
+      "header": [
+        0,
+        0,
+        0,
+        0,
+        999999,
+        0,
+        -1
+      ],
+      "reads": [
+        [
+          1,
+          71,
+          4660
+        ]
+      ],
+      "times": [
+        0
+      ],
+      "input": "0 0 0 0 999999 0 -1 1 1 1 71 4660 0",
+      "output": "4660 4660 222 1 1 0 W0:67000000;T0;R0:1:71:4660;Dpanel:4660:4660:4660:222;",
+      "executed_instructions": 54,
+      "pc_sequence_sha256": "a5bf04ab6d37d2b6d14457a5c0f4eaf0dacb15dd6435cb226d041a37122e809f",
+      "native_writes": [
+        [
+          164,
+          4,
+          0
+        ],
+        [
+          164,
+          4,
+          4660
+        ]
+      ]
+    },
+    {
+      "id": "ignored-write-0",
+      "header": [
+        0,
+        0,
+        0,
+        0,
+        999999,
+        0,
+        0
+      ],
+      "reads": [
+        [
+          1,
+          71,
+          4660
+        ]
+      ],
+      "times": [
+        0
+      ],
+      "input": "0 0 0 0 999999 0 0 1 1 1 71 4660 0",
+      "output": "4660 4660 222 1 1 0 W0:67000000;T0;R0:1:71:4660;Dpanel:4660:4660:4660:222;",
+      "executed_instructions": 54,
+      "pc_sequence_sha256": "a5bf04ab6d37d2b6d14457a5c0f4eaf0dacb15dd6435cb226d041a37122e809f",
+      "native_writes": [
+        [
+          164,
+          4,
+          0
+        ],
+        [
+          164,
+          4,
+          4660
+        ]
+      ]
+    },
+    {
+      "id": "ignored-write-1",
+      "header": [
+        0,
+        0,
+        0,
+        0,
+        999999,
+        0,
+        1
+      ],
+      "reads": [
+        [
+          1,
+          71,
+          4660
+        ]
+      ],
+      "times": [
+        0
+      ],
+      "input": "0 0 0 0 999999 0 1 1 1 1 71 4660 0",
+      "output": "4660 4660 222 1 1 0 W0:67000000;T0;R0:1:71:4660;Dpanel:4660:4660:4660:222;",
+      "executed_instructions": 54,
+      "pc_sequence_sha256": "a5bf04ab6d37d2b6d14457a5c0f4eaf0dacb15dd6435cb226d041a37122e809f",
+      "native_writes": [
+        [
+          164,
+          4,
+          0
+        ],
+        [
+          164,
+          4,
+          4660
+        ]
+      ]
+    },
+    {
+      "id": "ignored-write-2",
+      "header": [
+        0,
+        0,
+        0,
+        0,
+        999999,
+        0,
+        2
+      ],
+      "reads": [
+        [
+          1,
+          71,
+          4660
+        ]
+      ],
+      "times": [
+        0
+      ],
+      "input": "0 0 0 0 999999 0 2 1 1 1 71 4660 0",
+      "output": "4660 4660 222 1 1 0 W0:67000000;T0;R0:1:71:4660;Dpanel:4660:4660:4660:222;",
+      "executed_instructions": 54,
+      "pc_sequence_sha256": "a5bf04ab6d37d2b6d14457a5c0f4eaf0dacb15dd6435cb226d041a37122e809f",
+      "native_writes": [
+        [
+          164,
+          4,
+          0
+        ],
+        [
+          164,
+          4,
+          4660
+        ]
+      ]
+    },
+    {
+      "id": "ignored-write-2147483647",
+      "header": [
+        0,
+        0,
+        0,
+        0,
+        999999,
+        0,
+        2147483647
+      ],
+      "reads": [
+        [
+          1,
+          71,
+          4660
+        ]
+      ],
+      "times": [
+        0
+      ],
+      "input": "0 0 0 0 999999 0 2147483647 1 1 1 71 4660 0",
+      "output": "4660 4660 222 1 1 0 W0:67000000;T0;R0:1:71:4660;Dpanel:4660:4660:4660:222;",
+      "executed_instructions": 54,
+      "pc_sequence_sha256": "a5bf04ab6d37d2b6d14457a5c0f4eaf0dacb15dd6435cb226d041a37122e809f",
+      "native_writes": [
+        [
+          164,
+          4,
+          0
+        ],
+        [
+          164,
+          4,
+          4660
+        ]
+      ]
+    },
+    {
+      "id": "rack-signed-message--2147483648",
+      "header": [
+        3,
+        0,
+        0,
+        0,
+        -2147483648,
+        0,
+        -37
+      ],
+      "reads": [
+        [
+          1,
+          71,
+          4660
+        ]
+      ],
+      "times": [
+        0
+      ],
+      "input": "3 0 0 0 -2147483648 0 -37 1 1 1 71 4660 0",
+      "output": "0 -2147483648 222 1 1 0 Dbegin;W0:67000000;T0;R0:1:71:4660;Dpanel:4660:4660:4660:222;Dreturned:-2147483648;Dend:FAILED;",
+      "executed_instructions": 80,
+      "pc_sequence_sha256": "eafe14375eb522c47e87d707fc8377e385bfe64066b65c28c148ea3063a4a5ce",
+      "native_writes": [
+        [
+          164,
+          4,
+          0
+        ],
+        [
+          164,
+          4,
+          4660
+        ]
+      ]
+    },
+    {
+      "id": "rack-signed-message--1",
+      "header": [
+        3,
+        0,
+        0,
+        0,
+        -1,
+        0,
+        -37
+      ],
+      "reads": [
+        [
+          1,
+          71,
+          4660
+        ]
+      ],
+      "times": [
+        0
+      ],
+      "input": "3 0 0 0 -1 0 -37 1 1 1 71 4660 0",
+      "output": "0 -1 222 1 1 0 Dbegin;W0:67000000;T0;R0:1:71:4660;Dpanel:4660:4660:4660:222;Dreturned:-1;Dend:FAILED;",
+      "executed_instructions": 80,
+      "pc_sequence_sha256": "eafe14375eb522c47e87d707fc8377e385bfe64066b65c28c148ea3063a4a5ce",
+      "native_writes": [
+        [
+          164,
+          4,
+          0
+        ],
+        [
+          164,
+          4,
+          4660
+        ]
+      ]
+    },
+    {
+      "id": "rack-signed-message-0",
+      "header": [
+        3,
+        0,
+        0,
+        0,
+        0,
+        0,
+        -37
+      ],
+      "reads": [
+        [
+          1,
+          71,
+          4660
+        ]
+      ],
+      "times": [
+        0
+      ],
+      "input": "3 0 0 0 0 0 -37 1 1 1 71 4660 0",
+      "output": "0 0 222 1 1 0 Dbegin;W0:67000000;T0;R0:1:71:4660;Dpanel:4660:4660:4660:222;Dreturned:0;Dend:FAILED;",
+      "executed_instructions": 80,
+      "pc_sequence_sha256": "eafe14375eb522c47e87d707fc8377e385bfe64066b65c28c148ea3063a4a5ce",
+      "native_writes": [
+        [
+          164,
+          4,
+          0
+        ],
+        [
+          164,
+          4,
+          4660
+        ]
+      ]
+    },
+    {
+      "id": "rack-signed-message-1",
+      "header": [
+        3,
+        0,
+        0,
+        0,
+        1,
+        0,
+        -37
+      ],
+      "reads": [
+        [
+          1,
+          71,
+          4660
+        ]
+      ],
+      "times": [
+        0
+      ],
+      "input": "3 0 0 0 1 0 -37 1 1 1 71 4660 0",
+      "output": "0 1 222 1 1 0 Dbegin;W0:67000000;T0;R0:1:71:4660;Dpanel:4660:4660:4660:222;Dreturned:1;Dend:PASSED;",
+      "executed_instructions": 80,
+      "pc_sequence_sha256": "eafe14375eb522c47e87d707fc8377e385bfe64066b65c28c148ea3063a4a5ce",
+      "native_writes": [
+        [
+          164,
+          4,
+          0
+        ],
+        [
+          164,
+          4,
+          4660
+        ]
+      ]
+    },
+    {
+      "id": "rack-signed-message-2147483647",
+      "header": [
+        3,
+        0,
+        0,
+        0,
+        2147483647,
+        0,
+        -37
+      ],
+      "reads": [
+        [
+          1,
+          71,
+          4660
+        ]
+      ],
+      "times": [
+        0
+      ],
+      "input": "3 0 0 0 2147483647 0 -37 1 1 1 71 4660 0",
+      "output": "0 2147483647 222 1 1 0 Dbegin;W0:67000000;T0;R0:1:71:4660;Dpanel:4660:4660:4660:222;Dreturned:2147483647;Dend:PASSED;",
+      "executed_instructions": 80,
+      "pc_sequence_sha256": "eafe14375eb522c47e87d707fc8377e385bfe64066b65c28c148ea3063a4a5ce",
+      "native_writes": [
+        [
+          164,
+          4,
+          0
+        ],
+        [
+          164,
+          4,
+          4660
+        ]
+      ]
+    }
+  ]
+}

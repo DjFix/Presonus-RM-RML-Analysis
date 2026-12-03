@@ -1,4 +1,5 @@
 #include "presonus/DAWTimeInfo.hpp"
+#include "presonus/DAWClientComponent.hpp"
 
 namespace Presonus {
 
@@ -60,8 +61,18 @@ void DAWTimeInfo::updateTimeContext(const UC::MessageAttributes &attributes) {
 void DAWTimeInfo::init(DAWClientComponent *client) {
   auto &state = mutableState();
   state.client = client;
-  if (client)
-    state.parameters = services().parameters(*client);
+  if (client) {
+    if (state.services || sourceState_ != &ownedState_)
+      state.parameters = services().parameters(*client);
+    else {
+      // Actual original init: controls tag10 plus client loop start/end.
+      // The factory-owned state needs no invented no-op Services provider.
+      auto *controls = client->getControlLink();
+      state.parameters = {controls ? controls->getParameterByTag(10) : nullptr,
+                          client->getLoopStartParam(),
+                          client->getLoopEndParam()};
+    }
+  }
 }
 void DAWTimeInfo::locateTransport(const TimeString &time) {
   auto &state = mutableState();

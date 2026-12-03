@@ -81,7 +81,7 @@ def exact_test_artifacts(root, review, old):
     allowed, consumers = {}, {}
     for record in closure['records']:
         source = path(root, record['source'])
-        require(source.is_relative_to(root/'uc-library/tests/recovery') or source == root/'uc-library/candidates/rolling200_02_rack_panel/replay.cpp', 'Non-test source in artifact closure')
+        require(source.is_relative_to(root/'uc-library/tests/recovery') or source == root/'uc-library/candidates/rolling200_02_rack_panel/replay.cpp' or (review['expected_suites']==2099 and str(source.relative_to(root)) in FINITE2099_DRIVERS), 'Non-test source in artifact closure')
         original_rows = [row for row in table if path(root,row['file']) == source]
         def row_identity(row):
             return json.dumps({k:row.get(k) for k in ('directory','command','arguments','file')},sort_keys=True)
@@ -113,6 +113,11 @@ def exact_test_artifacts(root, review, old):
             require(direct <= names, 'Missing registered test target consumer')
             for name in (exe,exe+'.map'):
                 allowed[name] = record['source']; consumers[name] = names
+            if review.get('expected_suites')==2099 and record['source'] in FINITE2099_DRIVERS:
+                target_dir=build/'CMakeFiles'/(target+'.dir')
+                require(target_dir.name.removesuffix('.dir') in FINITE2099_TARGETS,'Unexpected finite flag target')
+                for leaf in ('flags.make','link.txt'):
+                    config=str((target_dir/leaf).relative_to(root));allowed[config]=record['source'];consumers[config]=names
     return allowed, consumers
 
 
@@ -199,6 +204,12 @@ def verify_review(root, review, require_retry=False):
                 require(text.count(before) == sub['count'] and sub['count'] > 0, 'Guard substitution count mismatch')
                 text = text.replace(before, after)
             require(text.encode() == path(lib, name).read_bytes(), 'Guard transition changes code/body')
+        elif change['kind'] == 'test-flags':
+            require(review['expected_suites']==2099 and name==FINITE2099_FLAG_FILE,'Only exact2099 panel assertion flag file')
+            require(set(change['targets'])==FINITE2099_TARGETS and set(change['source_paths'])==FINITE2099_DRIVERS,'Exact finite three driver/target scope required')
+            require(change.get('unchanged_assertions_review') and change.get('compile_closure_review') and change.get('native_oracle_review'),'Assertion/native/compile review required')
+            for oracle,expected in change['native_oracle_files'].items():require(sha(path(root,oracle))==expected,'Native oracle changed')
+            require(verify_finite_flag_text(previous.read_text(),change)==path(lib,name).read_text(),'Flag transition changes more than reviewed assertion options')
         elif change['kind'] == 'test-adapter':
             require((name.startswith('tests/recovery/') or name == 'candidates/rolling200_02_rack_panel/replay.cpp') and Path(name).suffix in ('.py','.cpp','.hpp','.h'), 'Test-only adapter path required')
             require(change['previous_sha256'] is not None and change['consumers'], 'Existing test and affected consumers required')
@@ -242,7 +253,9 @@ def verify_review(root, review, require_retry=False):
     exact_artifacts, exact_consumers = exact_test_artifacts(root,review,old)
     artifact_changes = {c['path']: c for c in review.get('test_artifact_changes', [])}
     require(len(artifact_changes) == len(review.get('test_artifact_changes', [])), 'Duplicate test artifact delta')
-    adapter_paths = {c['path'] for c in review['source_changes'] if c['kind'] == 'test-adapter'}
+    adapter_paths = {c['path'] for c in review['source_changes'] if c['kind'] in ('test-adapter','test-flags')}
+    for change in review['source_changes']:
+        if change['kind']=='test-flags':adapter_paths.update(n.removeprefix('uc-library/') for n in change['source_paths'])
     for name, change in artifact_changes.items():
         require(change.get('compile_closure_review') and change.get('consumers') and change.get('source_paths') and set(change['source_paths']) <= adapter_paths, 'Missing exact test artifact/source closure')
         require(set(change['consumers']) <= affected, 'Test artifact consumer outside retry whitelist')
@@ -409,9 +422,45 @@ def verify_tail_continuation(root, review):
     return tail
 
 
+# Exact historical executed producer identity only; never waives current source freshness.
+HISTORICAL_RESUME_PRODUCERS = {'d40b5e08cf02d07c1a652e959b24c711e97c75adc732b672d780f77bba212ace': {'path': 'evidence/recovery/2026-12-03/implementation-intake-plan-final/work/next-integrated-selection01/bounded-resume03-proposal/predecessors/resume2099.py', 'sha256': 'd40b5e08cf02d07c1a652e959b24c711e97c75adc732b672d780f77bba212ace'}}
+FINITE2099_FLAG_FILE = 'cmake/tests/ImplementationIntakeNext47Panel.cmake'
+FINITE2099_DRIVERS = frozenset('uc-library/tests/implementation_intake_shared_next/'+name+'/Replay.cpp' for name in ('panel_front_wrappers','panel_scene_c2','panel_diagnostics'))
+FINITE2099_TARGETS = frozenset(('PlanFinalPanelFrontWrappersReplay','PlanFinalPanelSceneC2Replay','PlanFinalPanelDiagnosticsReplay'))
+
+def verify_finite_flag_text(text,change):
+    require(len(change['substitutions'])==3,'Exactly three flag statements required')
+    edited=set()
+    for sub in change['substitutions']:
+        before,after=sub['before'],sub['after']
+        require(sub['count']==1 and text.count(before)==1 and '\n' not in before+after,'Exact flag statement substitution required')
+        matches=[target for target in FINITE2099_TARGETS if before.startswith('target_compile_options('+target+' PRIVATE ')]
+        require(len(matches)==1 and matches[0] not in edited,'Wrong/duplicate finite flag target')
+        require(after.replace(' -UNDEBUG','',1)==before,'Only explicit -UNDEBUG insertion allowed')
+        edited.add(matches[0]);text=text.replace(before,after)
+    require(edited==FINITE2099_TARGETS,'Incomplete finite assertion target set')
+    return text
+
+def expected_run_suites(review):
+    count=review['expected_suites']
+    require(count in (2078,2099),'Only reviewed2078 or exact2099 generation supported')
+    if count==2099:
+        require(review['original_commands']['path']=='evidence/recovery/2026-12-03/implementation-intake-linux16-retry03/commands.json','Wrong original2099 full-run identity')
+    return count
+
+def verify_recorded_producer(root,producer):
+    require(producer['path']=='uc-library/tools/recovery/linux15_guard_resume.py','Unexpected union producer identity')
+    current=path(root,producer['path'])
+    if current.is_file() and sha(current)==producer['sha256']:
+        return {'mode':'current','recorded':producer,'actual':producer}
+    archived=HISTORICAL_RESUME_PRODUCERS.get(producer['sha256'])
+    require(archived is not None,'Unknown historical union producer hash')
+    require(sha(path(root,archived['path']))==archived['sha256']==producer['sha256'],'Archived historical union producer changed')
+    return {'mode':'historical_identity_only','recorded':producer,'actual':archived,'current_freshness_waived':False}
+
 def verify_union(root, ref):
     union = load(root, ref)
-    require(union['producer']['path']=='uc-library/tools/recovery/linux15_guard_resume.py' and sha(path(root, union['producer']['path']))==union['producer']['sha256'], 'Union verifier producer changed')
+    verify_recorded_producer(root,union['producer'])
     review = load(root, union['review'])
     approved = load(root, union['approved_review'])
     require({k:v for k,v in review.items() if k not in ('retry_commands','retry_tests')} == approved, 'Executed review differs from Root approval')
@@ -445,7 +494,7 @@ def main():
     args = p.parse_args(); root = args.repository.resolve(); lib = root/'uc-library'
     review_ref = {'path': str(args.review.resolve().relative_to(root)), 'sha256': args.review_sha256}
     review = load(root, review_ref)
-    require(review['expected_suites'] == 2078, 'This operator is bounded to Linux15/2078')
+    expected_suites=expected_run_suites(review)
     require(args.continue_tail==('tail_continuation' in review),'Explicit reviewed tail mode required')
     executed_seed=review
     if args.continue_tail:
@@ -508,7 +557,7 @@ def main():
     require(not (out/'test-union.json').exists(),'Union proof already exists')
     (out/'test-union.json').write_text(json.dumps(union,indent=2)+'\n')
     (out/'source-snapshot.json').write_text(json.dumps(result['effective_snapshot'],indent=2)+'\n')
-    (out/'inputs.json').write_text(json.dumps({'test_suites':2078,'files':result['files']},indent=2)+'\n')
+    (out/'inputs.json').write_text(json.dumps({'test_suites':result['test_suites'],'files':result['files']},indent=2)+'\n')
     for name in ('integration.json','integration-linux.json'):
         shutil.copyfile(lib/'validation'/name,out/('prior-'+name))
     run('seal',[python,'-B',lib/'tools/seal_integration.py','--library',lib,'--repository',root,'--evidence',out,'--platform','linux','--baseline',out/'inputs.json','--test-union',out/'test-union.json','--output',lib/'validation/integration.json'])
@@ -520,7 +569,7 @@ def main():
     run('installed-audit',[python,'-B',lib/'tools/audit_install.py','--library',lib,'--build',build,'--prefix',prefix,'--nm','/usr/bin/nm','--output',out/'installed-audit.json','--provider-sdk',build/'upstream-core/sdk']+local)
     verify_union(root,file_ref(root,out/'test-union.json')); require(sha(Path(__file__))==producer['sha256'],'Resume producer changed')
     require((lib/'validation/integration.json').read_bytes()==(lib/'validation/integration-linux.json').read_bytes(),'Seal copies differ')
-    (out/'COMPLETED.json').write_text(json.dumps({'passed':True,'platform':'linux','test_suites':2078,'producer':producer,'commands':commands,'test_union':file_ref(root,out/'test-union.json'),'test_result_mode':'bounded_failed_test_resume','continued_from':review.get('tail_continuation'),'readiness_admitted':False},indent=2)+'\n')
+    (out/'COMPLETED.json').write_text(json.dumps({'passed':True,'platform':'linux','test_suites':result['test_suites'],'producer':producer,'commands':commands,'test_union':file_ref(root,out/'test-union.json'),'test_result_mode':'bounded_failed_test_resume','continued_from':review.get('tail_continuation'),'readiness_admitted':False},indent=2)+'\n')
 
 
 if __name__ == '__main__':

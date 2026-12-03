@@ -22,13 +22,14 @@ def require(value, message):
 def read_selected_records(adapter, library, expected, guard):
     """Materialize SQLite rows, then close before any file work or subprocess."""
     selected = {'ready': [], 'pending': []}
+    copy_memo = {}
     with adapter.snapshot(library) as current:
         require(current.guard == guard, 'Registry generation changed; refresh reviewed audit/plan')
         for status in selected:
             for entry in current.iter_records(status):
                 key = (entry['original_elf_sha256'], entry['mangled'])
                 if key in expected:
-                    selected[status].append(dict(entry))
+                    selected[status].append(copy.deepcopy(entry, copy_memo))
     require({(entry['original_elf_sha256'], entry['mangled'])
              for entries in selected.values() for entry in entries} == set(expected),
             'Reviewed originals missing from current registry')
@@ -58,6 +59,22 @@ def require_current_guard(adapter, library, guard):
     """Reject a concurrent registry change without retaining a reader for file work."""
     with adapter.snapshot(library) as current:
         require(current.guard == guard, 'Registry changed during evidence processing')
+
+
+def verified_union_passes(checked):
+    """Use only the complete selection returned by successful verify_union."""
+    require(checked.get('passed') is True, 'Union verification failed')
+    selection = checked['selection']
+    names = {row['name'] for row in selection}
+    require(len(names) == len(selection) == checked['test_suites'], 'Union selection incomplete/duplicate')
+    return names
+
+
+def resolve_prior_proof(root, library, reference):
+    """Existing registry proof references are library-relative, repository-bounded."""
+    resolved = (Path(library) / reference).resolve()
+    require(resolved.is_relative_to(Path(root).resolve()), 'Prior proof outside repository: ' + str(reference))
+    return resolved
 
 
 def main():
@@ -123,6 +140,7 @@ def main():
         from linux15_guard_resume import verify_union, inventory as resume_inventory
         require(completed['producer']['path']=='uc-library/tools/recovery/linux15_guard_resume.py', 'Unexpected resume producer')
         union_checked = verify_union(root, completed['test_union'])
+        passed = verified_union_passes(union_checked)
         require(union_checked['test_suites']==completed['test_suites'], 'Union completion count mismatch')
         require(digest(root/completed['producer']['path'])==completed['producer']['sha256'], 'Resume producer changed')
         commands = read(evidence/'commands.json')
@@ -221,10 +239,10 @@ def main():
             previous = {}
             for field in ('validation','behavior_validation'):
                 if entry.get(field):
-                    require(digest(lib_path(entry[field]))==entry[field+'_sha256'], 'Prior proof bytes changed')
+                    require(digest(resolve_prior_proof(root, lib, entry[field]))==entry[field+'_sha256'], 'Prior proof bytes changed')
                     previous[field] = {'path':entry[field], 'sha256':entry[field+'_sha256']}
             if status=='ready':
-                require(entry.get('portable_ready') is True and proof_covers(read(lib_path(entry['validation'])),entry), 'Prior ready proof scope invalid')
+                require(entry.get('portable_ready') is True and proof_covers(read(resolve_prior_proof(root, lib, entry['validation'])),entry), 'Prior ready proof scope invalid')
             require(repository_sources_match(lib,entry,cache), 'Pinned provider dependency changed')
             sources, changes = project_current_sources(entry, source_projections, digest, lib_path, owned, transitions, fmt['files'])
             native=copy.deepcopy(native_cache[key])

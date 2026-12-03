@@ -1001,3 +1001,21 @@ or context compaction, together with the publisher polling cadence above.
   list of individual Make targets: each recursive target can repeat the shared
   ExternalProject/provider preparation. Keep the build log and verify shared
   provider preparation occurs once per build before starting the selected tests.
+- Before accepting a replay that uses C/C++ `assert`, inspect the effective
+  compiler command and verify `NDEBUG` is absent after all flags are applied.
+  Add a compile-time guard to new replay drivers and verify an intentional
+  `-DNDEBUG` build is rejected. A zero exit with disabled assertions is not
+  behavioral evidence. If discovered after a full run, rebuild and rerun the
+  affected drivers and preserve the original run; do not repeat unrelated tests.
+- Issued worker packets are immutable once dispatch or a handoff references
+  their hashes. Before updating context, inspect dispatch, handoff and artifact
+  references. New SQLite notes require a separate context successor; do not
+  refresh an issued CONTEXT or MANIFEST in place. If accidental mutation occurs,
+  preserve the incident and changed bytes, restore the exact original bytes,
+  and verify every bound handoff hash before further acceptance.
+- When auditing source drift for an exact registry cohort, select its distinct
+  source-set/version IDs first, filtering the required RecordSet field in SQL.
+  Hash each distinct path once after closing the read transaction; expand back
+  to identities only for changed versions. Do not materialize every repeated
+  record-to-member join in Python and filter it afterward. Verify cohort and
+  changed-version coverage before using the optimized audit for admission.

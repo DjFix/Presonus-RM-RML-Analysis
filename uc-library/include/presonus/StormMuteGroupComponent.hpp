@@ -1,11 +1,12 @@
 #pragma once
-#include "core/portable/corecomponent.h"
 #include "core/portable/corefilename.h"
 #include "core/portable/corestorage.h"
 #include "presonus/MuteGroupBase.hpp"
 #include "presonus/delay_timer.hpp"
+#include "presonus/uc/ServerComponent.hpp"
 #include "presonus/uc/message_attributes.hpp"
 #include <memory>
+#include <vector>
 
 namespace Presonus::Mixer {
 class MixerComponentBase;
@@ -17,6 +18,7 @@ namespace Presonus {
 class StormMuteGroupComponent;
 }
 namespace presonus::storm_mute_port {
+struct OwnedLifecycleTag {};
 // Independent application bindings, not recovered original layouts, RTTI or
 // delegate interfaces. All objects/arrays are borrowed and must remain stable.
 struct Group {
@@ -94,11 +96,14 @@ struct State {
   Core::Vector<Core::Portable::Parameter *> mixerMutes;
   Core::Vector<Timer> storeTimers;
   Timer releaseTimer;
+  Timer actionTimer;
   // Borrowed actual application tree and cache manager; source-port bindings,
   // not recovered original fields or ARM layout. Null manager uses CCL
   // singleton.
   Presonus::Mixer::MixerComponentBase *mixer = nullptr;
   Presonus::Panel::PresetNameManager *presetNames = nullptr;
+  // Authoritative borrowed actual mixer mute identities.
+  mute_group_port::MixerData *muteData = nullptr;
   bool enabled = true;
   bool recalling = false;
 };
@@ -106,7 +111,7 @@ struct State {
 namespace Presonus {
 // Intentional portable source port bound to real pinned Core. Inheritance,
 // returns and independent state storage do not establish original ARM ABI.
-class StormMuteGroupComponent : public Core::Portable::Component {
+class StormMuteGroupComponent : public UC::ServerComponent {
 public:
   // Source-port construction borrows the existing loose/safe-list state.
   // Original filter layout and constructor identity are not claimed.
@@ -132,6 +137,14 @@ public:
   static const char *kDefaultName;
   explicit StormMuteGroupComponent(presonus::storm_mute_port::State &state)
       : state(state) {}
+  // Explicit independent owning construction; runtime services and actual
+  // mixer data must outlive this component. Original constructor ABI unclaimed.
+  StormMuteGroupComponent(const char *, Mixer::MixerComponentBase &,
+                          presonus::mute_group_port::MixerData &,
+                          presonus::storm_mute_port::Services &,
+                          presonus::storm_mute_port::OwnedLifecycleTag);
+  void init();
+  presonus::storm_mute_port::State &sourcePortState() { return state; }
   ~StormMuteGroupComponent();
   class Delegate;
   void setDelegate(Delegate *);
@@ -164,6 +177,18 @@ public:
 
 private:
   presonus::storm_mute_port::Group *group(unsigned int) const;
+  struct LifecycleState {
+    explicit LifecycleState(presonus::storm_mute_port::Services &services)
+        : state(services) {}
+    presonus::storm_mute_port::State state;
+    DelayTimer action{1.f};
+    DelayTimer release{0.2f};
+  };
+  std::unique_ptr<LifecycleState> lifecycle;
   presonus::storm_mute_port::State &state;
+  std::vector<std::unique_ptr<DelayTimer>> ownedTimers;
+  std::vector<std::unique_ptr<MuteGroupBase>> ownedGroups;
+  std::vector<std::unique_ptr<presonus::storm_mute_port::Group>> ownedAdapters;
+  Core::Vector<presonus::storm_mute_port::Group *> nativeGroups;
 };
 } // namespace Presonus

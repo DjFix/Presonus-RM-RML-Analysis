@@ -34,18 +34,18 @@ Current counts come exclusively from the operational SQLite registry. Markdown a
 
 | Бинарь | Всего | Статус ready | Статус pending | Всего ready + pending | Core | libpng | zlib | Не принято без библиотек | Из них частично |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| CS18AI surface 13840 | 8062 | 964 | 1977 | 2941 | 2376 | 409 | 67 | 2269 | 0 |
-| RM/RML mixer 13731 | 7336 | 997 | 2140 | 3137 | 1598 | 0 | 67 | 2534 | 0 |
-| Итого (сумма бинарей) | 15398 | 1961 | 4117 | 6078 | 3974 | 409 | 134 | 4803 | 0 |
+| CS18AI surface 13840 | 8062 | 967 | 1978 | 2945 | 2376 | 409 | 67 | 2265 | 0 |
+| RM/RML mixer 13731 | 7336 | 1021 | 2159 | 3180 | 1598 | 0 | 67 | 2491 | 0 |
+| Итого (сумма бинарей) | 15398 | 1988 | 4137 | 6125 | 3974 | 409 | 134 | 4756 | 0 |
 
 ### Непересекающиеся группы исходных mangled-имён
 
 | Бинарь | Всего | Статус ready | Статус pending | Всего ready + pending | Core | libpng | zlib | Не принято без библиотек | Из них частично |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| CS18AI surface 13840 (только в этом бинаре) | 3063 | 174 | 885 | 1059 | 932 | 409 | 0 | 663 | 0 |
-| RM/RML mixer 13731 (только в этом бинаре) | 2337 | 207 | 1048 | 1255 | 154 | 0 | 0 | 928 | 0 |
-| Общие символы | 4999 | 790 | 1092 | 1882 | 1444 | 0 | 67 | 1606 | 0 |
-| Итого уникальных имён | 10399 | 1171 | 3025 | 4196 | 2530 | 409 | 67 | 3197 | 0 |
+| CS18AI surface 13840 (только в этом бинаре) | 3063 | 174 | 886 | 1060 | 932 | 409 | 0 | 662 | 0 |
+| RM/RML mixer 13731 (только в этом бинаре) | 2337 | 228 | 1065 | 1293 | 154 | 0 | 0 | 890 | 0 |
+| Общие символы | 4999 | 793 | 1092 | 1885 | 1444 | 0 | 67 | 1603 | 2 |
+| Итого уникальных имён | 10399 | 1195 | 3043 | 4238 | 2530 | 409 | 67 | 3155 | 2 |
 
 ready и pending — статусы записей в реестре приёмки, а не причины оставшейся работы. pending может сохранять расхождения поведения, незавершённую реализацию, зависимости, ограничения проверок или неопределённые объявления; он не означает только уточнение типов. Сумма ready + pending учитывает записи этих статусов и не доказывает завершение реализации. Оценки объявлений и следующие действия проверяются отдельно по текущим доказательствам и истории. Расхождение поведения не следует классифицировать как return_type_unresolved.
 
@@ -59,9 +59,9 @@ Core — все записи библиотечной политики, вклю
 
 | Статус | ELF-идентичностей | Уникальных имён с этой отметкой |
 |---|---:|---:|
-| declaration_pending | 3823 | 2856 |
+| declaration_pending | 3825 | 2858 |
 | needs_review | 77 | 64 |
-| return_type_unresolved | 191 | 103 |
+| return_type_unresolved | 209 | 121 |
 | static_member_unresolved | 26 | 13 |
 
 Это отдельная ось оценок объявлений, а не классификация всех причин pending и не дополнительный объём. Одно имя может иметь разные отметки в разных ELF. return_type_unresolved означает недостаток доступных доказательств исходного возвращаемого типа; прочие ограничения сохраняются.
@@ -70,28 +70,23 @@ Core — все записи библиотечной политики, вклю
 
 | Исходники | Определение в сборке | Следующий шаг | ELF-идентичностей | Имен с этой отметкой |
 |---|---|---|---:|---:|
-| source_files_observed | definition_observed | body_gap | 6 | 3 |
 | source_files_observed | definition_observed | contract_provider_research_then_body_gap_repair | 2 | 2 |
-| candidate_source_observed | not_observed_in_checked_archives | correct_wrong_helper_after_real_provider_review | 1 | 1 |
 | candidate_source_observed | not_observed_in_checked_archives | declaration_provider_identity_review | 2 | 2 |
 | source_files_observed | definition_observed | extend_deleting_variant_validation | 1 | 1 |
 | source_files_observed | definition_observed | extend_existing_validation | 3 | 3 |
-| source_files_observed | definition_observed | extend_validation | 17 | 17 |
-| source_files_observed | definition_observed | extend_validation_and_contract_provider_research | 3 | 3 |
-| unknown | not_observed_in_checked_archives | inspect_implementation_presence | 4709 | 3110 |
-| candidate_source_observed | not_observed_in_checked_archives | reconcile_rack_diagnostic_header_and_providers | 5 | 5 |
-| candidate_source_observed | not_observed_in_checked_archives | recover_panel_version_header_contract | 3 | 3 |
+| source_files_observed | definition_observed | extend_validation | 9 | 9 |
+| source_files_observed | definition_observed | extend_validation_and_contract_provider_research | 1 | 1 |
+| unknown | not_observed_in_checked_archives | inspect_implementation_presence | 4707 | 3110 |
 | source_files_observed | definition_observed | repair_existing_body | 2 | 1 |
 | source_files_observed | definition_observed | repair_existing_body_after_contract_context | 3 | 3 |
 | source_files_observed | definition_observed | repair_existing_implementation | 3 | 3 |
 | source_files_observed | definition_observed | repair_existing_lifecycle_body | 6 | 3 |
 | source_files_observed | definition_observed | repair_existing_lifecycle_body_after_contract_provider_research | 3 | 3 |
-| source_files_observed | definition_observed | repair_existing_lifecycle_body_after_owned_contract | 9 | 9 |
+| source_files_observed | definition_observed | repair_existing_lifecycle_body_after_owned_contract | 3 | 3 |
 | source_files_observed | definition_observed | resolve_base_ownership_body_gap_then_extend_exact_variant_validation | 2 | 2 |
-| source_files_observed | definition_observed | resolve_lifecycle_provider_contract_then_implement_missing_cleanup_and_extend_exact_variant_validation | 3 | 3 |
 | candidate_source_observed | not_observed_in_checked_archives | resolve_original_reentry_ownership_contract | 1 | 1 |
 | candidate_source_observed | not_observed_in_checked_archives | review_candidate_dependencies | 1 | 1 |
-| source_files_observed | definition_observed | review_existing | 18 | 18 |
+| source_files_observed | definition_observed | review_existing | 7 | 7 |
 
 Непринятые прикладные символы и pending-записи с явным действием repair_behavior_mismatch. Это не полный список действий для pending-записей. Это наблюдения наличия, а не семантическая приёмка. Перед исполнением проверяются хеши, дата наблюдения и текущий владелец. unknown не означает отсутствие кода. Имена в разных строках могут пересекаться по ELF.
 

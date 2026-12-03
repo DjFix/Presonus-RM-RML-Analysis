@@ -1778,3 +1778,7 @@ endif()
 include(cmake/tests/ImplementationIntakeExisting08.cmake)
 
 include("${CMAKE_CURRENT_LIST_DIR}/ImplementationIntakeNext09.cmake")
+
+if(BUILD_TESTING AND PRESONUS_ENABLE_UPSTREAM_CORE)
+  include("${CMAKE_CURRENT_LIST_DIR}/ImplementationIntakeNext30.cmake")
+endif()

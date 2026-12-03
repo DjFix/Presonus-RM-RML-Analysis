@@ -14,6 +14,10 @@ public:
                       presonus::mixer_component_port::MixerState &state,
                       presonus::mixer_component_port::MixerServices &services)
       : MixerComponent(state, services) {}
+  StormMixerComponent(
+      SourcePortConstruction,
+      std::unique_ptr<presonus::mixer_component_port::OwnedMixerResources>,
+      presonus::mixer_component_port::MixerServices &);
   ~StormMixerComponent() override;
 };
 } // namespace Presonus::Mixer

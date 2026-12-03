@@ -19,6 +19,7 @@ namespace presonus::uc {
 class ClientTypedOrigins;
 }
 namespace presonus::mixer_component_port {
+class OwnedMixerResources;
 struct MixerState {
   Core::Vector<Presonus::Mixer::ChannelComponent *> channels;
   Core::Vector<Presonus::LinkableComponent *> equalizers;
@@ -107,9 +108,12 @@ namespace Presonus::Mixer {
 class MixerComponent {
 public:
   MixerComponent(presonus::mixer_component_port::MixerState &state,
-                 presonus::mixer_component_port::MixerServices &services)
-      : state_(state), services_(services) {}
-  virtual ~MixerComponent() = default;
+                 presonus::mixer_component_port::MixerServices &services);
+  // Independent owned source-port construction, preserving borrowed mode.
+  MixerComponent(
+      std::unique_ptr<presonus::mixer_component_port::OwnedMixerResources>,
+      presonus::mixer_component_port::MixerServices &);
+  virtual ~MixerComponent();
   // Explicit source-port binding; base and settings/parameters must outlive
   // this object and every shared preset filter using the first captured
   // controls.
@@ -145,6 +149,8 @@ public:
 private:
   MixerComponentBase *filterBase_ = nullptr;
   std::unique_ptr<SceneFilter> sceneFilter_;
+  std::unique_ptr<presonus::mixer_component_port::OwnedMixerResources>
+      ownedResources_;
   presonus::mixer_component_port::MixerState &state_;
   presonus::mixer_component_port::MixerServices &services_;
 };

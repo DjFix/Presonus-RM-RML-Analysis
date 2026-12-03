@@ -85,6 +85,11 @@ public:
         phantomLEDs(phantomControls), deps(&deps) {}
   RackPanelComponent(Presonus::Mixer::MixerComponentBase &, PanelRegistrar &);
   ~RackPanelComponent() override;
+  void uartTest();
+  void driveLEDs(bool);
+  void LEDTest(bool);
+  void burnInTest();
+  void SpiTest();
   void bindDependencies(presonus::rackpanel_port::Dependencies &d) {
     deps = &d;
   }

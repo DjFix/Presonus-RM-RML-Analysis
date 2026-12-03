@@ -11,7 +11,8 @@ public:
   ~ServerComponent() override;
   DECLARE_CORE_CLASS_(0x5376436f, ServerComponent)
   void *castTo(int typeId) override;
-  ServerRootComponent *getRoot();
+  virtual ServerRootComponent *getRoot();
+  void paramChanged(Core::Portable::Parameter *, int) override;
   bool hasServerData() const;
   // Portable default hook. Exact original declaration remains unresolved.
   void notify(const MessageAttributes &);

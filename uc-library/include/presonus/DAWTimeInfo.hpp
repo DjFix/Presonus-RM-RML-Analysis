@@ -2,6 +2,7 @@
 
 #include "core/public/corestringbuffer.h"
 #include "presonus/IDAWTimeInfo.hpp"
+#include "presonus/IDAWTimeInfoFactory.hpp"
 #include <array>
 #include <cstdint>
 #include <memory>
@@ -27,9 +28,9 @@ public:
   ~DAWTimeInfo() override;
   DAWTimeInfo(const DAWTimeInfo &) = delete;
   DAWTimeInfo &operator=(const DAWTimeInfo &) = delete;
-  class Factory {
+  class Factory : public IDAWTimeInfoFactory {
   public:
-    DAWTimeInfo *createTimeInfo();
+    DAWTimeInfo *createTimeInfo() override;
   };
   class FormatTable {
   public:
@@ -153,7 +154,7 @@ public:
   const TimeString *getTransportTime() const;
   void createDeltaTimeEvent(UC::TimeCodeEvent &, int, const TimeString &);
   void updateTimeContext(const UC::MessageAttributes &);
-  void init(DAWClientComponent *);
+  void init(DAWClientComponent *) override;
   void locateTransport(const TimeString &);
   void locateTransportRelative(int);
   void updateTime(const UC::TimeCodeEvent &);

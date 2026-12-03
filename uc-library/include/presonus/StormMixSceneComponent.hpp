@@ -3,7 +3,9 @@
 #include "core/portable/corefilename.h"
 #include "core/public/corestringbuffer.h"
 #include "presonus/delay_timer.hpp"
+#include <array>
 #include <cstdint>
+#include <memory>
 
 namespace Presonus {
 class StormMixSceneComponent;
@@ -27,6 +29,8 @@ struct Timer {
   virtual bool longEnough() const = 0;
   virtual void end() = 0;
 };
+// Explicit production ownership choice; distinct from borrowed configuration.
+struct OwnedTimersTag {};
 struct Recall {
   virtual ~Recall() = default;
   virtual bool recall(unsigned int index) const = 0;
@@ -44,6 +48,9 @@ public:
   static const char *kDefaultName;
   explicit StormMixSceneComponent(presonus::scene_port::Recall &recall)
       : recallBoundary(recall) {}
+  StormMixSceneComponent(presonus::scene_port::Recall &,
+                         presonus::scene_port::OwnedTimersTag);
+  ~StormMixSceneComponent() override;
   class Delegate; // Original nested identity; declaration/layout unresolved.
   // Provisional void source-port return; original return declaration
   // unresolved.
@@ -84,6 +91,10 @@ public:
   std::uint32_t recalledIndex() const { return selectedIndex; }
 
 private:
+  // Native constructor establishes 17 distinct DelayTimer(1.0f) owners.
+  // Storage is a source-port choice, not original vector/ARM layout.
+  std::array<std::unique_ptr<Presonus::DelayTimer>, 17> ownedTimers_;
+  std::array<Presonus::DelayTimer *, 17> ownedTimerViews_{};
   Panel::PresetNameManager *presetNames = nullptr;
   Delegate *originalDelegate =
       nullptr; // Borrowed; distinct from port delegate.

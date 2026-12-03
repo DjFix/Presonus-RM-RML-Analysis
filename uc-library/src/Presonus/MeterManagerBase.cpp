@@ -9,7 +9,7 @@ void MeterManagerBase::deleteAll(Core::Vector<MeterMaid *> &roster) {
   const int count = roster.count();
   for (int i = 0; i < count; ++i)
     delete roster.at(i);
-  roster.removeAll();
+  roster.resize(0);
 }
 
 void MeterManagerBase::processMeters(bool) {}

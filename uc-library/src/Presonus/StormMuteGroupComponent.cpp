@@ -77,6 +77,8 @@ bool StormMuteGroupComponent::isParamInAnyMuteGroup(
   return state.allGroup->state.members.contains(parameter);
 }
 StormMuteGroupComponent::~StormMuteGroupComponent() {
+  if (lifecycle)
+    cleanup();
   // Source-port lifecycle: detach borrowed provider observers before
   // destruction.
   for (int i = 0; i < state.groups.count(); ++i)
@@ -85,6 +87,22 @@ StormMuteGroupComponent::~StormMuteGroupComponent() {
   if (auto *g = state.allGroup;
       g && g->state.alternateStatus && !state.groups.contains(g))
     g->state.alternateStatus->removeObserver(this);
+  if (lifecycle) {
+    // Native append-order owning groups precede all store timers. Explicit
+    // reset avoids std::vector<unique_ptr>'s reverse element destruction order.
+    for (auto &object : ownedGroups)
+      object.reset();
+    for (auto &timer : ownedTimers)
+      timer.reset();
+    for (auto &adapter : ownedAdapters)
+      adapter.reset();
+    nativeGroups.resize(0);
+    state.groups.empty();
+    state.allGroup = nullptr;
+    state.storeTimers.empty();
+    // Real embedded release then action timer destruction matches member order.
+    lifecycle.reset();
+  }
 }
 void StormMuteGroupComponent::cleanup() {
   const int count = state.cleanupParameters.count();

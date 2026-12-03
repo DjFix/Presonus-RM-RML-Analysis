@@ -5,6 +5,7 @@ import hashlib
 import importlib.util
 import json
 import os
+import pathlib
 from pathlib import Path
 import sys
 import tempfile
@@ -258,5 +259,48 @@ class ResumeTests(unittest.TestCase):
         self.put('artifact','changed executable')
         with self.assertRaisesRegex(ValueError,'Compiled artifact'):m.verify_review(self.root,self.review,True)
 
+
+
+# Reviewed2099 evolution: exact producer provenance and finite assertion targets.
+class EvolutionTests(unittest.TestCase):
+ def test_only_exact2099_generation_and_preserved2078(self):
+  self.assertEqual(m.expected_run_suites({'expected_suites':2078}),2078)
+  self.assertEqual(m.expected_run_suites({'expected_suites':2099,'original_commands':{'path':'evidence/recovery/2026-12-03/implementation-intake-linux16-retry03/commands.json'}}),2099)
+  for review in [{'expected_suites':2100},{'expected_suites':2099,'original_commands':{'path':'some-other-fullrun'}}]:
+   with self.assertRaises(ValueError):m.expected_run_suites(review)
+ def test_historical_identity_preserved_unknown_and_drift_rejected(self):
+  base=ROOT/'temp/test-work/resume2099-identity';base.mkdir(parents=True,exist_ok=True)
+  with tempfile.TemporaryDirectory(dir=base)as tmp:
+   root=pathlib.Path(tmp);canonical=root/'uc-library/tools/recovery/linux15_guard_resume.py';canonical.parent.mkdir(parents=True);canonical.write_bytes(b'current executed producer')
+   archive=root/'archive/old.py';archive.parent.mkdir();archive.write_bytes(b'old actually executed producer');h=m.sha(archive);producer={'path':'uc-library/tools/recovery/linux15_guard_resume.py','sha256':h}
+   with patch.dict(m.HISTORICAL_RESUME_PRODUCERS,{h:{'path':'archive/old.py','sha256':h}},clear=True):
+    result=m.verify_recorded_producer(root,producer);self.assertEqual(result['mode'],'historical_identity_only');self.assertFalse(result['current_freshness_waived']);self.assertEqual(result['recorded'],producer)
+    archive.write_bytes(b'tampered')
+    with self.assertRaisesRegex(ValueError,'Archived historical'):m.verify_recorded_producer(root,producer)
+    with self.assertRaisesRegex(ValueError,'Unknown historical'):m.verify_recorded_producer(root,dict(producer,sha256='0'*64))
+ def test_archived_producer_does_not_skip_current_source_freshness(self):
+  producer={'path':'uc-library/tools/recovery/linux15_guard_resume.py','sha256':'a'*64};review={'version':1};union={'producer':producer,'review':{'path':'review','sha256':'b'*64},'approved_review':{'path':'approved','sha256':'c'*64},'result':{},'mode':'bounded_failed_test_resume'}
+  def load(root,ref):return union if ref['path']=='union' else review
+  with patch.object(m,'load',side_effect=load),patch.object(m,'verify_recorded_producer',return_value={'mode':'historical_identity_only'}),patch.object(m,'verify_review',side_effect=ValueError('stale current source'))as check:
+   with self.assertRaisesRegex(ValueError,'stale current source'):m.verify_union(ROOT,{'path':'union','sha256':'d'*64})
+   check.assert_called_once_with(ROOT,review,True)
+ def test_exact_three_flag_insertions_only(self):
+  lines=['target_compile_options('+t+' PRIVATE -O2 -MD)'for t in sorted(m.FINITE2099_TARGETS)];text='\n'.join(lines)+'\n';change={'substitutions':[{'before':line,'after':line.replace(' PRIVATE ',' PRIVATE -UNDEBUG ',1),'count':1}for line in lines]};out=m.verify_finite_flag_text(text,change);self.assertEqual(out.count('-UNDEBUG'),3)
+  for mutate in ('extra-code','wrong-target','missing'):
+   bad=copy.deepcopy(change)
+   if mutate=='extra-code':bad['substitutions'][0]['after']+=' # weaken'
+   elif mutate=='wrong-target':bad['substitutions'][0]['before']=lines[0].replace('Replay','Other')
+   else:bad['substitutions'].pop()
+   with self.subTest(mutate=mutate),self.assertRaises(ValueError):m.verify_finite_flag_text(text,bad)
+ def test_finite_driver_closure_allows_only_actual_three_target_configs(self):
+  base=ROOT/'temp/test-work/resume2099-closure';base.mkdir(parents=True,exist_ok=True)
+  with tempfile.TemporaryDirectory(dir=base)as tmp:
+   root=pathlib.Path(tmp);build=root/'temp/build';build.mkdir(parents=True);target='PlanFinalPanelFrontWrappersReplay';source='uc-library/tests/implementation_intake_shared_next/panel_front_wrappers/Replay.cpp';obj='temp/build/CMakeFiles/'+target+'.dir/driver.o';entry={'file':str(root/source),'directory':str(build),'command':'c++ -c '+str(root/source)+' -o '+str(root/obj)};test={'name':'actual-front','command':[str(build/target)],'properties':[]}
+   def put(name,value):
+    p=root/name;p.write_text(json.dumps(value));return{'path':name,'sha256':m.sha(p)}
+   table=put('compile.json',[entry]);inv=put('inventory.json',{'tests':[test]});record={'source':source,'compile_entries':[entry],'tests':[test],'targets':[target]};closure=put('closure.json',{'compile_commands':table,'inventory':inv,'records':[record]});review={'expected_suites':2099,'build':'temp/build','test_artifact_changes':[{'path':obj}],'test_target_closure':closure}
+   allowed,consumers=m.exact_test_artifacts(root,review,{'actual-front':test});self.assertIn('temp/build/CMakeFiles/'+target+'.dir/flags.make',allowed);self.assertEqual(consumers[obj],{'actual-front'})
+   record['source']=source.replace('panel_front_wrappers','unrelated_driver');review['test_target_closure']=put('badclosure.json',{'compile_commands':table,'inventory':inv,'records':[record]})
+   with self.assertRaisesRegex(ValueError,'Non-test source'):m.exact_test_artifacts(root,review,{'actual-front':test})
 
 if __name__=='__main__':unittest.main()

@@ -4,14 +4,7 @@
 #include "presonus/MeterManagerBase.hpp"
 namespace presonus::meter {
 struct ManagerSourcePortTag {};
-struct ManagerRosters {
-  Core::Vector<Presonus::MeterMaid *> primary, sections, secondary;
-  int word1564 = 0, word156c = 0, word1570 = 0, word1574 = 0, word1578 = 0;
-  ManagerRosters() = default;
-  ManagerRosters(const ManagerRosters &) = delete;
-  ManagerRosters &operator=(const ManagerRosters &) = delete;
-  ~ManagerRosters();
-};
+
 } // namespace presonus::meter
 namespace Presonus {
 // Independent tagged state integration; no original constructor or layout
@@ -23,11 +16,20 @@ public:
                UC::INetworkManager &network,
                presonus::meter::ManagerRosters &rosters)
       : MeterManagerBase(environment, network), rosters_(rosters) {}
+  MeterManager(presonus::meter::OwnedRostersTag, presonus::meter::Environment *,
+               UC::INetworkManager &);
+  ~MeterManager() override;
   MeterMaid *getMeterMaid(int index, int selector, int kind);
+  // Independent shared source-port implementation; original method above
+  // remains the real production entry and delegates here without behavior
+  // change.
+  static MeterMaid *sourcePortGetMeterMaid(presonus::meter::ManagerRosters &,
+                                           int index, int selector, int kind);
   void getProperty(Core::Property &);
   void release();
 
 private:
   presonus::meter::ManagerRosters &rosters_;
+  bool ownsRosters_ = false;
 };
 } // namespace Presonus

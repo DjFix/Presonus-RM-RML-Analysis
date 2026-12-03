@@ -18,6 +18,10 @@ public:
   // Real canonical base destruction preserves its borrowed state and services.
   // Compile this implementation with -fno-sized-deallocation to retain the
   // observed unsized global delete boundary in the generated D0 variant.
+  BeastMixerComponent(
+      SourcePortConstruction,
+      std::unique_ptr<presonus::mixer_component_port::OwnedMixerResources>,
+      presonus::mixer_component_port::MixerServices &);
   ~BeastMixerComponent() override;
 };
 } // namespace Presonus::Mixer

@@ -3,6 +3,7 @@
 #include "core/system/coredebug.h"
 #include "presonus/mixer/DigitalInputComponent.hpp"
 #include "presonus/mixer/NetworkSetupComponent.hpp"
+#include "presonus/mixer/OwnedMixerResources.hpp"
 #include "presonus/mixer/PermissionsComponent.hpp"
 #include "presonus/uc/client_typed_origins.hpp"
 #include "presonus/uc/message_attributes.hpp"
@@ -11,6 +12,30 @@
 #include <stdexcept>
 
 namespace Presonus::Mixer {
+namespace {
+presonus::mixer_component_port::MixerState &requireOwnedMixerState(
+    const std::unique_ptr<presonus::mixer_component_port::OwnedMixerResources>
+        &p) {
+  if (!p)
+    throw std::invalid_argument("owned mixer resources required");
+  return p->state();
+}
+} // namespace
+MixerComponent::MixerComponent(
+    presonus::mixer_component_port::MixerState &state,
+    presonus::mixer_component_port::MixerServices &services)
+    : state_(state), services_(services) {}
+MixerComponent::MixerComponent(
+    std::unique_ptr<presonus::mixer_component_port::OwnedMixerResources>
+        resources,
+    presonus::mixer_component_port::MixerServices &services)
+    : ownedResources_(std::move(resources)),
+      state_(requireOwnedMixerState(ownedResources_)), services_(services) {}
+MixerComponent::~MixerComponent() {
+  sceneFilter_.reset();
+  ownedResources_.reset();
+}
+
 void MixerComponent::paramChanged(Core::Portable::Parameter *parameter,
                                   int flags) {
   services_.serverParamChanged(*this, parameter, flags);

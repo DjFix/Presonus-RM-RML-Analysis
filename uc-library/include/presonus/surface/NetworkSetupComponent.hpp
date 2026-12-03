@@ -7,6 +7,7 @@
 #include <memory>
 namespace Presonus {
 class WIFIManager;
+class PageComponent;
 namespace Surface {
 class MidiMixerHandler;
 }
@@ -75,6 +76,8 @@ struct SurfaceNetworkState {
   Core::Portable::SettingFile *settings = nullptr;
   const char *settingsSection = "networksetup";
   Presonus::Surface::MidiMixerHandler *midiHandler = nullptr;
+  // Borrowed actual page visibility adapter; independent source-port field.
+  const Presonus::PageComponent *page = nullptr;
 };
 } // namespace presonus::surface
 namespace Presonus::Surface {
@@ -119,6 +122,9 @@ public:
   void selectMixer(UC::NetworkItem *, int);
   void selectDAW(UC::NetworkItem *, int);
   void setupListModel();
+  // Original callback/helper names; void returns remain portable choices.
+  void networkChanged(const Presonus::WIFIManager &);
+  void setupLocalIP(); // requires a live real page visibility binding
   void adaptorConfigChanged(const Presonus::WIFIManager &);
   void onIdle() override;
   void onNetworkShutdown();
