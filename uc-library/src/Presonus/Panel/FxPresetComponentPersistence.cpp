@@ -102,7 +102,6 @@ FXPresetRecallComponent::~FXPresetRecallComponent() {
     loaded.removeObserver(this);
     type.removeObserver(this);
   }
-  if (auto *cache = services.lookupCache(category))
-    cache->delegates.remove(this);
+  services.detachCacheObserver(category, this);
 }
 } // namespace Presonus::Panel

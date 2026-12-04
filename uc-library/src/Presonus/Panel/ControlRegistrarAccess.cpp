@@ -1,12 +1,17 @@
+#include "presonus/panel/RegistrarOwnedLifecycle.hpp"
 #include "presonus/panel/registrar_group_registry.hpp"
 #include "presonus/surface_panel/ControlHelpers.hpp"
 #include <cassert>
 namespace Presonus::Panel {
 int ControlRegistrar::count() const {
+  if (ownedLifecycle_)
+    return ownedLifecycle_->groups.count();
   assert(groupRegistry_);
   return groupRegistry_->groups.count();
 }
 ControlGroup *ControlRegistrar::at(int index) const {
+  if (ownedLifecycle_)
+    return ownedLifecycle_->groups.at(index);
   assert(groupRegistry_);
   const auto &groups = groupRegistry_->groups;
   if (index >= 0 && index < groups.count())
@@ -17,10 +22,9 @@ ControlGroup *ControlRegistrar::at(int index) const {
 }
 
 ControlGroup *ControlRegistrar::findGroup(int groupId) const {
-  assert(groupRegistry_);
-  const auto &groups = groupRegistry_->groups;
-  for (int index = 0; index < groups.count(); ++index) {
-    auto *group = groups.at(index);
+  assert(ownedLifecycle_ || groupRegistry_);
+  for (int index = 0; index < count(); ++index) {
+    auto *group = at(index);
     if (presonus::panel_binding::ControlGroupAccess::groupId(*group) == groupId)
       return group;
   }

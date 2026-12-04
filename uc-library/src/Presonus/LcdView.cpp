@@ -12,6 +12,15 @@ LcdView::~LcdView() {
     observer->onDestroyed(*this);
 }
 
+void LcdView::bindObserver(ILcdViewObserver *value) {
+  if (observer == value)
+    return;
+  auto *previous = observer;
+  observer = value;
+  if (previous)
+    previous->onObserverDetached(*this);
+}
+
 void LcdView::setFocusView(Core::Portable::View *view) {
   RootView::setFocusView(view);
   if (observer) {

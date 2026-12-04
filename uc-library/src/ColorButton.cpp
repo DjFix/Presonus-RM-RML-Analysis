@@ -25,13 +25,19 @@ void ColorButton::draw(const Core::Portable::DrawEvent &event) {
 
   if (channel->getColorIndex() != 0) {
     event.graphics.fillRect(client, channel->getColor());
-  } else if (fallbackBitmap_) {
+  } else if (auto *bitmap =
+                 fallbackBitmap_ ? fallbackBitmap_ : getImage().getBitmap()) {
     Core::Rect source;
-    fallbackBitmap_->getFrame(source);
-    event.graphics.drawBitmap(Core::Point(0, 0), *fallbackBitmap_, source);
+    bitmap->getFrame(source);
+    event.graphics.drawBitmap(Core::Point(0, 0), *bitmap, source);
   } else {
     event.graphics.fillRect(client, getStyle().getBackColor());
   }
   if (isFocused())
     drawFocusFrame(event);
+}
+
+ColorButton::~ColorButton() {
+  if (colorParameter_)
+    colorParameter_->removeObserver(this);
 }

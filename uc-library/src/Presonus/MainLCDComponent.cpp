@@ -10,6 +10,7 @@ MainLCDComponent::MainLCDComponent()
 MainLCDComponent::~MainLCDComponent() {
   if (state.lcd && state.viewObserverSlot)
     *state.viewObserverSlot = nullptr;
+  viewObserver.detach();
   state.current = nullptr;
   // CCL vectors own their buffers, not the borrowed pointer elements.
   state.pages.removeAll();
@@ -77,9 +78,13 @@ void MainLCDComponent::onDestroyed(const LcdView &view) {
     state.lcd = nullptr;
 }
 void MainLCDComponent::setLcdView(LcdView *view) {
+  viewObserver.detach();
   state.lcd = view;
-  if (view)
+  if (view) {
     requireApplication().observeView(view, *this);
+    // Existing application hook remains; the component owns its typed observer.
+    viewObserver.bind(view);
+  }
 }
 void MainLCDComponent::stopTextInput(bool canceled) const {
   if (state.lcd)
@@ -111,3 +116,37 @@ void MainLCDComponent::selectedChannelUpdated() {}
 
 void MainLCDComponent::onFocusControlChanged(Core::Portable::Control *) {}
 } // namespace Presonus
+
+namespace presonus::mainlcd_port {
+void ViewObserver::bind(Presonus::LcdView *value) {
+  if (view == value)
+    return;
+  detach();
+  view = value;
+  if (view)
+    view->bindObserver(this);
+}
+void ViewObserver::detach() {
+  if (view) {
+    auto *previous = view;
+    view = nullptr;
+    previous->bindObserver(nullptr);
+  }
+}
+void ViewObserver::onDestroyed(const Presonus::LcdView &value) {
+  if (view == &value) {
+    view = nullptr;
+    owner.onDestroyed(value);
+  }
+}
+void ViewObserver::onObserverDetached(const Presonus::LcdView &value) {
+  // Source-port safety extension: foreign replacement relinquishes the view.
+  if (view == &value) {
+    view = nullptr;
+    owner.onDestroyed(value);
+  }
+}
+void ViewObserver::onFocusControlChanged(Core::Portable::Control *control) {
+  owner.onFocusControlChanged(control);
+}
+} // namespace presonus::mainlcd_port

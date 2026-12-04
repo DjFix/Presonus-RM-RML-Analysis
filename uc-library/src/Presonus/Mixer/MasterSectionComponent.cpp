@@ -3,6 +3,7 @@
 #include <cstdint>
 #include <cstdio>
 #include <cstring>
+#include <stdexcept>
 namespace {
 using Core::Portable::ListParam;
 std::string selected(ListParam &list) {
@@ -15,6 +16,33 @@ std::string numbered(const std::string &prefix, int i) {
 }
 } // namespace
 namespace Presonus::Mixer {
+// Independent source-port resource composition, not native field layout.
+struct MasterSectionComponent::Owned {
+  Presonus::DelayTimer timer{1.f};
+  Core::Vector<Core::Portable::Parameter *> selectors{0, 5};
+  explicit Owned(Core::Portable::Component &parameters) {
+    for (int tag : {20, 19, 18, 21}) {
+      auto *parameter = parameters.getParameterByTag(tag);
+      if (!parameter)
+        throw std::invalid_argument(
+            "Master owned lifecycle requires selector parameters");
+      if (!selectors.add(parameter))
+        throw std::bad_alloc();
+    }
+  }
+};
+MasterSectionComponent::MasterSectionComponent(
+    presonus::mixer_port::MasterBindings &bindings)
+    : b(bindings) {}
+MasterSectionComponent::MasterSectionComponent(
+    presonus::mixer_port::MasterOwnedLifecycle,
+    presonus::mixer_port::MasterBindings &bindings)
+    : owned_(std::make_unique<Owned>(bindings.parameters)), b(bindings) {}
+MasterSectionComponent::~MasterSectionComponent() { owned_.reset(); }
+Presonus::DelayTimer &MasterSectionComponent::timer() {
+  return owned_ ? owned_->timer : b.timer;
+}
+
 void MasterSectionComponent::processLinkEvent(Presonus::Intercom::LinkEvent &) {
 }
 void MasterSectionComponent::populateRouteList(int tag) {
@@ -198,7 +226,7 @@ void MasterSectionComponent::doUpdates() {
 }
 void MasterSectionComponent::onIdle() {
   b.targetedIdle();
-  if (b.timer.isLongEnoughYet())
+  if (timer().isLongEnoughYet())
     p(11).setValue(1.f, false);
 }
 } // namespace Presonus::Mixer

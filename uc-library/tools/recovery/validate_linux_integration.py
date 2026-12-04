@@ -40,6 +40,7 @@ def main():
     parser.add_argument('--local-symbol-policy', type=Path)
     parser.add_argument('--prior-local-symbol-bundle', type=Path)
     parser.add_argument('--local-symbol-output', type=Path)
+    parser.add_argument('--mixer-local5-policy', type=Path, help='Explicit finite RM Mixer local5 source-port policy; requires existing UpgradeTask role options')
     args = parser.parse_args()
     root, library, build, out = (p.resolve() for p in
         (args.repository, args.library, args.build, args.evidence))
@@ -133,10 +134,14 @@ def main():
             '--repository', root, '--build', build, '--prefix', prefix,
             '--integration-evidence', out, '--prior-bundle', args.prior_local_symbol_bundle.resolve(),
             '--policy', args.local_symbol_policy.resolve(), '--out', args.local_symbol_output.resolve(),
-            '--barrier-released'])
+            '--barrier-released']+(['--force-fresh-role'] if args.mixer_local5_policy else []))
+        if args.mixer_local5_policy:
+            mixer_out=args.local_symbol_output.resolve()/'mixer-local5'
+            run('local-symbol-mixer-role', [python, '-B', library/'tools/recovery/prepare_mixer_local5_role.py', '--build', build, '--prefix', prefix, '--integration-evidence', out, '--policy', args.mixer_local5_policy.resolve(), '--out', mixer_out, '--barrier-released'])
+            run('local-symbol-provider-manifest', [python, '-B', library/'tools/recovery/prepare_finite_local_manifest.py', '--repository', root, '--build', build, '--prefix', prefix, '--upgrade-bundle', args.local_symbol_output.resolve(), '--mixer-bundle', mixer_out, '--out', args.local_symbol_output.resolve()])
         local_args=['--local-symbol-receipts',args.local_symbol_output.resolve()]
     else:
-        assert not args.prior_local_symbol_bundle and not args.local_symbol_output
+        assert not args.prior_local_symbol_bundle and not args.local_symbol_output and not args.mixer_local5_policy
     run('role-audit', [python, '-B', library/'tools/recovery/audit_role_build_basic_activity.py',
         root, '--build', build, '--prefix', prefix]+local_args)
     run('installed-audit', [python, '-B', library/'tools/audit_install.py', '--library', library,

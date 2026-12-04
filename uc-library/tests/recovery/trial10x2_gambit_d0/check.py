@@ -17,7 +17,8 @@ def run(argv,**kw):
  out=p.stdout.decode();err=p.stderr.decode();COMMANDS.append(dict(argv=argv,returncode=p.returncode,seconds=time.monotonic()-before,stdout=out,stderr=err));print(json.dumps(argv),flush=True)
  assert p.returncode==0,(out,err);return out
 
-def bindings(transition_path=None, transition_sha=None, canonical_binding=None):
+SYSTEM_SUCCESSOR = None
+def bindings(transition_path=None, transition_sha=None, canonical_binding=None, executable=None, integration=None):
  assert bool(transition_path)==bool(transition_sha),'Both canonical transition arguments required'
  current={};transition=None
  if transition_path:
@@ -41,7 +42,14 @@ def bindings(transition_path=None, transition_sha=None, canonical_binding=None):
  assert sha(TRANSITIVE)==TRANSITIVE_SHA
  m=json.loads(MANIFEST.read_text());approval=MANIFEST.with_name('ROOT_APPROVAL.json');a=json.loads(approval.read_text())
  for v in m['archives'].values():assert sha(v['frozen_read_path'])==v['sha256']
- for v in m['system_libraries']:assert sha(v['path'])==v['sha256']
+ global SYSTEM_SUCCESSOR
+ if canonical_binding is not None and integration and Path(integration).resolve() == (R/'uc-library/validation/integration.json').resolve():
+  import sys
+  sys.path.insert(0,str(R/'uc-library/tools/recovery'))
+  from reviewed_system_provider_successor import validate
+  SYSTEM_SUCCESSOR = validate(R, MANIFEST, MANIFEST_SHA, {'path': 'evidence/recovery/2026-12-04/next24-gambit-provider-successor/DIRECT-SYSTEM-SUCCESSOR.json', 'sha256': '290c3c708803d8eca6a0df776851fd82e14cd703abbe5a928ece155b8813473e'}, TASK, executable)
+ else:
+  for v in m['system_libraries']:assert sha(v['path'])==v['sha256']
  read=json.loads((R/'temp/recovery-work/trial10x2-20261115/READ_INPUTS-prepared01-trial10x2_gambit.json').read_text())
  for path,v in {**m['read_inputs'],**read,**json.loads(TRANSITIVE.read_text())['read_inputs']}.items():
   if path.startswith(('uc-library/include/','uc-library/src/','third_party/')):
@@ -108,7 +116,7 @@ def main():
  exe=Path(a.exe) if a.exe else O/'replay';obj=Path(a.object) if a.object else O/'production.o'
  if a.mode=='format':print(run(['uc-library/.venv/bin/clang-format','--version']));run(['uc-library/.venv/bin/clang-format','--style=file','--fallback-style=LLVM','--dry-run','--Werror',*OWNED]);return
  canonical_binding=_current_canonical_binding(R,a.object,a.exe,a.integration,SOURCE,('uc-library/src/Presonus/Panel/RackPanelComponent.cpp',))
- m,approval,transition=bindings(a.canonical_transition,a.canonical_transition_sha,canonical_binding)
+ m,approval,transition=bindings(a.canonical_transition,a.canonical_transition_sha,canonical_binding,exe,a.integration)
  if a.mode=='compile':
   assert not a.exe and not a.object,'Compile only owned scratch; explicit canonical inputs are read-only'
   run([*FLAGS,'-MMD','-MF',str(obj)+'.d','-c',SOURCE,'-o',obj]);driver=O/'replay.o';run([*FLAGS,'-MMD','-MF',str(driver)+'.d','-c',T/'Replay.cpp','-o',driver])
@@ -157,6 +165,7 @@ def main():
  limits=['Original complete constructor, derived members/inheritance/layout/vtables/EH and ARM ABI unresolved; independent SourcePortConstruction tag is not an original constructor claim.','Host RackPanelComponent provider and CCL 5.0 source-preferred behavior intentionally replace boundary implementations; no original base binary behavior or native object-construction equivalence claim.','Only valid normal destruction; null, corrupt, concurrent, exception and hardware cases excluded. Unused borrowed dependency service methods abort if touched; no fake cleanup implementation.','Native vptr offsets/values are observed only; portable compiler emits host vptr layout and return convention. D2 emitted host alias receives no new original identity credit.']
  entry=dict(original_elf_sha256=native.SHA,mangled=native.NAME,sources=app,repository_sources=provider,domain=domain,declaration_uncertainties=limits,portable_ready=False,cpp_compiled=True,mangling_namespace_checked=True,canonical_binding_pending=True)
  proof=dict(version=1,task_id=TASK,session_id='/root/trial10x2_gambit',utc=datetime.datetime.now(datetime.timezone.utc).isoformat(),compiled=True,cpp_compiled=True,compiled_mangled_names_matched=True,mangling_namespace_checked=True,cpp_differential_passed=True,formatting_verified=True,native_behavior_verified=True,fresh_native_execution=True,original_declaration_verified=False,original_arm_abi_verified=False,hardware_verified=False,portable_ready=False,canonical_binding_pending=True,domain=domain,limitations=limits,sources=app,repository_sources=provider,source_sha256={f:sha(R/f) for f in sorted(files)},ranges=[fresh['range']],native_observations=fresh,canonical_binding_transition=dict(path=a.canonical_transition,sha256=a.canonical_transition_sha,record=transition) if transition else None,provider_manifest=dict(path=str(MANIFEST),sha256=sha(MANIFEST)),compiler_transitive_binding=dict(path=str(TRANSITIVE),sha256=sha(TRANSITIVE),record=json.loads(TRANSITIVE.read_text())),provider_approval=dict(path=str(approval),sha256=sha(approval)),provider_archives=m['archives'],object=dict(path=str(obj),sha256=sha(obj)),executable=dict(path=str(exe),sha256=sha(exe)),compiled_dependency_bindings=compiled_bindings,native_provider_commands=[[str(exe),'provider',native.VARIANT,str(c['n'])] for c in fresh['cases']],compiled_symbols=syms,d0_object_disassembly=dis,d0_executable_disassembly=exe_dis,formatter_version=run(['uc-library/.venv/bin/clang-format','--version']).strip(),compiler_version=run(['/usr/bin/c++','--version']).splitlines()[0],unicorn_version=__import__('unicorn').__version__,binary_provenance=dict(mode='supplied_binary_inspection_and_execution' if a.exe or a.object else 'worker_local_binary_inspection_and_execution',current_source_closure_scope='Fresh GCC -MM binds current source inputs only; canonical integration must bind supplied build provenance',worker_compile_history=None if a.exe or a.object else (dict(path=str(O/'compile-commands.json'),sha256=sha(O/'compile-commands.json'),scope='Historical local build commands; not evidence supplied canonical binary was compiled by this replay') if (O/'compile-commands.json').exists() else None)),fresh_dependency_queries=dependency_queries,commands=COMMANDS,tool_inputs={f:sha(f) for f in ['/usr/bin/c++','/usr/bin/nm','/usr/bin/objdump']},integration=dict(path=a.integration,sha256=sha(a.integration)) if a.integration else None,proposed_readiness=dict(ready=[],pending=[entry]))
+ proof['reviewed_system_provider_successor']=SYSTEM_SUCCESSOR
  _attach_current_canonical(proof,canonical_binding)
  Path(a.out).parent.mkdir(parents=True,exist_ok=True);Path(a.out).write_text(json.dumps(proof,indent=2)+'\n')
 if __name__=='__main__':main()

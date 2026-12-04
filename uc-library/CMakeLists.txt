@@ -360,6 +360,8 @@ set(PRESONUS_UC_PUBLIC_HEADERS
   presonus/surface/SLMappingState.hpp
   presonus/ChannelGroupFilter.hpp
   presonus/panel/PanelRegistrar.hpp
+  presonus/panel/RegistrarOwnedLifecycle.hpp
+  presonus/panel/RegistrarGroupConstruction.hpp
   presonus/surface/MarkerPageComponent.hpp
   presonus/surface/DAWDialogHandler.hpp
   presonus/mixer/AudioSetup.hpp
@@ -963,3 +965,11 @@ install(FILES "${PRESONUS_REPOSITORY_ROOT}/temp/tool-env/curl-dev/root/usr/share
 if(BUILD_TESTING)
   include(cmake/tests/CurrentPackage67.cmake)
 endif()
+
+if(BUILD_TESTING)
+  include(cmake/tests/Next19Independent.cmake)
+endif()
+
+include(cmake/tests/Next22MainLCD.cmake)
+
+include(cmake/tests/Next24Color.cmake)

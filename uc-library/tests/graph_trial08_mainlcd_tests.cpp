@@ -3,6 +3,7 @@
 #include <cstdint>
 #include <cstdlib>
 #include <iostream>
+#include <memory>
 #include <string>
 #include <vector>
 namespace {
@@ -84,6 +85,14 @@ int main(int argc, char **argv) {
   App app;
   app.lookup = reinterpret_cast<Presonus::PageComponent *>(number(8));
   app.tag = static_cast<int>(number(9));
+  // Typed registration needs real view storage. Keep historical numeric fixture
+  // identities only at the input/output boundary; this does not verify original
+  // LcdView constructor enum/ABI declarations.
+  std::unique_ptr<Presonus::LcdView> typedView;
+  if (target == 5 && arg)
+    typedView = std::make_unique<Presonus::LcdView>(
+        Core::Rect(0, 0, 8, 8), Core::kBitmapRGBAlpha,
+        Core::Portable::RootView::kOffscreenMode);
   Presonus::MainLCDComponent component(app, state);
   std::uintptr_t result = 0;
   switch (target) {
@@ -101,7 +110,7 @@ int main(int argc, char **argv) {
     component.onDestroyed(*reinterpret_cast<const Presonus::LcdView *>(arg));
     break;
   case 5:
-    component.setLcdView(reinterpret_cast<Presonus::LcdView *>(arg));
+    component.setLcdView(typedView.get());
     break;
   case 6:
     component.stopTextInput(arg);
@@ -121,8 +130,10 @@ int main(int argc, char **argv) {
   default:
     return 65;
   }
-  std::cout << result << ' ' << reinterpret_cast<std::uintptr_t>(state.lcd)
-            << ' ' << app.observer;
+  const auto lcdIdentity = typedView && state.lcd == typedView.get()
+                               ? arg
+                               : reinterpret_cast<std::uintptr_t>(state.lcd);
+  std::cout << result << ' ' << lcdIdentity << ' ' << app.observer;
   for (const auto &entry : trace)
     std::cout << ' ' << entry;
   std::cout << '\n';

@@ -23,6 +23,12 @@ struct FxRecallServices {
   virtual void presetInfo(char *name, int capacity, unsigned int slot,
                           const char *category) = 0;
   virtual FxRecallCache *lookupCache(const char *category) = 0;
+  // Source-port lifetime boundary: remove the real callback registration before
+  // the child enters provider/base teardown. Services must outlive the child.
+  virtual void detachCacheObserver(const char *category, void *child) {
+    if (auto *cache = lookupCache(category))
+      cache->delegates.remove(child);
+  }
 };
 } // namespace presonus::fx_preset_recall_port
 namespace Presonus::Panel {

@@ -1,5 +1,8 @@
 #!/usr/bin/env python3
 """Small synthetic raw-receipt tests; no CTest/native/build execution."""
+import ast
+import re
+import shlex
 import copy
 import hashlib
 import importlib.util
@@ -302,5 +305,226 @@ class EvolutionTests(unittest.TestCase):
    allowed,consumers=m.exact_test_artifacts(root,review,{'actual-front':test});self.assertIn('temp/build/CMakeFiles/'+target+'.dir/flags.make',allowed);self.assertEqual(consumers[obj],{'actual-front'})
    record['source']=source.replace('panel_front_wrappers','unrelated_driver');review['test_target_closure']=put('badclosure.json',{'compile_commands':table,'inventory':inv,'records':[record]})
    with self.assertRaisesRegex(ValueError,'Non-test source'):m.exact_test_artifacts(root,review,{'actual-front':test})
+
+class Finite2107(unittest.TestCase):
+ def review(self):return dict(expected_suites=2107,source_changes=[],**copy.deepcopy(m.FINITE2107_REFS))
+ def test_exact_profile(self):self.assertEqual(m.expected_run_suites(self.review()),2107)
+ def test_other_generation_rejected(self):
+  x=self.review();x['expected_suites']=2108
+  with self.assertRaises(ValueError):m.expected_run_suites(x)
+ def test_other_run_rejected(self):
+  x=self.review();x['original_commands']['path']='other/commands.json'
+  with self.assertRaises(ValueError):m.expected_run_suites(x)
+ def test_tampered_frozen_inventory_rejected(self):
+  x=self.review();x['original_inventory']['sha256']='0'*64
+  with self.assertRaises(ValueError):m.expected_run_suites(x)
+ def test_test_artifacts_rejected(self):
+  x=self.review();x['test_artifact_changes']=[{'path':'test.o'}]
+  with self.assertRaises(ValueError):m.expected_run_suites(x)
+ def test_test_body_rejected(self):
+  x=self.review();x['source_changes']=[{'kind':'test-adapter'}]
+  with self.assertRaises(ValueError):m.expected_run_suites(x)
+ def test_partial_and_tail_rejected(self):
+  for key in ('partial_retry','tail_continuation'):
+   x=self.review();x[key]={}
+   with self.assertRaises(ValueError):m.expected_run_suites(x)
+ def fixture(self):
+  names={'a':{'command':['python','a.py']},'b':{'command':['python','b.py']}}
+  text='1/2 Testing: a\nCommand: "python" "a.py"\nTest Passed.\n2/2 Testing: b\nCommand: "python" "b.py"\nTest Failed.\n'
+  statuses={'a':{'passed':True},'b':{'passed':False}}
+  return names,text.replace('\nTest ', '\nDirectory: /synthetic\nTest '),statuses
+ def detailed(self,text,names,statuses):
+  scratch=ROOT/'temp/test-work/next24-retry-proposal';scratch.mkdir(parents=True,exist_ok=True)
+  with tempfile.TemporaryDirectory(dir=scratch) as d:
+   p=pathlib.Path(d)/'LastTest.log';p.write_text(text);return m.detailed_results(p,set(names),names,statuses)
+ def test_detailed_success_failure_preserved(self):
+  names,text,status=self.fixture();self.assertTrue(self.detailed(text,names,status))
+ def test_detailed_wrong_command_rejected(self):
+  n,t,s=self.fixture()
+  with self.assertRaises(ValueError):self.detailed(t.replace('a.py','other.py'),n,s)
+ def test_detailed_missing_result_rejected(self):
+  n,t,s=self.fixture()
+  with self.assertRaises(ValueError):self.detailed(t.replace('Test Failed.',''),n,s)
+ def test_detailed_fabricated_pass_rejected(self):
+  n,t,s=self.fixture()
+  with self.assertRaises(ValueError):self.detailed(t.replace('Test Failed.','Test Passed.'),n,s)
+ def test_detailed_missing_name_rejected(self):
+  n,t,s=self.fixture()
+  with self.assertRaises(ValueError):self.detailed(t.split('2/2 Testing:')[0],n,s)
+ def test_detailed_duplicate_name_rejected(self):
+  n,t,s=self.fixture()
+  with self.assertRaises(ValueError):self.detailed(t+t,n,s)
+ def capture_fixture(self):
+  tree=ast.parse((TOOLS/'assemble_next24.py').read_text());func=next(n for n in ast.walk(tree) if isinstance(n,ast.FunctionDef) and n.name=='captured');module=ast.fix_missing_locations(ast.Module(body=[func],type_ignores=[]));n,t,status=self.fixture()
+  scratch=ROOT/'temp/test-work/next24-retry-proposal';scratch.mkdir(parents=True,exist_ok=True)
+  temp=tempfile.TemporaryDirectory(dir=scratch);d=pathlib.Path(temp.name);orig=d/'orig.log';orig.write_text(t);retry=d/'retry.log';retry.write_text('2/2 Testing: b\nCommand: "python" "b.py"\nTest Passed.\n');env=dict(re=re,shlex=shlex,R=ROOT,tests=n,passed=set(n),union_mode=True,selection={'a':{'run':'original'},'b':{'run':'retry'}},runs={'original':{'detail':orig,'phase':{'tag':'old'}},'retry':{'detail':retry,'phase':{'tag':'new'}}},bind=lambda p,expected=None:hashlib.sha256(p.read_bytes()).hexdigest(),window=lambda p:p['tag']);exec(compile(module,'staged-captured','exec'),env);return temp,env
+ def test_assembler_selects_actual_run_window(self):
+  temp,e=self.capture_fixture()
+  try:
+   _,a,old=e['captured']('a');_,b,new=e['captured']('b');self.assertEqual((a['run'],old),('original','old'));self.assertEqual((b['run'],new),('retry','new'))
+  finally:temp.cleanup()
+ def test_assembler_rejects_reuse_failed_original(self):
+  temp,e=self.capture_fixture()
+  try:
+   e['selection']['b']['run']='original'
+   with self.assertRaises(AssertionError):e['captured']('b')
+  finally:temp.cleanup()
+class FinalFiniteGuards(unittest.TestCase):
+ review=Finite2107.review
+ fixture=Finite2107.fixture
+ detailed=Finite2107.detailed
+ def test_duplicate_status_marker_rejected(self):
+  n,t,s=self.fixture()
+  with self.assertRaises(ValueError):self.detailed(t.replace('Test Passed.','Test Passed.\nTest Passed.'),n,s)
+ def test_pass_reason_footer_and_multiline_command(self):
+  n,t,s=self.fixture();n['a']['command']=['python','-c','first\nsecond\n'];t=t.replace('"python" "a.py"','"python" "-c" "first\nsecond\n"');t=t.replace('Test Passed.','Test Pass Reason:');self.assertTrue(self.detailed(t,n,s))
+ def test_stale_log_reference_rejected(self):
+  scratch=ROOT/'temp/test-work/next24-retry-proposal';scratch.mkdir(parents=True,exist_ok=True)
+  with tempfile.TemporaryDirectory(dir=scratch) as d:
+   root=pathlib.Path(d);p=root/'log.json';p.write_text('{}');ref=m.file_ref(root,p);p.write_text('{"changed":true}')
+   with self.assertRaises(ValueError):m.load(root,ref)
+ def test_broad_checker_substitution_rejected(self):
+  with self.assertRaises(ValueError):m.finite2107_guard_operator(ROOT,{'path':'tests/recovery/unreviewed/check.py'})
+ def test_guard_checker_body_hash_change_rejected(self):
+  name=next(iter(m.FINITE2107_GUARD_OPERATORS));x=dict(m.FINITE2107_GUARD_OPERATORS[name],path=name);x['current_sha256']='0'*64
+  with self.assertRaises(ValueError):m.finite2107_guard_operator(ROOT,x)
+ def test_helper_empty_consumer_rejected(self):
+  name='tools/recovery/reviewed_system_provider_successor.py';x=dict(m.FINITE2107_GUARD_OPERATORS[name],path=name);x['consumers']=[]
+  with self.assertRaises(ValueError):m.finite2107_guard_operator(ROOT,x)
+ def test_actual_domain_requires_review(self):
+  tree=ast.parse((TOOLS/'assemble_next24.py').read_text());func=next(n for n in tree.body if isinstance(n,ast.FunctionDef) and n.name=='actual_entry_domain');env={};exec(compile(ast.fix_missing_locations(ast.Module(body=[func],type_ignores=[])),'domain','exec'),env)
+  for x in ({'actual_intersection_domain':'bounded'},{'actual_intersection_reviewed':True,'actual_intersection_domain':' '},{'actual_intersection_reviewed':False,'actual_intersection_domain':'bounded'}):
+   with self.assertRaises(AssertionError):env['actual_entry_domain'](x)
+  self.assertEqual(env['actual_entry_domain']({'actual_intersection_reviewed':True,'actual_intersection_domain':'bounded actual host/native'}),'bounded actual host/native')
+
+
+class FiniteReceiptSelectionTests(unittest.TestCase):
+ def fixture(self):
+  case=ResumeTests(methodName='test_positive_actual_union');case.setUp();self.addCleanup(case.tearDown);return case
+ def test_incomplete_selected_union_rejected(self):
+  case=self.fixture();review=case.review;approved={k:v for k,v in review.items() if k not in ('retry_commands','retry_tests')};result=m.verify_review(case.root,review,True);result['selection'].pop()
+  union={'producer':m.file_ref(case.root,case.lib/'tools/recovery/linux15_guard_resume.py'),'mode':'bounded_failed_test_resume','approved_review':case.put('selected-approved',approved),'review':case.put('selected-executed',review),'result':result}
+  with self.assertRaisesRegex(ValueError,'Union result changed'):m.verify_union(case.root,case.put('selected-union',union))
+ def test_wrong_actual_retry_command_rejected(self):
+  case=self.fixture();commands=json.loads((case.root/case.review['retry_commands']['path']).read_text());commands[0]['argv'][-1]='^(passed)$';case.review['retry_commands']=case.put('wrong-actual-command',commands)
+  with self.assertRaisesRegex(ValueError,'exact reviewed whitelist'):m.verify_review(case.root,case.review,True)
+ def test_changed_production_object_rejected(self):
+  case=self.fixture();case.put('production.o','original object');artifacts=json.loads((case.root/case.review['original_artifacts']['path']).read_text());artifacts['files']['production.o']=m.sha(case.root/'production.o');case.review['original_artifacts']=case.put('object-artifacts',artifacts);case.put('production.o','changed object')
+  with self.assertRaisesRegex(ValueError,'Compiled artifact'):m.verify_review(case.root,case.review,True)
+
+class FiniteInstalledRoleTests(unittest.TestCase):
+ def inputs(self):
+  from types import SimpleNamespace
+  refs=m.FINITE2107_REFS;review=dict(expected_suites=2107,**copy.deepcopy(refs));launch=m.load(ROOT,refs['original_launch_argv']);args=SimpleNamespace(mixer_local5_policy=ROOT/refs['original_mixer_local5_policy']['path'],local_symbol_policy=ROOT/refs['original_runtime_policy']['path'],prior_local_symbol_bundle=Path(launch[launch.index('--prior-local-symbol-bundle')+1]));return review,args
+ def test_actual_launch_role_options_preserved(self):
+  review,args=self.inputs();m.finite2107_role_options(ROOT,review,args)
+ def test_missing_local5_tail_rejected(self):
+  review,args=self.inputs();args.mixer_local5_policy=None
+  with self.assertRaisesRegex(ValueError,'requires finite local5'):m.finite2107_role_options(ROOT,review,args)
+ def test_wrong_upgrade_policy_rejected(self):
+  review,args=self.inputs();args.local_symbol_policy=args.mixer_local5_policy
+  with self.assertRaisesRegex(ValueError,'UpgradeTask policy differs'):m.finite2107_role_options(ROOT,review,args)
+ def test_old_generation_keeps_original_tail_only(self):
+  review,args=self.inputs();review['expected_suites']=2078
+  with self.assertRaisesRegex(ValueError,'only belongs to exact2107'):m.finite2107_role_options(ROOT,review,args)
+  args.mixer_local5_policy=None;m.finite2107_role_options(ROOT,review,args)
+
+class FinitePartial2107Tests(unittest.TestCase):
+ def partial(self):
+  return dict(copy.deepcopy(m.FINITE2107_PARTIAL_REFS),failures=sorted(m.FINITE2107_PARTIAL_FAILURES),final_rerun_names=sorted(m.FINITE2107_PARTIAL_FAILURES),gambit_guard_evidence=copy.deepcopy(m.FINITE2107_GAMBIT_EVIDENCE))
+ def test_exact_actual32_to_final2_identity(self):m.finite2107_partial_identity(self.partial())
+ def test_third_failure_rejected(self):
+  x=self.partial();x['failures'].append('another_test')
+  with self.assertRaises(ValueError):m.finite2107_partial_identity(x)
+ def test_missing_one_final_gambit_rejected(self):
+  x=self.partial();x['final_rerun_names'].pop()
+  with self.assertRaises(ValueError):m.finite2107_partial_identity(x)
+ def test_replaying_all32_rejected(self):
+  x=self.partial();x['final_rerun_names']=['not_exact2']*32
+  with self.assertRaises(ValueError):m.finite2107_partial_identity(x)
+ def test_stale_first_retry_receipt_rejected(self):
+  x=self.partial();x['tests']['sha256']='0'*64
+  with self.assertRaises(ValueError):m.finite2107_partial_identity(x)
+ def test_missing_complete_gambit_guard_evidence_rejected(self):
+  x=self.partial();x['gambit_guard_evidence'].pop('ALL-INDEPENDENT-GUARDS.json')
+  with self.assertRaises(ValueError):m.finite2107_partial_identity(x)
+ def test_relabeling_first_retry_producer_rejected(self):
+  x=self.partial();x['operator']['sha256']='0'*64
+  with self.assertRaises(ValueError):m.finite2107_partial_identity(x)
+ def test_actual_first32_statuses_remain_failed(self):
+  prior=m.load(ROOT,m.FINITE2107_PARTIAL_REFS['approved_review']);raw=m.path(ROOT,m.FINITE2107_PARTIAL_REFS['tests']['path']);self.assertEqual(m.sha(raw),m.FINITE2107_PARTIAL_REFS['tests']['sha256']);results=m.results(raw.read_text(),prior['rerun_names']);self.assertEqual(sum(r['passed'] for r in results.values()),30);self.assertEqual({name for name,r in results.items() if not r['passed']},m.FINITE2107_PARTIAL_FAILURES)
+ def three_runs(self):
+  scratch=ROOT/'temp/test-work/next24-partial-unit';scratch.mkdir(parents=True,exist_ok=True);temp=tempfile.TemporaryDirectory(dir=scratch);root=Path(temp.name);tests={name:{'command':['python',name+'.py']} for name in ('a','b','c')}
+  def detailed(rows):return ''.join(str(index)+'/3 Testing: '+name+'\nCommand: "python" "'+name+'.py"\nDirectory: /synthetic\nTest '+('Passed' if passed else 'Failed')+'.\n' for index,name,passed in rows)
+  runs={}
+  for key,rows in [('original',[(1,'a',True),(2,'b',False),(3,'c',True)]),('partial_retry',[(2,'b',True),(3,'c',False)]),('retry',[(3,'c',True)])]:
+   path=root/(key+'.detail');path.write_text(detailed(rows));runs[key]=dict(detail=path,phase={'tag':key})
+  tree=ast.parse((TOOLS/'assemble_next24.py').read_text());func=next(n for n in ast.walk(tree) if isinstance(n,ast.FunctionDef) and n.name=='captured');env=dict(re=re,shlex=shlex,R=root,tests=tests,passed=set(tests),union_mode=True,selection={'a':{'run':'original'},'b':{'run':'partial_retry'},'c':{'run':'retry'}},runs=runs,bind=lambda p,expected=None:m.sha(p),window=lambda p:p['tag']);exec(compile(ast.fix_missing_locations(ast.Module(body=[func],type_ignores=[])),'actual-captured','exec'),env);return temp,env
+ def test_assembler_retains_three_actual_windows(self):
+  temp,env=self.three_runs()
+  try:
+   for name,run in [('a','original'),('b','partial_retry'),('c','retry')]:
+    _,block,window=env['captured'](name);self.assertEqual((block['run'],window),(run,run))
+  finally:temp.cleanup()
+ def test_assembler_cannot_reuse_failed_first_retry(self):
+  temp,env=self.three_runs()
+  try:
+   env['selection']['c']['run']='partial_retry'
+   with self.assertRaises(AssertionError):env['captured']('c')
+  finally:temp.cleanup()
+
+
+class Tail2107Guards(unittest.TestCase):
+ def test_exact_terminal_identity(self):
+  tail=copy.deepcopy(m.FINITE2107_TAIL_REFS);tail.update(evidence='evidence/recovery/2026-12-04/local5-next24-linux02-bounded-retry02',operator={'sha256':'26c987f1148e9c79d4a7eef18cf37fd8783e230af7a1cb386a7ed4d01ecaf506'})
+  m.finite2107_tail_identity(tail)
+  for key in m.FINITE2107_TAIL_REFS:
+   changed=copy.deepcopy(tail);changed[key]['sha256']='0'*64
+   with self.assertRaises(ValueError):m.finite2107_tail_identity(changed)
+ def test_other_tail_evidence_rejected(self):
+  tail=copy.deepcopy(m.FINITE2107_TAIL_REFS);tail.update(evidence='other',operator={'sha256':'26c987f1148e9c79d4a7eef18cf37fd8783e230af7a1cb386a7ed4d01ecaf506'})
+  with self.assertRaises(ValueError):m.finite2107_tail_identity(tail)
+ def test_role_policy_only_exact_two_tool_hashes(self):
+  with tempfile.TemporaryDirectory(dir=ROOT/'temp/test-work/next24-retry-proposal') as td:
+   root=Path(td);names=['uc-library/tools/recovery/linux15_guard_resume.py','uc-library/tools/recovery/test_linux15_guard_resume.py']
+   for n in names:(root/n).parent.mkdir(parents=True,exist_ok=True);(root/n).write_text(n)
+   old={'bindings':dict.fromkeys(names,'old'),'semantics':{'exact_names':['a','b','c']}}
+   new=copy.deepcopy(old);new['bindings']={n:m.sha(root/n) for n in names}
+   def put(name,data):
+    p=root/name;p.write_text(json.dumps(data));return m.file_ref(root,p)
+   review={'original_runtime_policy':put('old.json',old)};tail={'role_policy_successor':put('new.json',new)}
+   m.verify_tail_policy(root,review,tail)
+   for mode in ('behavior','stale','extra'):
+    bad=copy.deepcopy(new)
+    if mode=='behavior':bad['semantics']['exact_names'].append('d')
+    if mode=='stale':bad['bindings'][names[0]]='0'*64
+    if mode=='extra':bad['bindings']['other']='0'*64
+    tail['role_policy_successor']=put('bad.json',bad)
+    with self.assertRaises(ValueError):m.verify_tail_policy(root,review,tail)
+ def test_main_finite_tail_has_no_retest_or_reinstall(self):
+  source=(TOOLS/'linux15_guard_resume.py').read_text()
+  self.assertIn("if not finite_tail:run('install'",source)
+  self.assertIn("if args.continue_tail:\n        report=",source)
+  self.assertIn("'phase-provenance.json'",source)
+
+
+class TailPhaseReceipts(unittest.TestCase):
+ def test_inherited_argv_timestamp_and_missing_phase_rejected(self):
+  with tempfile.TemporaryDirectory(dir=ROOT/'temp/test-work/next24-retry-proposal') as td:
+   root=Path(td);old=root/'old';out=root/'new';old.mkdir();out.mkdir()
+   labels=['inventory','archive-bindings','tests','install'];fresh=['seal','local-symbol-role','local-symbol-mixer-role','local-symbol-provider-manifest','role-audit','installed-audit']
+   prior=[{'label':n,'returncode':0,'argv':[n,'actual'],'start_utc':'historical'} for n in labels]
+   p=old/'commands.json';p.write_text(json.dumps(prior));tail={'commands':m.file_ref(root,p),'evidence':'old'}
+   (out/'phase-provenance.json').write_text(json.dumps(dict(historical_commands=tail['commands'],inherited_labels=labels,new_execution_labels=fresh)))
+   for name in ('inventory.log','archive-bindings.json','archive-bindings.log'):(old/name).write_text('actual');(out/name).write_text('actual')
+   commands=copy.deepcopy(prior)+[dict(label=n,returncode=0) for n in fresh]
+   with patch.object(m,'verify_preserved_install',return_value=root):
+    m.verify_tail_phase_receipts(root,tail,out,commands)
+    for field in ('argv','start_utc'):
+     bad=copy.deepcopy(commands);bad[0][field]='invented'
+     with self.assertRaises(ValueError):m.verify_tail_phase_receipts(root,tail,out,bad)
+    with self.assertRaises(ValueError):m.verify_tail_phase_receipts(root,tail,out,commands[:-1])
+    (out/'inventory.log').write_text('fabricated')
+    with self.assertRaises(ValueError):m.verify_tail_phase_receipts(root,tail,out,commands)
 
 if __name__=='__main__':unittest.main()

@@ -13,6 +13,9 @@ class ILcdViewObserver {
 public:
   virtual void onFocusControlChanged(Core::Portable::Control *control) = 0;
   virtual void onDestroyed(const LcdView &) {}
+  // Independent portable replacement notification, not an original interface
+  // claim.
+  virtual void onObserverDetached(const LcdView &) {}
 
 protected:
   ~ILcdViewObserver() = default;
@@ -27,7 +30,8 @@ public:
   void setFocusView(Core::Portable::View *view) override;
 
   // Independent binding API for the borrowed observer.
-  void bindObserver(ILcdViewObserver *value) { observer = value; }
+  void bindObserver(ILcdViewObserver *value);
+  bool hasObserver() const { return observer != nullptr; }
 
 private:
   ILcdViewObserver *observer = nullptr;

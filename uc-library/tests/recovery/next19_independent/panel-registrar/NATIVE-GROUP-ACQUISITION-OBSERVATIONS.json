@@ -1,0 +1,384 @@
+{
+  "context_only": true,
+  "identity": {
+    "anchor": "85421bf8f5090c2e4164b1f242048e176e415eb0bebcdd1497dbed9d5e240cca",
+    "elf": "9320c53b9bccf379a823ce4b24822b29eae4f5558f9221925c935adfc7a16f07",
+    "role": "server",
+    "firmware": "RM/RML mixer 13731",
+    "mangled": "_ZN8Presonus5Panel14PanelRegistrar21addSwitchControlGroupEib",
+    "demangled": "Presonus::Panel::PanelRegistrar::addSwitchControlGroup(int, bool)",
+    "address": 341196,
+    "size": 324,
+    "section_json": "12",
+    "kind": "STT_FUNC",
+    "binding": "STB_GLOBAL",
+    "policy": "application-or-other",
+    "native_context": {
+      "path": "rootfs/RML16AI_Rack_13731/home/root/mixer",
+      "elf_sha256": "9320c53b9bccf379a823ce4b24822b29eae4f5558f9221925c935adfc7a16f07",
+      "address": 341196,
+      "size": 324,
+      "section": ".text",
+      "file_offset": 308428,
+      "range_sha256": "8ca24e6d3e5d26be03dce2d6ad7a87c4e277652bd421453c7b0b3b56c9a8fe00",
+      "assembly": "000534cc: 0dc0a0e1 mov ip, sp\n000534d0: f0df2de9 push {r4, r5, r6, r7, r8, sb, sl, fp, ip, lr, pc}\n000534d4: 04b04ce2 sub fp, ip, #4\n000534d8: 0cd04de2 sub sp, sp, #0xc\n000534dc: 003090e5 ldr r3, [r0]\n000534e0: 30200be5 str r2, [fp, #-0x30]\n000534e4: 0080a0e1 mov r8, r0\n000534e8: 0190a0e1 mov sb, r1\n000534ec: 0fe0a0e1 mov lr, pc\n000534f0: b0f093e5 ldr pc, [r3, #0xb0]\n000534f4: 004050e2 subs r4, r0, #0\n000534f8: 3800000a beq #0x535e0\n000534fc: 0910a0e1 mov r1, sb\n00053500: 003098e5 ldr r3, [r8]\n00053504: 0800a0e1 mov r0, r8\n00053508: 0fe0a0e1 mov lr, pc\n0005350c: b4f093e5 ldr pc, [r3, #0xb4]\n00053510: 00a0a0e1 mov sl, r0\n00053514: 410ea0e3 mov r0, #0x410\n00053518: b1dcfeeb bl #0xa7e4\n0005351c: 0910a0e1 mov r1, sb\n00053520: 0a20a0e1 mov r2, sl\n00053524: 0070a0e1 mov r7, r0\n00053528: e3e800eb bl #0x8d8bc\n0005352c: 00005ae3 cmp sl, #0\n00053530: 0450a0c1 movgt r5, r4\n00053534: 0060a0c3 movgt r6, #0\n00053538: 0c0000ca bgt #0x53570\n0005353c: 1d0000ea b #0x535b8\n00053540: 0400a0e1 mov r0, r4\n00053544: c01098e5 ldr r1, [r8, #0xc0]\n00053548: 2af000eb bl #0x8f5f8\n0005354c: 0410a0e1 mov r1, r4\n00053550: 016086e2 add r6, r6, #1\n00053554: 003097e5 ldr r3, [r7]\n00053558: 0700a0e1 mov r0, r7\n0005355c: 0fe0a0e1 mov lr, pc\n00053560: 08f093e5 ldr pc, [r3, #8]\n00053564: 06005ae1 cmp sl, r6\n00053568: 545085e2 add r5, r5, #0x54\n0005356c: 110000da ble #0x535b8\n00053570: 4800a0e3 mov r0, #0x48\n00053574: 9adcfeeb bl #0xa7e4\n00053578: 041095e5 ldr r1, [r5, #4]\n0005357c: 0920a0e1 mov r2, sb\n00053580: 30301be5 ldr r3, [fp, #-0x30]\n00053584: 0040a0e1 mov r4, r0\n00053588: d6f100eb bl #0x8fce8\n0005358c: 3c3095e5 ldr r3, [r5, #0x3c]\n00053590: 400013e3 tst r3, #0x40\n00053594: e9ffff1a bne #0x53540\n00053598: 003098e5 ldr r3, [r8]\n0005359c: 0800a0e1 mov r0, r8\n000535a0: 0fe0a0e1 mov lr, pc\n000535a4: 50f093e5 ldr pc, [r3, #0x50]\n000535a8: 0010a0e1 mov r1, r0\n000535ac: 0400a0e1 mov r0, r4\n000535b0: 10f000eb bl #0x8f5f8\n000535b4: e4ffffea b #0x5354c\n000535b8: 003097e5 ldr r3, [r7]\n000535bc: 0700a0e1 mov r0, r7\n000535c0: 0fe0a0e1 mov lr, pc\n000535c4: 0cf093e5 ldr pc, [r3, #0xc]\n000535c8: 1c1098e5 ldr r1, [r8, #0x1c]\n000535cc: 1f0051e3 cmp r1, #0x1f\n000535d0: 183098d5 ldrle r3, [r8, #0x18]\n000535d4: 012081d2 addle r2, r1, #1\n000535d8: 017183d7 strle r7, [r3, r1, lsl #2]\n000535dc: 1c2088d5 strle r2, [r8, #0x1c]\n000535e0: 28d04be2 sub sp, fp, #0x28\n000535e4: f0af9de8 ldm sp, {r4, r5, r6, r7, r8, sb, sl, fp, sp, pc}\n000535e8: 0050a0e1 mov r5, r0\n000535ec: 0700a0e1 mov r0, r7\n000535f0: 86ddfeeb bl #0xac10\n000535f4: 0500a0e1 mov r0, r5\n000535f8: b4ddfeeb bl #0xacd0\n000535fc: 0050a0e1 mov r5, r0\n00053600: 0400a0e1 mov r0, r4\n00053604: 81ddfeeb bl #0xac10\n00053608: 0500a0e1 mov r0, r5\n0005360c: afddfeeb bl #0xacd0"
+    }
+  },
+  "cases": [
+    {
+      "initial_roster_count": 0,
+      "metadata_present": false,
+      "metadata_count": 0,
+      "trace": [
+        [
+          "metadata",
+          15
+        ]
+      ],
+      "allocations": [],
+      "final_roster_count": 0,
+      "inserted": false,
+      "failed_insertion_orphan": false,
+      "cleanup_executed": false
+    },
+    {
+      "initial_roster_count": 0,
+      "metadata_present": true,
+      "metadata_count": 0,
+      "trace": [
+        [
+          "metadata",
+          15
+        ],
+        [
+          "metadata-count",
+          15
+        ],
+        [
+          "new",
+          1040
+        ],
+        [
+          "group-c1",
+          15,
+          0
+        ],
+        [
+          "sort"
+        ]
+      ],
+      "allocations": [
+        {
+          "size": 1040,
+          "pointer": 33587200
+        }
+      ],
+      "final_roster_count": 1,
+      "inserted": true,
+      "failed_insertion_orphan": false,
+      "cleanup_executed": false
+    },
+    {
+      "initial_roster_count": 0,
+      "metadata_present": true,
+      "metadata_count": 1,
+      "trace": [
+        [
+          "metadata",
+          15
+        ],
+        [
+          "metadata-count",
+          15
+        ],
+        [
+          "new",
+          1040
+        ],
+        [
+          "group-c1",
+          15,
+          1
+        ],
+        [
+          "new",
+          72
+        ],
+        [
+          "switch-c1",
+          0,
+          15,
+          1
+        ],
+        [
+          "get-primary"
+        ],
+        [
+          "set-io",
+          1,
+          33566976
+        ],
+        [
+          "group-add",
+          1
+        ],
+        [
+          "sort"
+        ]
+      ],
+      "allocations": [
+        {
+          "size": 1040,
+          "pointer": 33587200
+        },
+        {
+          "size": 72,
+          "pointer": 33587456
+        }
+      ],
+      "final_roster_count": 1,
+      "inserted": true,
+      "failed_insertion_orphan": false,
+      "cleanup_executed": false
+    },
+    {
+      "initial_roster_count": 0,
+      "metadata_present": true,
+      "metadata_count": 3,
+      "trace": [
+        [
+          "metadata",
+          15
+        ],
+        [
+          "metadata-count",
+          15
+        ],
+        [
+          "new",
+          1040
+        ],
+        [
+          "group-c1",
+          15,
+          3
+        ],
+        [
+          "new",
+          72
+        ],
+        [
+          "switch-c1",
+          0,
+          15,
+          1
+        ],
+        [
+          "get-primary"
+        ],
+        [
+          "set-io",
+          1,
+          33566976
+        ],
+        [
+          "group-add",
+          1
+        ],
+        [
+          "new",
+          72
+        ],
+        [
+          "switch-c1",
+          5,
+          15,
+          1
+        ],
+        [
+          "set-io",
+          2,
+          33566720
+        ],
+        [
+          "group-add",
+          2
+        ],
+        [
+          "new",
+          72
+        ],
+        [
+          "switch-c1",
+          4294967295,
+          15,
+          1
+        ],
+        [
+          "get-primary"
+        ],
+        [
+          "set-io",
+          3,
+          33566976
+        ],
+        [
+          "group-add",
+          3
+        ],
+        [
+          "sort"
+        ]
+      ],
+      "allocations": [
+        {
+          "size": 1040,
+          "pointer": 33587200
+        },
+        {
+          "size": 72,
+          "pointer": 33587456
+        },
+        {
+          "size": 72,
+          "pointer": 33587712
+        },
+        {
+          "size": 72,
+          "pointer": 33587968
+        }
+      ],
+      "final_roster_count": 1,
+      "inserted": true,
+      "failed_insertion_orphan": false,
+      "cleanup_executed": false
+    },
+    {
+      "initial_roster_count": 31,
+      "metadata_present": true,
+      "metadata_count": 1,
+      "trace": [
+        [
+          "metadata",
+          15
+        ],
+        [
+          "metadata-count",
+          15
+        ],
+        [
+          "new",
+          1040
+        ],
+        [
+          "group-c1",
+          15,
+          1
+        ],
+        [
+          "new",
+          72
+        ],
+        [
+          "switch-c1",
+          0,
+          15,
+          1
+        ],
+        [
+          "get-primary"
+        ],
+        [
+          "set-io",
+          1,
+          33566976
+        ],
+        [
+          "group-add",
+          1
+        ],
+        [
+          "sort"
+        ]
+      ],
+      "allocations": [
+        {
+          "size": 1040,
+          "pointer": 33587200
+        },
+        {
+          "size": 72,
+          "pointer": 33587456
+        }
+      ],
+      "final_roster_count": 32,
+      "inserted": true,
+      "failed_insertion_orphan": false,
+      "cleanup_executed": false
+    },
+    {
+      "initial_roster_count": 32,
+      "metadata_present": true,
+      "metadata_count": 1,
+      "trace": [
+        [
+          "metadata",
+          15
+        ],
+        [
+          "metadata-count",
+          15
+        ],
+        [
+          "new",
+          1040
+        ],
+        [
+          "group-c1",
+          15,
+          1
+        ],
+        [
+          "new",
+          72
+        ],
+        [
+          "switch-c1",
+          0,
+          15,
+          1
+        ],
+        [
+          "get-primary"
+        ],
+        [
+          "set-io",
+          1,
+          33566976
+        ],
+        [
+          "group-add",
+          1
+        ],
+        [
+          "sort"
+        ]
+      ],
+      "allocations": [
+        {
+          "size": 1040,
+          "pointer": 33587200
+        },
+        {
+          "size": 72,
+          "pointer": 33587456
+        }
+      ],
+      "final_roster_count": 32,
+      "inserted": false,
+      "failed_insertion_orphan": true,
+      "cleanup_executed": false
+    }
+  ],
+  "scope": "Original app addSwitchControlGroup instructions, constructor/add/sort/provider methods captured boundaries. Metadata absent, zero/one/three entries, flags0x40 primary/secondary choice, full32 insertion failure. Full roster leaves allocated group unowned with no cleanup: native ownership preserved, not repaired. This helper earns no original admission credit."
+}

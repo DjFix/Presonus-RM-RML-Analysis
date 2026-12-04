@@ -22,10 +22,20 @@ namespace Core::Portable {
 class SettingFile;
 }
 
+namespace Presonus::Panel {
+class ControlRegistrar;
+class ControlGroup;
+} // namespace Presonus::Panel
+namespace presonus::panel_binding {
+bool retainOwnedControlGroup(Presonus::Panel::ControlRegistrar &,
+                             Presonus::Panel::ControlGroup *);
+}
 // Portable class declarations for the evidenced methods only. These do
 // not reproduce original inheritance, object storage, vtables or ARM32 layouts.
 namespace presonus::panel_binding {
 struct RegistrarGroupRegistry;
+struct RegistrarOwnedLifecycle;
+struct RegistrarLifecycleAccess;
 struct SevenSegControlAccess;
 } // namespace presonus::panel_binding
 namespace Presonus {
@@ -60,7 +70,9 @@ public:
   };
 
   // Independent borrowed setup only; original lifecycle/layout unresolved.
-  ControlRegistrar() = default;
+  ControlRegistrar();
+  struct SourcePortOwnedConstruction {};
+  explicit ControlRegistrar(SourcePortOwnedConstruction);
   void bindInput(presonus::panel_binding::RegistrarInputState &state) {
     input_ = &state;
   }
@@ -68,13 +80,12 @@ public:
   void handlePot(int, int);
   void handleFaderStatus(int, unsigned char);
   explicit ControlRegistrar(
-      presonus::panel_binding::RegistrarGroupRegistry &state)
-      : groupRegistry_(&state) {}
+      presonus::panel_binding::RegistrarGroupRegistry &state);
   // Source-port virtual binding, not the original abstract vtable/layout.
   // Standalone count/at clients remain constructible; operational messaging
   // requires an explicit borrowed port binding. An explicitly bound null port
   // retains the original conditional no-send behavior.
-  virtual ~ControlRegistrar() = default;
+  virtual ~ControlRegistrar();
   void bindPort(Presonus::IPanelPort *port) {
     port_ = port;
     portBound_ = true;
@@ -109,13 +120,22 @@ public:
   // the portable int32 domain preserves the observed ARM register behavior.
   enum ControlType : int {};
 
+protected:
+  bool retainOwnedGroup(ControlGroup *);
+  bool hasOwnedGroups() const;
+
 private:
+  friend struct presonus::panel_binding::RegistrarLifecycleAccess;
+  friend bool presonus::panel_binding::retainOwnedControlGroup(
+      Presonus::Panel::ControlRegistrar &, Presonus::Panel::ControlGroup *);
   presonus::panel_binding::RegistrarInputState *input_ = nullptr;
   Presonus::IPanelPort *port_ = nullptr;
   bool portBound_ = false;
   bool initialized_ = false;
   std::uint32_t version_ = 0;
   presonus::panel_binding::RegistrarGroupRegistry *groupRegistry_ = nullptr;
+  std::unique_ptr<presonus::panel_binding::RegistrarOwnedLifecycle>
+      ownedLifecycle_;
 };
 class SevenSegControl : public Control {
 public:

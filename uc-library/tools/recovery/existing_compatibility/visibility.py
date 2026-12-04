@@ -2,7 +2,7 @@
 from pathlib import Path
 from io import BytesIO
 import hashlib,subprocess,json,re
-from local_symbol_evidence.adapter import EXACT, verify as verify_upgrade_task_locals
+from local_symbol_evidence.adapter import EXACT, MIXER_EXACT, MIXER_GLOBAL, verify as verify_upgrade_task_locals
 from elftools.elf.elffile import ELFFile
 
 def require(v,msg):
@@ -50,6 +50,15 @@ def audit_visibility(root,lib,expected,build,digest,read,installed_prefix,receip
                     port_visibility_adaptations[target]=verify_upgrade_task_locals(root,build,Path(installed_prefix),target,EXACT,groups,None,receipt_bundle)
                     require(port_visibility_adaptations[target]['archive']['sha256']==archives[target]['sha256'],'Installed/current build archive mismatch')
                 adaptation={'evidence_target':target,'scope':'Original GLOBAL to portable local t visibility adaptation for exact3 UpgradeTask destructor variants only; real owning object/unchanged actual installed role proof. No ARM ABI or native visibility equivalence claim.'}
+                effective_allowed.add('t')
+            if native['role']=='server' and native['original_binding']=='STB_GLOBAL' and key[1] in MIXER_GLOBAL and observed=={'t'}:
+                require({(key[0],n) for n in MIXER_EXACT}<=set(expected),'Finite Mixer local adaptation requires all exact5 reviewed identities')
+                route='mixer-local5:'+target
+                if route not in port_visibility_adaptations:
+                    port_visibility_adaptations[route]=verify_upgrade_task_locals(root,build,Path(installed_prefix),target,MIXER_EXACT,groups,None,receipt_bundle)
+                    receipt=port_visibility_adaptations[route]['providers']['mixer_local5']
+                    require(receipt['original_export_equivalence'] is False,'Mixer source-port route must not claim original exports')
+                adaptation={'evidence_target':route,'scope':'Exact originalGLOBAL3 Mixer task destructors use explicitly reviewed portableLOCAL source visibility; originalLOCAL2 remain distinct. Actual installed UC/RM production-entry receipts required; no export/ARM ABI equivalence.'}
                 effective_allowed.add('t')
             require(bool(effective_allowed&observed),'Original compiled symbol visibility missing: '+key[1]+' original='+native['original_binding']+' target='+target+' observed='+str(sorted(observed)))
             matches[target]={'observed_types':sorted(observed),'allowed_types':sorted(effective_allowed),'passing_types':sorted(effective_allowed&observed),'source_port_visibility_adaptation':adaptation}

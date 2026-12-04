@@ -107,7 +107,7 @@ def main():
         groups={group:set(body.split()) for group,body in re.findall(r'set\(PRESONUS_(common|cs18|rm)_SOURCES\s*\n(.*?)\n\)', (library/'cmake/ProductionSourceGroups.cmake').read_text(), re.S)}
         assert set(groups)=={'common','cs18','rm'}
         exact_local_bindings=verify_upgrade_task_locals(library.parent,args.build.resolve(),prefix,'presonus_uc',missing,groups,None,args.local_symbol_receipts)
-        symbols.update(missing)  # Exact-three verifier succeeded; no generic local allowance.
+        symbols.update(missing)  # Complete explicit finite-provider group verified; no generic local allowance.
         missing=sorted(required-symbols)
     if missing:
         raise SystemExit('Missing original ready symbols: ' + repr(missing))

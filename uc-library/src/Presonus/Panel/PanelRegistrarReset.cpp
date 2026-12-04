@@ -25,7 +25,7 @@ static void resetCS(int first, int second, bool bootloader) {
 }
 namespace Presonus::Panel {
 void PanelRegistrar::resetBoard(int mode, int board) {
-  Core::Threads::ScopedLock lock(resetLock_);
+  Core::Threads::ScopedLock lock(*resetLock_);
   Core::DebugPrintf(" FPR: resetBoard section:%d  isbootloader:%d\n", mode,
                     board);
   switch (mode) {

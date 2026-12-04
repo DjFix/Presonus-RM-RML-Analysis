@@ -1,12 +1,15 @@
 #pragma once
 #include "core/portable/corecomponent.h"
+#include "core/public/coreproperty.h"
 #include "core/public/corevector.h"
 #include "presonus/DspComponent.hpp"
 #include "presonus/mixer/DelayComponent.hpp"
 #include <array>
 #include <cstdint>
+#include <memory>
 
 namespace presonus::mixer_fx {
+struct OwnedLifecycle {};
 // Independent source-port boundary for app-specific providers not recovered
 // here. No original inheritance, object layout, ownership or provider ABI is
 // asserted.
@@ -51,6 +54,15 @@ class FXComponent : public Core::Portable::Component {
 public:
   DECLARE_CORE_CLASS(0x16fd2c, FXComponent, Core::Portable::Component)
   explicit FXComponent(presonus::mixer_fx::State &state) : state_(state) {}
+  // Explicit independent owner composition; no original constructor/layout
+  // claim. The moved state must refer to the moved DSP's actual parameters.
+  // A non-null handler transfers one release obligation only on success.
+  FXComponent(presonus::mixer_fx::OwnedLifecycle,
+              std::unique_ptr<presonus::mixer_fx::State>,
+              std::unique_ptr<Presonus::DspComponent>,
+              std::unique_ptr<presonus::mixer_fx::InterpolatorState>,
+              Core::IPropertyHandler *);
+  ~FXComponent() override;
   // Independent source-port state accessor, no original method identity.
   presonus::mixer_fx::State &sourcePortState() { return state_; }
   // Identity conversion observed in ARM; original static return is unresolved.
@@ -79,6 +91,10 @@ public:
   mapValues(Core::Portable::Parameter *parameter);
 
 private:
+  std::unique_ptr<presonus::mixer_fx::State> ownedState_;
+  std::unique_ptr<Presonus::DspComponent> ownedDsp_;
+  std::unique_ptr<presonus::mixer_fx::InterpolatorState> ownedInterpolation_;
+  Core::IPropertyHandler *ownedHandler_ = nullptr;
   presonus::mixer_fx::State &state_;
 };
 } // namespace Presonus::Mixer

@@ -107,6 +107,42 @@ constexpr std::array<FxRange, 13> fxRanges[] = {
 } // namespace
 
 namespace Presonus::Mixer {
+namespace {
+presonus::mixer_fx::State &
+requireOwnedFxState(const std::unique_ptr<presonus::mixer_fx::State> &state) {
+  if (!state)
+    throw std::invalid_argument("FX owned lifecycle requires state");
+  return *state;
+}
+} // namespace
+FXComponent::FXComponent(
+    presonus::mixer_fx::OwnedLifecycle,
+    std::unique_ptr<presonus::mixer_fx::State> state,
+    std::unique_ptr<Presonus::DspComponent> dsp,
+    std::unique_ptr<presonus::mixer_fx::InterpolatorState> interpolation,
+    Core::IPropertyHandler *handler)
+    : ownedState_(std::move(state)), ownedDsp_(std::move(dsp)),
+      ownedInterpolation_(std::move(interpolation)),
+      state_(requireOwnedFxState(ownedState_)) {
+  if (!ownedDsp_ || !ownedInterpolation_ || state_.load ||
+      &state_.parameterOwner != &ownedDsp_->coreComponent() ||
+      (state_.syncDsp && state_.syncDsp != ownedDsp_.get()) ||
+      (state_.interpolation &&
+       state_.interpolation != ownedInterpolation_.get()))
+    throw std::invalid_argument(
+        "FX owned lifecycle conflicts with provider state");
+  state_.syncDsp = ownedDsp_.get();
+  state_.interpolation = ownedInterpolation_.get();
+  ownedHandler_ = handler;
+}
+FXComponent::~FXComponent() {
+  if (ownedHandler_)
+    ownedHandler_->release();
+  ownedInterpolation_.reset();
+  ownedDsp_.reset();
+  ownedState_.reset();
+}
+
 std::int32_t FXComponent::getEffectTypeInternal(Presonus::EffectType type) {
   return static_cast<std::int32_t>(type);
 }

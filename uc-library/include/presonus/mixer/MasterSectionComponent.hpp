@@ -5,6 +5,7 @@
 #include "presonus/uc/message_attributes.hpp"
 #include <array>
 #include <functional>
+#include <memory>
 #include <string>
 #include <vector>
 namespace Presonus::Intercom {
@@ -14,6 +15,7 @@ namespace Presonus::Dsp {
 class MultiParamProperty;
 }
 namespace presonus::mixer_port {
+struct MasterOwnedLifecycle {};
 // Independent source-port state. None of these fields claims an ARM layout.
 struct MasterProperty {
   struct Entry {
@@ -59,8 +61,10 @@ public:
   DECLARE_CORE_CLASS(0x177e18, MasterSectionComponent,
                      Core::Portable::Component)
   explicit MasterSectionComponent(
-      presonus::mixer_port::MasterBindings &bindings)
-      : b(bindings) {}
+      presonus::mixer_port::MasterBindings &bindings);
+  MasterSectionComponent(presonus::mixer_port::MasterOwnedLifecycle,
+                         presonus::mixer_port::MasterBindings &bindings);
+  ~MasterSectionComponent() override;
   void processLinkEvent(Presonus::Intercom::LinkEvent &);
   void populateRouteList(int);
   void localSoloChanged();
@@ -74,6 +78,9 @@ public:
   void updateControlRoom();
 
 private:
+  struct Owned;
+  std::unique_ptr<Owned> owned_;
+  Presonus::DelayTimer &timer();
   presonus::mixer_port::MasterBindings &b;
   Core::Portable::Parameter &p(int slot) const { return *b.slots.at(slot); }
   void addProperty(presonus::mixer_port::MasterProperty &, int, float);

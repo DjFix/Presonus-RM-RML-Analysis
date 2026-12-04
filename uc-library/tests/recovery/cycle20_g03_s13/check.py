@@ -222,6 +222,8 @@ def main():
         parser.add_argument('--' + option, type=Path)
     parser.add_argument('--source-transition', type=Path)
     parser.add_argument('--source-transition-sha256')
+    parser.add_argument("--current-source-transition", type=Path)
+    parser.add_argument("--current-source-transition-sha256")
     args = parser.parse_args()
     assert bool(args.source_transition) == bool(args.source_transition_sha256)
     if args.compile:
@@ -251,6 +253,17 @@ def main():
         assert digest(row['previous_frozen_read_path']) == row['previous_sha256']
         assert digest(row['current_frozen_read_path']) == row['current_sha256']
         frozen[row['path']] = row['current_sha256']
+    assert bool(args.current_source_transition) == bool(args.current_source_transition_sha256)
+    if args.current_source_transition:
+        assert args.integration is not None
+        import sys
+        sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+        from canonical_source_transition import load_transition, current_source_digest
+        reviewed = load_transition(args.current_source_transition, args.current_source_transition_sha256)
+        assert reviewed and all(str(path) in frozen for path in reviewed)
+        for path, row in reviewed.items():
+            assert not str(path).startswith('third_party/'), path
+            frozen[str(path)] = current_source_digest(path, frozen[str(path)], reviewed)
     if args.integration is not None:
         assert all(digest(p) == sha for p, sha in frozen.items())
     formatted = [*SOURCES, REPLAY]

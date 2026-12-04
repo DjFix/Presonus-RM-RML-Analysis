@@ -9,7 +9,7 @@ from .adapter import effective_explicit_rtti
 def main():
  p=argparse.ArgumentParser(description=__doc__)
  for n in ['repository','build','prefix','integration-evidence','prior-bundle','policy','out']:p.add_argument('--'+n,type=Path,required=True)
- p.add_argument('--barrier-released',action='store_true',required=True);a=p.parse_args();R=a.repository.resolve();B=a.build.resolve();P=a.prefix.resolve();E=a.integration_evidence.resolve();O=a.out.resolve();prior=a.prior_bundle.resolve();h=lambda p:hashlib.sha256(Path(p).read_bytes()).hexdigest();ref=lambda p:dict(path=str(Path(p).relative_to(R)),sha256=h(p));put=lambda p,d:Path(p).write_text(json.dumps(d,indent=2)+'\n')
+ p.add_argument('--force-fresh-role',action='store_true',help='Produce new role receipts after reviewed tooling changes; never rewrite prior receipt bindings');p.add_argument('--barrier-released',action='store_true',required=True);a=p.parse_args();R=a.repository.resolve();B=a.build.resolve();P=a.prefix.resolve();E=a.integration_evidence.resolve();O=a.out.resolve();prior=a.prior_bundle.resolve();h=lambda p:hashlib.sha256(Path(p).read_bytes()).hexdigest();ref=lambda p:dict(path=str(Path(p).relative_to(R)),sha256=h(p));put=lambda p,d:Path(p).write_text(json.dumps(d,indent=2)+'\n')
  assert all(x.is_relative_to(R) for x in [B,P,E,O,prior]);assert not O.exists();policy=json.loads(a.policy.read_text());assert policy['exact_names']==sorted(EXACT)
  for path,sha in policy['bindings'].items():assert h(R/path)==sha,path
  commands=json.loads((E/'commands.json').read_text());labels={x['label']:x for x in commands}
@@ -35,7 +35,7 @@ def main():
   output=(Path(row['directory'])/row['output']).resolve();assert output.is_file();frozen[str(output)]=h(output);contracts.append(dict(contract=contract,compile_identity=row,object=ref(output)))
  groups={k:set(v) for k,v in policy['groups'].items()};results=json.loads((prior/'ROLE-RESULTS.json').read_text());old=[r for r in results if r['role']=='client' and any(v['mangled'] in EXACT for v in r['originals'])];assert {v['mangled'] for r in old for v in r['originals']}==EXACT
  oldarchives={json.loads((R/r['receipt']['path']).read_text())['archive']['sha256'] for r in old};assert len(oldarchives)==1
- O.mkdir(parents=True);(O/'tmp').mkdir();os.environ.update({k:str(O/'tmp') for k in ['TMP','TEMP','TMPDIR']});reuse_inputs_match=all((R/path).is_file() and h(R/path)==sha for path,sha in policy['reuse_bindings'].items());route='reuse-identical-installed-role-archive' if oldarchives=={h(P/'lib/libpresonus_cs18_components.a')} and reuse_inputs_match else 'fresh-exact3-installed-role'
+ O.mkdir(parents=True);(O/'tmp').mkdir();os.environ.update({k:str(O/'tmp') for k in ['TMP','TEMP','TMPDIR']});reuse_inputs_match=all((R/path).is_file() and h(R/path)==sha for path,sha in policy['reuse_bindings'].items());route='reuse-identical-installed-role-archive' if oldarchives=={h(P/'lib/libpresonus_cs18_components.a')} and reuse_inputs_match and not a.force_fresh_role else 'fresh-exact3-installed-role'
  if route.startswith('reuse'):
   # Full verifier also requires unchanged source/objects, exact member and actual runtime artifacts.
   for target in ['presonus_uc','presonus_cs18_components']:verify(R,B,P,target,EXACT,groups,None,prior)

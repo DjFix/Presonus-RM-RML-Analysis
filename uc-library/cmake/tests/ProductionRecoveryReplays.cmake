@@ -526,6 +526,7 @@ if(BUILD_TESTING)
   add_library(rack_burnin_observation_objects OBJECT
     "${PRESONUS_REPOSITORY_ROOT}/uc-library/src/Presonus/Panel/RackPanelBurnIn.cpp"
     "${PRESONUS_REPOSITORY_ROOT}/uc-library/src/Presonus/Panel/ControlRegistrarCommands.cpp"
+    "${PRESONUS_REPOSITORY_ROOT}/uc-library/src/Presonus/Panel/ControlRegistrarLifecycle.cpp"
     "${PRESONUS_REPOSITORY_ROOT}/uc-library/src/Presonus/Panel/PanelRegistrarDualMessage.cpp"
     "${PRESONUS_REPOSITORY_ROOT}/uc-library/src/Presonus/Panel/RackPanelComponent.cpp"
     "${PRESONUS_REPOSITORY_ROOT}/uc-library/src/Presonus/Panel/PanelRegistrar.cpp")

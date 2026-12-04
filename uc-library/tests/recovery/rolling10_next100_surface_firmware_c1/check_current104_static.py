@@ -28,7 +28,7 @@ provider_metadata=json.loads(provider_addendum.read_text())
 sys.path.insert(0,str(provider_root/'uc-library/tools/recovery'))
 from pinned_codec_replay_binding_curl_scope import validate_archives
 historical_archives={archive['path']:archive['sha256'] for archive in provider_metadata['archives']}
-archive_binding=validate_archives(provider_root,a.exe,a.integration,historical_archives,transitive_provider={'path': 'evidence/recovery/2026-12-02/firmware-curl-closure-successor04/TRANSITIVE-CURL-CODEC-BINDING04.json', 'sha256': '081bba4e2d4510a881619578a18297ab5bee10840a5d6eacf1d64a2b31627953'})
+archive_binding=validate_archives(provider_root,a.exe,a.integration,historical_archives,transitive_provider={'path': 'evidence/recovery/2026-12-04/next24-system-provider-successors/TRANSITIVE-CURL-CODEC-BINDING05.json', 'sha256': '07e99aa1fe03c5530e952e6e3ea05b66f9022161b4b2f98d0a756fad7149eb48'})
 proof['archives']=archive_binding['archives']
 proof['dynamic_codec_provider']=archive_binding.get('dynamic_codec_provider')
 proof['codec_behavior_exercised']=False

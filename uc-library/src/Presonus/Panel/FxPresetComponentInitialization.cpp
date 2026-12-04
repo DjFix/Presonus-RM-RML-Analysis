@@ -44,6 +44,16 @@ struct FxPresetComponent::PersistenceState final
     if (auto *cache = manager.lookupCache(child.sourcePortCategory()))
       bindings.push_back(std::make_unique<CacheBinding>(*cache, child));
   }
+  void detachCacheObserver(const char *category, void *child) override {
+    // Match the native first-removal lifetime boundary using the concrete
+    // receiver token owned by this adapter, not its synthetic delegate vector.
+    for (auto it = bindings.begin(); it != bindings.end(); ++it)
+      if (&(*it)->child == child) {
+        bindings.erase(it);
+        break;
+      }
+    FxRecallServices::detachCacheObserver(category, child);
+  }
   PresetNameManager &manager;
   std::map<std::string, presonus::fx_preset_recall_port::FxRecallCache> caches;
   explicit PersistenceState(PresetNameManager &m) : manager(m) {}

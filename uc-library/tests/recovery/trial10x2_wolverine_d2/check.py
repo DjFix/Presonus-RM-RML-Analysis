@@ -20,11 +20,19 @@ def run(argv,input=None):
 
 SUPPLEMENT=Path('/home/rs/projects/opencs/ai-line-analysis/temp/recovery-work/trial10x2-20261115/root-review/provider-supplement/PROVIDERS.json')
 APPROVAL=SUPPLEMENT.with_name('ROOT_APPROVAL.json')
-def providers():
+SYSTEM_SUCCESSOR = None
+def providers(executable=None, integration=None):
  assert sha(SUPPLEMENT)=='0e4fc25d3383ae8609932b7e25c4d28bac3ee92b9435c11e8d63b61cd29f0c18'
  data=json.loads(SUPPLEMENT.read_text())
  for item in list(data['archives'].values()):assert sha(item['frozen_read_path'])==item['sha256']
- for item in data['system_libraries']:assert sha(item['path'])==item['sha256']
+ global SYSTEM_SUCCESSOR
+ if integration and Path(integration).resolve() == (R/'uc-library/validation/integration.json').resolve():
+  import sys
+  sys.path.insert(0,str(R/'uc-library/tools/recovery'))
+  from reviewed_system_provider_successor import validate
+  SYSTEM_SUCCESSOR = validate(R, SUPPLEMENT, sha(SUPPLEMENT), {'path': 'evidence/recovery/2026-12-04/next24-system-provider-successors/DIRECT-SYSTEM-SUCCESSOR.json', 'sha256': '80a26ea33c3d9c4fabfdad3af63b7e2dd8b71d4c6e20e3929efb8e4d625e22ce'}, TASK, executable)
+ else:
+  for item in data['system_libraries']:assert sha(item['path'])==item['sha256']
  return [Path(data['archives'][name]['frozen_read_path']) for name in ['libpresonus_rm_components.a','libcorelib.a','libpresonus_core_allocator.a','libpresonus_private_glibc29.a']]
 def fmt():
  v=run(['uc-library/.venv/bin/clang-format','--version']).strip();run(['uc-library/.venv/bin/clang-format','--style=file','--fallback-style=LLVM','--dry-run','--Werror',*OWN]);return v
@@ -92,7 +100,8 @@ def proof(a):
  sources={p.removeprefix('uc-library/'):sha(R/p) for p in SOURCE+['uc-library/include/presonus/panel/RackPanelComponent.hpp','uc-library/src/Presonus/Panel/RackPanelComponent.cpp','uc-library/include/presonus/panel/PanelComponent.hpp','uc-library/src/Presonus/Panel/PanelComponentLifecycle.cpp']}
  deps={p:sha(R/p) for p in ['third_party/ccl-framework/core/portable/corecomponent.h','third_party/ccl-framework/core/portable/corecomponent.cpp','third_party/ccl-framework/core/portable/coreparams.h','third_party/ccl-framework/core/portable/coreparams.cpp','third_party/ccl-framework/core/public/corevector.h']}
  record=dict(original_elf_sha256=TARGET['original_elf_sha256'],mangled=TARGET['mangled'],demangled='Presonus::Panel::WolverinePanelComponent::~WolverinePanelComponent()',firmware=TARGET['firmware'],role=TARGET['role'],address=TARGET['address'],size=TARGET['size'],section=TARGET['section'],portable_ready=False,cpp_compiled=True,mangling_namespace_checked=True,validation_domain=DOMAIN,sources=sources,repository_sources=deps,declaration_uncertainties=LIMITS,original_function_verified=False,hardware_verified=False)
- result=dict(task_id=TASK,timestamp_utc=datetime.datetime.now(datetime.timezone.utc).isoformat(),native=f,sources=sources,repository_sources=deps,cpp_differential_passed=True,compiled_original_mangled_names_matched=True,compiled_symbols=sym,deleting_destructor_disassembly=dis,portable_case_count=count,formatting=dict(version=version,passed=True,sources=sources),validation_domain=DOMAIN,limitations=LIMITS,canonical_binding_pending=not bool(a.integration),proposed_readiness=dict(ready=[],pending=[record]),binary_bindings={str(a.exe):sha(a.exe),str(a.object):sha(a.object)},provider_libraries={str(p):sha(p) for p in providers()},fixture_sha256=sha(T/'fixtures.json'),producer_sha256=sha(__file__),test_sources={OWN[2]:sha(R/OWN[2])})
+ result=dict(task_id=TASK,timestamp_utc=datetime.datetime.now(datetime.timezone.utc).isoformat(),native=f,sources=sources,repository_sources=deps,cpp_differential_passed=True,compiled_original_mangled_names_matched=True,compiled_symbols=sym,deleting_destructor_disassembly=dis,portable_case_count=count,formatting=dict(version=version,passed=True,sources=sources),validation_domain=DOMAIN,limitations=LIMITS,canonical_binding_pending=not bool(a.integration),proposed_readiness=dict(ready=[],pending=[record]),binary_bindings={str(a.exe):sha(a.exe),str(a.object):sha(a.object)},provider_libraries={str(p):sha(p) for p in providers(a.exe,a.integration)},fixture_sha256=sha(T/'fixtures.json'),producer_sha256=sha(__file__),test_sources={OWN[2]:sha(R/OWN[2])})
+ result['reviewed_system_provider_successor']=SYSTEM_SUCCESSOR
  result['compiler_provider_source_closure']=source_closure(current_source_transition(a))
  if a.current_source_transition:result['current_source_transition']={'path':str(a.current_source_transition),'sha256':a.current_source_transition_sha256}
  result['current_dependency_query']='Fresh compiler -MM over current owned production and replay source, no worker depfile/cache input'

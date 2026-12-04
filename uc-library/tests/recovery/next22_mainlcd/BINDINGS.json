@@ -1,0 +1,38 @@
+{
+  "version": 1,
+  "symbols": [
+    "_ZN8Presonus16MainLCDComponentD0Ev",
+    "_ZN8Presonus16MainLCDComponentD2Ev",
+    "_ZN8Presonus16MainLCDComponentD1Ev"
+  ],
+  "inputs": {
+    "uc-library/include/presonus/MainLCDComponent.hpp": "c5ee1367567847e4ee99cb593637904d353611894d8a33d9eb037c74142adf39",
+    "uc-library/include/presonus/LcdView.hpp": "d0342fd9c5aa15ebac9b7ff39ee40155ed58565447f03d7d773fb97258ef686b",
+    "uc-library/src/Presonus/MainLCDComponent.cpp": "3bc7f59eb6cd3f8fbcf13dd22c641b7c80a9f830e9ad202ae0a603a695d6721f",
+    "uc-library/src/Presonus/LcdView.cpp": "eb495bb3090a26deef2ebe5efe2a1e526f62023915cd5d04786f83abeb998b3b",
+    "uc-library/tests/recovery/next22_mainlcd/Replay.cpp": "e61a18e4a606202119f0a11bd78fbd5362b0f829c54e7237ea30f3e126179ce5",
+    "uc-library/tests/recovery/next22_mainlcd/native_observations.json": "fa3a8f96cd44a9713b3d1490f51f757125a71db0d3b5508edf6870454dfb218d",
+    "uc-library/tests/recovery/next22_mainlcd/run.py": "273adc48b738db460167645e62d5a10419598e7539238b2e9c5b8f2103c8210f",
+    "uc-library/cmake/tests/Next22MainLCD.cmake": "b8ef20186fd3716406b0d0b5dc2acc6a9b3ab7a0777a37843c52298a630c1079"
+  },
+  "elf_path": "rootfs/CS18_v13840/home/root/surface",
+  "validation_domain": "6 independent original ARM exact-range normal-path cases (each D0/D1/D2 with LCD null/live, writes and external boundary order). 15 actual real LcdView + pinned CCL host cases: 12 D0/D1/derived D2 x null/linked x empty/nonempty borrowed vectors, owned child production addChild/destruction, real detach before base-provider entry, actual D0 deallocator only; owned-State view-first, real focus/rebinding/null and foreign replacement separate portable safety extensions.",
+  "limitations": [
+    "Existing implementation validation proposal only, not canonical readiness admission or new firmware reconstruction.",
+    "No original ARM class layout, interface inheritance, calling convention, binary compatibility or hardware verification.",
+    "Exact historical return declarations remain unresolved. LcdView original constructor enum identity mismatch is not repaired or admitted here.",
+    "Native Core/vector/delete calls are intercepted external boundaries; host uses actual pinned CCL provider implementations. Native unwind/exception paths untested.",
+    "View-first, rebinding, null binding and foreign observer replacement safety are explicit portable extensions, not native-equivalence evidence. Native clears its embedded observer slot unconditionally whenever LCD is nonnull.",
+    "Application::observeView remains invoked for compatibility then component installs its own forwarding adapter. Applications relying on replacing that slot must adopt this explicit ownership policy. No reentrant replacement or asynchronous/thread-safe callback guarantee.",
+    "Borrowed State prepopulated lcd/viewObserverSlot remains legacy compatibility only: it is not typed production bridge evidence. Production registration must use setLcdView while Application/State outlive use. Legacy MainLCD** slot must outlive component as before.",
+    "Host D1/D2 compiler aliases do not merge original native D1/D2, which have distinct verified ranges. Derived lifecycle relocation calls D2; explicit complete destructor calls D1; D0 actually invokes deallocator.",
+    "Only normal-path bounded inputs executed; no new Core binary recovery or hardware operations."
+  ],
+  "historical_provenance": {
+    "handoff": "evidence/recovery/2026-12-03/implementation-intake-plan-final/work/final-remainder-after-next47/scoped-mainlcd3/HANDOFF-final.json",
+    "handoff_sha256": "24ab2826a459258c5d03c065bb091935d99ea8f1ed4a45ee5914295770551473",
+    "root_acceptance": "temp/recovery-work/plan-final-accept-mainlcd3-next01/acceptance.json",
+    "root_acceptance_sha256": "a23c4de12e1187fa18bfdf8f7f5825fb245e831f57e9e9640cdaa9b9236ac849",
+    "statement": "Historical source/producer retained. Relocated guarded replay driver and canonical CTest require fresh Root canonical execution; no historical relabeling."
+  }
+}

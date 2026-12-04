@@ -1,6 +1,7 @@
 #pragma once
 #include "core/portable/corecomponent.h"
 #include "core/public/corevector.h"
+#include "presonus/LcdView.hpp"
 #include <cstdint>
 
 namespace Core::Portable {
@@ -16,6 +17,21 @@ class LcdView;
 } // namespace Presonus
 namespace presonus::mainlcd_port {
 struct ConstructionAccess;
+// Independent typed source-port lifetime bridge; no original interface/layout
+// claim.
+class ViewObserver final : public Presonus::ILcdViewObserver {
+public:
+  explicit ViewObserver(Presonus::MainLCDComponent &owner) : owner(owner) {}
+  void bind(Presonus::LcdView *value);
+  void detach();
+  void onDestroyed(const Presonus::LcdView &view) override;
+  void onObserverDetached(const Presonus::LcdView &view) override;
+  void onFocusControlChanged(Core::Portable::Control *control) override;
+
+private:
+  Presonus::MainLCDComponent &owner;
+  Presonus::LcdView *view = nullptr;
+};
 // Independent source-port boundary. Implementations must provide the real app
 // operations; these declarations do not recover LcdView/PageComponent layouts.
 struct Application {
@@ -95,6 +111,7 @@ private:
   // Explicit provisional observed words; no recovered semantics/layout claim.
   std::uint32_t observedWord8c = 40;
   std::uint32_t observedWordF4 = 0;
+  presonus::mainlcd_port::ViewObserver viewObserver{*this};
   friend struct presonus::mainlcd_port::ConstructionAccess;
 };
 } // namespace Presonus

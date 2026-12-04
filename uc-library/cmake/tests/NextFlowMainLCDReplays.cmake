@@ -12,8 +12,8 @@ foreach(variant IN ITEMS c1 c2)
     --compat-text-exe "$<TARGET_FILE:graph_trial08_mainlcd_tests>"
     --compat-stack-exe "$<TARGET_FILE:ranked09_lcd_tests>"
     --integration local
-    --current-source-transition "${PRESONUS_REPOSITORY_ROOT}/evidence/recovery/2026-12-02/display-source-transition01/manifests/MAINLCD_CURRENT_SOURCE_TRANSITION.json"
-    --current-source-transition-sha256 "1a5e633dec82d95819c27cfa98a7b42580171671da17e9743238332a813ff101"
+    --current-source-transition "${PRESONUS_REPOSITORY_ROOT}/evidence/recovery/2026-12-04/next24-failed-replays-source/manifests/d6adb02280cf-MAINLCD_CURRENT_SOURCE_TRANSITION.json"
+    --current-source-transition-sha256 "1c739d82f399d83b05a89b6e984c7da031ee3113b72308cb525d7565ab0dd8d2"
     --out "${PRESONUS_REPOSITORY_ROOT}/temp/test-work/remaining14/${task}.json")
   set_tests_properties(${task}_replay PROPERTIES WORKING_DIRECTORY "${PRESONUS_REPOSITORY_ROOT}" TIMEOUT 120)
 endforeach()

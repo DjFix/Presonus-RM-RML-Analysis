@@ -137,6 +137,8 @@ set(PRESONUS_common_SOURCES
   src/Presonus/Panel/PanelComponentTests.cpp
   src/Presonus/Panel/Book.cpp
   src/Presonus/Panel/ControlRegistrarAccess.cpp
+  src/Presonus/Panel/ControlRegistrarLifecycle.cpp
+  src/Presonus/Panel/RegistrarGroupConstruction.cpp
   src/Presonus/UARTPowerGainSender.cpp
   src/Presonus/UARTColorBrightnessSender.cpp
   src/Presonus/UARTLedStateSender.cpp
@@ -613,6 +615,7 @@ set(PRESONUS_rm_SOURCES
   src/Presonus/StormMuteActivation.cpp
   src/Presonus/StormMixScenePaths.cpp
   src/Presonus/Panel/PanelRegistrarReset.cpp
+  src/Presonus/Panel/PanelRegistrarLifecycle.cpp
   src/Presonus/NOAA/TCardFirmware.cpp
   src/Presonus/Panel/ParamEnablementHandler.cpp
   src/Presonus/Mixer/ChannelPresetFilter.cpp
@@ -964,6 +967,8 @@ set(PRESONUS_PUBLIC_HEADERS
   presonus/MuteGroupBase.hpp
   presonus/ChannelGroupFilter.hpp
   presonus/panel/PanelRegistrar.hpp
+  presonus/panel/RegistrarOwnedLifecycle.hpp
+  presonus/panel/RegistrarGroupConstruction.hpp
   presonus/surface/MarkerPageComponent.hpp
   presonus/surface/DAWDialogHandler.hpp
   presonus/mixer/AudioSetup.hpp
@@ -1619,3 +1624,9 @@ set_property(SOURCE
 set_property(SOURCE
   "${PRESONUS_LIBRARY_SOURCE}/src/Presonus/MeterOwnedLifecycle.cpp"
   APPEND PROPERTY COMPILE_OPTIONS -std=c++17 -frtti -fno-lto)
+
+set_property(SOURCE src/Presonus/Panel/ControlRegistrarLifecycle.cpp APPEND PROPERTY COMPILE_OPTIONS -fno-rtti)
+
+set_property(SOURCE src/Presonus/Panel/RegistrarGroupConstruction.cpp APPEND PROPERTY COMPILE_OPTIONS -fno-rtti)
+
+set_property(SOURCE src/Presonus/Panel/PanelRegistrarLifecycle.cpp APPEND PROPERTY COMPILE_OPTIONS -fno-rtti)

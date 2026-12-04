@@ -57,7 +57,13 @@ def main():
  canonical_binding=_current_canonical_binding(ROOT,a.object,a.exe,a.integration,SOURCE)
  provider=json.loads(PROVIDERS.read_text());assert digest(PROVIDERS)=='0e4fc25d3383ae8609932b7e25c4d28bac3ee92b9435c11e8d63b61cd29f0c18'
  for d in provider['archives'].values():assert digest(d['frozen_read_path'])==d['sha256']
- for d in provider['system_libraries']:assert digest(d['path'])==d['sha256']
+ system_successor = None
+ if a.mode == 'replay' and a.integration and pathlib.Path(a.integration).resolve() == (ROOT/'uc-library/validation/integration.json').resolve():
+  sys.path.insert(0,str(ROOT/'uc-library/tools/recovery'))
+  from reviewed_system_provider_successor import validate
+  system_successor = validate(ROOT, PROVIDERS, digest(PROVIDERS), {'path': 'evidence/recovery/2026-12-04/next24-system-provider-successors/DIRECT-SYSTEM-SUCCESSOR.json', 'sha256': '80a26ea33c3d9c4fabfdad3af63b7e2dd8b71d4c6e20e3929efb8e4d625e22ce'}, HERE.name, a.exe)
+ else:
+  for d in provider['system_libraries']:assert digest(d['path'])==d['sha256']
  paths=[SOURCE,HEADER,str(HERE/'Replay.cpp')];fmt=ROOT/'uc-library/.venv/bin/clang-format'
  if a.mode in ['all','format','replay']:
   run([fmt,'--version']);run([fmt,'--style=file','--fallback-style=LLVM','--dry-run','--Werror',*paths])
@@ -102,6 +108,7 @@ def main():
    row['repository_sources'][provider_source]=expected
   proof['proposed_readiness']={'ready':[],'pending':[row]}
   _attach_current_canonical(proof,canonical_binding)
+  proof['reviewed_system_provider_successor']=system_successor
   proof['domain']=domain
   proof['format']={'version':run([fmt,'--version']).strip(),'paths':{str(x):digest(ROOT/x) if not pathlib.Path(x).is_absolute() else digest(x) for x in paths},'check':'clang-format --style=file --fallback-style=LLVM --dry-run --Werror'}
   proof['versions']={'compiler':run(['/usr/bin/c++','--version']).splitlines()[0],'python':sys.version,'unicorn':__import__('unicorn').__version__,'pinned_ccl_commit':provider['pinned_ccl_commit']}
