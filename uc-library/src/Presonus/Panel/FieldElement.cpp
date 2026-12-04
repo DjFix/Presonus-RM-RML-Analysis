@@ -131,8 +131,13 @@ void FieldElement::renderText(IDisplay &display, bool force,
 
 void FieldElement::paramChanged(Core::Portable::Parameter *parameter,
                                 int message) {
-  if (parameter == parameter_ &&
-      message == Core::Portable::Parameter::kDestroyed)
-    parameter_ = nullptr;
+  if (message == Core::Portable::Parameter::kDestroyed) {
+    if (parameter == parameter_)
+      parameter_ = nullptr;
+    parameter->removeObserver(this);
+    return;
+  }
+  if (parameter == getParam())
+    setDirty(1);
 }
 } // namespace Presonus::Panel

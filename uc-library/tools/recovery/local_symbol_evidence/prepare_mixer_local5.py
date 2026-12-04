@@ -9,6 +9,20 @@ R=pathlib.Path.cwd();H=R/'uc-library/tests/recovery/mixer_local5';OWNER='uc-libr
 def h(p):return hashlib.sha256(pathlib.Path(p).read_bytes()).hexdigest()
 def ref(p):return {'path':str(pathlib.Path(p).resolve().relative_to(R)),'sha256':h(p)}
 def put(p,d):pathlib.Path(p).write_text(json.dumps(d,indent=2)+'\n')
+def freeze_integration_command_prefix(evidence,out):
+ """Capture immutable actual ledger bytes before parent runner appends completion."""
+ source=pathlib.Path(evidence)/'commands.json'
+ raw=source.read_bytes();commands=json.loads(raw)
+ assert isinstance(commands,list) and commands
+ labels={c['label']:c for c in commands}
+ assert len(labels)==len(commands), 'Duplicate integration phase'
+ assert all(c['returncode']==0 for c in commands), 'Unsuccessful integration prefix'
+ assert all(labels[k]['returncode']==0 for k in ['inventory','tests','seal','install'])
+ destination=pathlib.Path(out)/'INTEGRATION-COMMAND-PREFIX.json'
+ with destination.open('xb') as stream:stream.write(raw)
+ assert destination.read_bytes()==raw
+ return destination
+
 def member(data,name):
  assert data[:8]==b'!<arch>\n';offset=8;strings=b'';out=[]
  while offset<len(data):
@@ -65,7 +79,7 @@ def main():
  if P:
   assert a.integration_evidence is not None, 'Installed role requires actual canonical integration/install evidence'
   E=a.integration_evidence.resolve();labels={x['label']:x for x in json.loads((E/'commands.json').read_text())};assert all(labels[k]['returncode']==0 for k in ['inventory','tests','seal','install']);assert labels['install']['argv'][labels['install']['argv'].index('--prefix')+1]==str(P);integration=json.loads((E/'validation.json').read_text());assert integration['ctest_passed'] is True and (E/'validation.json').read_bytes()==(R/'uc-library/validation/integration.json').read_bytes()
-  frozen[str(E/'commands.json')]=h(E/'commands.json');frozen[str(E/'validation.json')]=h(E/'validation.json');frozen[str(R/'uc-library/validation/integration.json')]=h(R/'uc-library/validation/integration.json')
+  integration_command_prefix=freeze_integration_command_prefix(E,O);frozen[str(integration_command_prefix)]=h(integration_command_prefix);frozen[str(E/'validation.json')]=h(E/'validation.json');frozen[str(R/'uc-library/validation/integration.json')]=h(R/'uc-library/validation/integration.json')
   replacements={str(R/'uc-library/include'):str(P/'include'),str(B/'upstream-core/sdk/include/presonus-core-5'):str(P/'include/presonus-core-5'),str(B/'upstream-core/sdk/include/presonus-core-codecs'):str(P/'include/presonus-core-codecs')}
   compile_flags=[next((t.replace(src,dst) for src,dst in replacements.items() if src in t),t) for t in compile_flags]
  compiler={'path':str(pathlib.Path(compile_flags[0]).resolve()),'sha256':h(pathlib.Path(compile_flags[0]).resolve()),'version':subprocess.check_output([compile_flags[0],'--version'],text=True)}

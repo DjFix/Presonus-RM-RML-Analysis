@@ -61,7 +61,7 @@ def main():
  if a.mode == 'replay' and a.integration and pathlib.Path(a.integration).resolve() == (ROOT/'uc-library/validation/integration.json').resolve():
   sys.path.insert(0,str(ROOT/'uc-library/tools/recovery'))
   from reviewed_system_provider_successor import validate
-  system_successor = validate(ROOT, PROVIDERS, digest(PROVIDERS), {'path': 'evidence/recovery/2026-12-04/next24-system-provider-successors/DIRECT-SYSTEM-SUCCESSOR.json', 'sha256': '80a26ea33c3d9c4fabfdad3af63b7e2dd8b71d4c6e20e3929efb8e4d625e22ce'}, HERE.name, a.exe)
+  system_successor = validate(ROOT, PROVIDERS, digest(PROVIDERS), {'path': 'evidence/recovery/2026-12-04/final15-system-provider-successor01/candidate01/DIRECT-SYSTEM-SUCCESSOR.json', 'sha256': 'aa9e0cf382d9db54956a429ae0fc9894d12bca725e80201fdba69c4b2dfd5db3'}, HERE.name, a.exe)
  else:
   for d in provider['system_libraries']:assert digest(d['path'])==d['sha256']
  paths=[SOURCE,HEADER,str(HERE/'Replay.cpp')];fmt=ROOT/'uc-library/.venv/bin/clang-format'

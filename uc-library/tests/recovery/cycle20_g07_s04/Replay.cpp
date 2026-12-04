@@ -18,8 +18,8 @@ int main(int argc, char **argv) {
   Page *const value = argv[2][0] == '1' ? &inserted : nullptr;
   Book book(17);
   for (int index = 0; index < count; ++index)
-    book.add(&previous);
-  book.add(value);
+    book.addBorrowedPage(&previous);
+  book.addBorrowedPage(value);
   for (int index = 0; index < count; ++index)
     if (BookInspector::pageAt(book, index) != &previous)
       return 1;

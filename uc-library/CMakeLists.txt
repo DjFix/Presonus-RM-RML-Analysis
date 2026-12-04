@@ -385,6 +385,7 @@ set(PRESONUS_UC_PUBLIC_HEADERS
   presonus/panel/SceneBook.hpp
   presonus/panel/FXBook.hpp
   presonus/uc/NetworkItem.hpp
+  presonus/uc/NetworkClientManager.hpp
   presonus/MixerSceneLoader.hpp
   presonus/panel/SPIControl.hpp
   presonus/panel/FxPresetComponent.hpp
@@ -973,3 +974,9 @@ endif()
 include(cmake/tests/Next22MainLCD.cmake)
 
 include(cmake/tests/Next24Color.cmake)
+
+include(cmake/tests/StormField5.cmake)
+
+include(cmake/tests/Storage7.cmake)
+
+include(cmake/tests/NetworkLifecycle10.cmake)

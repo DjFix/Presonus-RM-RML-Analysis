@@ -343,6 +343,7 @@ int main(int argc, char **argv) {
       out["type"] = p.getPresetType();
   } else if (n == 16) {
     services.slot = v == 0 ? 0 : 1;
+    mixer.sourcePortUseLegacySavePolicies();
     mixer.saveServices.parameters = &channel;
     mixer.saveServices.inspectCache = [&](const FileName &) {
       ++o.scheduled;

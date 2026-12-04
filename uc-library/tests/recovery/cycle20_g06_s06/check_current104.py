@@ -70,8 +70,8 @@ def adapters(rows):
 
 
 def text_entry_symbols(value, public):
-    policy_path = Path('temp/recovery-work/rolling-c001-20261124/integration/sqlite-cycle02/wave16-preflight01/TEXT-SYMBOL-SURFACE-REVIEWED02.json')
-    assert digest(policy_path) == '05ba4283230a0f3009ad5e6754354d44d903b24eb13446f2e975e8124a27ca18'
+    policy_path = Path('evidence/recovery/2026-12-04/final15-text-symbol-policy03/TEXT-SYMBOL-SURFACE-DIRECT-BASE03.json')
+    assert digest(policy_path) == '36ab951f7ae69156c75a2309e1162a79e85c9817180f21d749c0ee4186e02239'
     policy = json.loads(policy_path.read_text())
     assert digest(policy["source"]["path"]) == policy["source"]["sha256"]
     assert {name: values[0] for name, values in public.items()} == policy["exact_exports"]

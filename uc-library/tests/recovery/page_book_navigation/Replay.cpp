@@ -298,8 +298,8 @@ int main(int argc, char **argv) {
     Book book(0);
     Page first(Page::Elements{}, "first"), second(Page::Elements{}, "second");
     if (variant != 5 || has(n, "12makeValidPos") || has(n, "7prepare")) {
-      book.add(&first);
-      book.add(&second);
+      book.addBorrowedPage(&first);
+      book.addBorrowedPage(&second);
     }
     second.setEnabled(variant != 0);
     second.setRequiresAltKey(variant == 2);

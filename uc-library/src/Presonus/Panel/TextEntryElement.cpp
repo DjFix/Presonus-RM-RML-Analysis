@@ -52,7 +52,7 @@ Core::Portable::Parameter *TextEntryElement::getParam() {
 }
 
 Core::Portable::Parameter *TextEntryElement::getInternalParam() {
-  auto *parameter = field_ ? field_->getParam() : nullptr;
+  auto *parameter = field_ ? field_->FieldElement::getParam() : nullptr;
   if (parameter != observed_) {
     if (observed_)
       observed_->removeObserver(this);
@@ -64,8 +64,8 @@ Core::Portable::Parameter *TextEntryElement::getInternalParam() {
 }
 
 void TextEntryElement::setString(const char *text) {
-  if (field_ && field_->getParam()) {
-    field_->getParam()->fromString(text, false);
+  if (field_ && field_->FieldElement::getParam()) {
+    field_->FieldElement::getParam()->fromString(text, false);
   } else {
     state_->text.front() = '\0';
     const auto length =

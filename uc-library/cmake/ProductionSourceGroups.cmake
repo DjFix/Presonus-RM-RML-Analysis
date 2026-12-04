@@ -195,6 +195,7 @@ set(PRESONUS_common_SOURCES
   src/Presonus/UC/NetworkActivityManager.cpp
   src/Presonus/UC/MessageQueue.cpp
   src/Presonus/UC/NetworkListener.cpp
+  src/Presonus/UC/NetworkClientManager.cpp
   src/Presonus/UC/MutableMessageEvent.cpp
   src/Presonus/UC/MessageAttributesEvent.cpp
   src/Presonus/UC/MessageAttributes.cpp
@@ -992,6 +993,7 @@ set(PRESONUS_PUBLIC_HEADERS
   presonus/panel/SceneBook.hpp
   presonus/panel/FXBook.hpp
   presonus/uc/NetworkItem.hpp
+  presonus/uc/NetworkClientManager.hpp
   presonus/MixerSceneLoader.hpp
   presonus/panel/SPIControl.hpp
   presonus/panel/FxPresetComponent.hpp

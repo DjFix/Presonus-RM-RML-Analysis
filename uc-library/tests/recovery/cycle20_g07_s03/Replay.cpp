@@ -99,7 +99,7 @@ bool borrowedCompatibility() {
   auto borrowed = std::make_unique<Page>();
   {
     Book book(13);
-    book.add(borrowed.get());
+    book.addBorrowedPage(borrowed.get());
     if (book.isValidPos(0) != 1 || book.getTag() != 13 ||
         BookInspector::count(book) != 1 || !BookInspector::ownsStorage(book))
       return false;
@@ -110,7 +110,7 @@ bool borrowedCompatibility() {
 bool copyCompatibility() {
   Page page;
   Book source(23);
-  source.add(&page);
+  source.addBorrowedPage(&page);
   BookInspector::setActivePosition(source, 1);
   Book copied(source);
   Book assigned(42);
@@ -123,7 +123,7 @@ bool copyCompatibility() {
       BookInspector::pageAt(assigned, 0) != &page ||
       BookInspector::zero90(assigned) != 1)
     return false;
-  source.add(nullptr);
+  source.addBorrowedPage(nullptr);
   if (BookInspector::count(copied) != 1 || BookInspector::count(assigned) != 1)
     return false;
 

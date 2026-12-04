@@ -10,9 +10,13 @@
 namespace presonus::panel {
 class PresetApplicationServices;
 }
-namespace Presonus::UC {
-class ClientSubscription;
+namespace presonus::uc {
+class ClientTypedOrigins;
 }
+namespace Presonus::UC {
+class ServerImplementation;
+class ClientSubscription;
+} // namespace Presonus::UC
 namespace Presonus::NOAA {
 class TCardHandler;
 struct NOAAStatusProperty;
@@ -24,6 +28,7 @@ namespace Presonus::Mixer {
 class ChannelComponent;
 class MasterSectionComponent;
 class MixerComponent;
+class AVBCascadeManager;
 class PermissionsComponent;
 class RackMixerComponent;
 // Portable state model. Fields and return declarations are source-port choices,
@@ -188,6 +193,25 @@ public:
   void onCascadeStateChange();
   // Application-specific cache/path/filter/notification policies remain
   // mandatory source-port contracts. Actual storage and tasks come from CCL.
+  // Independent source-port bindings. All borrowed providers and filters
+  // outlive queued work. Notification path identity is distinct from
+  // parameters.
+  struct PresetProviders {
+    Core::Portable::Component *parameters = nullptr;
+    Core::Portable::Component *notificationComponent = nullptr;
+    MixerComponent *filters = nullptr;
+    UC::ServerImplementation *server = nullptr;
+    presonus::uc::ClientTypedOrigins *origins = nullptr;
+    AVBCascadeManager *cascade = nullptr;
+  } presetProviders;
+  // Historical policy fixtures must explicitly opt in; no original credit.
+  void sourcePortUseLegacySavePolicies() { legacySavePolicies = true; }
+  bool sourcePortUsesLegacySavePolicies() const { return legacySavePolicies; }
+
+private:
+  bool legacySavePolicies = false;
+
+public:
   struct CacheInfo {
     bool found = false;
     Core::Portable::FileName directory;

@@ -13,7 +13,8 @@ class MidiMixerHandler;
 }
 namespace UC {
 class NetworkItem;
-}
+class NetworkClientManager;
+} // namespace UC
 } // namespace Presonus
 namespace Core::Portable {
 class SettingFile;
@@ -87,9 +88,16 @@ class NetworkSetupComponent
     : public Core::Portable::Component,
       public Core::Portable::ComponentViewController<NetworkSetupComponent> {
 public:
-  explicit NetworkSetupComponent(presonus::surface::SurfaceNetworkState &state)
-      : state_(state) {}
+  explicit NetworkSetupComponent(presonus::surface::SurfaceNetworkState &state);
+  // Independent owned construction; not the original (const char *, int).
+  NetworkSetupComponent(
+      Core::Portable::Component &parameters,
+      presonus::surface::SurfaceNetworkDependencies &dependencies,
+      presonus::surface::SurfaceNetworkProvider &network,
+      UC::NetworkClientManager &manager, WIFIManager &wifi);
   ~NetworkSetupComponent() override;
+  NetworkSetupComponent(const NetworkSetupComponent &) = delete;
+  NetworkSetupComponent &operator=(const NetworkSetupComponent &) = delete;
   // Actual CCL mixin replaces the historical PageComponent template. These
   // return types and multiple inheritance describe this source port only.
   void *castTo(Core::Portable::ITypedObject::TypeID id) override;
@@ -151,7 +159,12 @@ public:
   virtual void onServerChanged(UC::NetworkItem *);
 
 private:
+  friend struct NetworkLifecycleProbe;
+  class SubscriptionBridge;
+  std::unique_ptr<Presonus::DelayTimer> ownedTimer_;
+  std::unique_ptr<presonus::surface::SurfaceNetworkState> ownedState_;
   presonus::surface::SurfaceNetworkState &state_;
+  std::unique_ptr<SubscriptionBridge> bridge_;
   std::unique_ptr<ListModel> ownedModel_; // only models allocated by this port
 };
 } // namespace Presonus::Surface

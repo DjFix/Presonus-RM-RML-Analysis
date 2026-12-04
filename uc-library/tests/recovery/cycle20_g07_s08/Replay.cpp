@@ -27,7 +27,9 @@ int main(int argc, char **argv) {
       storage[i][5] = kind != '1';
       pointers[i] = storage[i].data();
     }
-    typed.add(kind == '2' ? &first : kind == '3' ? &second : nullptr);
+    typed.addBorrowedPage(kind == '2'   ? &first
+                          : kind == '3' ? &second
+                                        : nullptr);
   }
   const BorrowedBookState adapter(pointers.data(),
                                   static_cast<int>(kinds.size()));

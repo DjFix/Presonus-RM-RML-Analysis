@@ -77,6 +77,7 @@ struct Timer {
   bool elapsed() const;
   void end() const;
   void reset() const;
+  void begin(float seconds) const;
 };
 struct State {
   explicit State(Services &services) : services(services) {}
@@ -169,11 +170,7 @@ public:
   void setAll(bool) const;
   void activate(unsigned int) const;
   void deactivate(unsigned int) const;
-  // Actual provider observer entry point; original paramChanged target outside
-  // this batch is not claimed reconstructed by this source-port forwarding.
-  void paramChanged(Core::Portable::Parameter *p, int msg) override {
-    onObserveredParamChanged(p, msg);
-  }
+  void paramChanged(Core::Portable::Parameter *p, int msg) override;
 
 private:
   presonus::storm_mute_port::Group *group(unsigned int) const;

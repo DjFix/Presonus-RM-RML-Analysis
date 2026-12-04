@@ -74,6 +74,7 @@ int main(int argc, char **argv) {
   parameters.add(value);
   Presonus::Mixer::MixerComponentBase mixer;
   unsigned completed = 0, cascade = 0, configured = 0;
+  mixer.sourcePortUseLegacySavePolicies();
   mixer.saveServices.parameters = &parameters;
   mixer.saveServices.inspectCache = [](const FileName &) {
     Presonus::Mixer::MixerComponentBase::CacheInfo c;

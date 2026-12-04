@@ -41,8 +41,12 @@ public:
   }
 
   // The original return declarations remain unresolved. Raw registration
-  // borrows the Page in this source port.
+  // owns successfully inserted heap Pages. Duplicate owned pointers are outside
+  // the bounded domain: native destruction would delete them twice.
   void add(Page *page);
+  // Independent source-port API for stack or externally owned Pages.
+  // Successful registration never transfers ownership.
+  bool addBorrowedPage(Page *page);
   Page *getActivePage() const;
   bool hasPage(const char *name) const;
   int previousPage();

@@ -1,0 +1,2758 @@
+{
+  "elf_sha256": "9320c53b9bccf379a823ce4b24822b29eae4f5558f9221925c935adfc7a16f07",
+  "range_sha256": "a0ac26c78196ca9d40274c4529bb1ac67b6f40c5a65682ee14ea00b5340ccbce",
+  "cases": [
+    {
+      "name": "",
+      "folder": "/local/channel",
+      "before": {
+        "output": "/",
+        "events": [
+          [
+            "allocate",
+            24
+          ],
+          [
+            "manager_ctor"
+          ],
+          [
+            "addInstance"
+          ],
+          [
+            "lookup",
+            ""
+          ]
+        ],
+        "singleton_initialized": true
+      },
+      "after": {
+        "output": "/",
+        "events": [
+          [
+            "lookup",
+            ""
+          ]
+        ],
+        "singleton_initialized": true
+      }
+    },
+    {
+      "name": "/",
+      "folder": "/local/channel",
+      "before": {
+        "output": "/",
+        "events": [
+          [
+            "allocate",
+            24
+          ],
+          [
+            "manager_ctor"
+          ],
+          [
+            "addInstance"
+          ],
+          [
+            "lookup",
+            "/"
+          ]
+        ],
+        "singleton_initialized": true
+      },
+      "after": {
+        "output": "/",
+        "events": [
+          [
+            "lookup",
+            "/"
+          ]
+        ],
+        "singleton_initialized": true
+      }
+    },
+    {
+      "name": "//",
+      "folder": "/local/channel",
+      "before": {
+        "output": "/",
+        "events": [
+          [
+            "allocate",
+            24
+          ],
+          [
+            "manager_ctor"
+          ],
+          [
+            "addInstance"
+          ],
+          [
+            "lookup",
+            "/"
+          ]
+        ],
+        "singleton_initialized": true
+      },
+      "after": {
+        "output": "/",
+        "events": [
+          [
+            "lookup",
+            "/"
+          ]
+        ],
+        "singleton_initialized": true
+      }
+    },
+    {
+      "name": "///",
+      "folder": "/local/channel",
+      "before": {
+        "output": "/",
+        "events": [
+          [
+            "allocate",
+            24
+          ],
+          [
+            "manager_ctor"
+          ],
+          [
+            "addInstance"
+          ],
+          [
+            "lookup",
+            "//"
+          ]
+        ],
+        "singleton_initialized": true
+      },
+      "after": {
+        "output": "/",
+        "events": [
+          [
+            "lookup",
+            "//"
+          ]
+        ],
+        "singleton_initialized": true
+      }
+    },
+    {
+      "name": "file",
+      "folder": "/local/channel",
+      "before": {
+        "output": "/file",
+        "events": [
+          [
+            "allocate",
+            24
+          ],
+          [
+            "manager_ctor"
+          ],
+          [
+            "addInstance"
+          ],
+          [
+            "lookup",
+            "file"
+          ]
+        ],
+        "singleton_initialized": true
+      },
+      "after": {
+        "output": "/file",
+        "events": [
+          [
+            "lookup",
+            "file"
+          ]
+        ],
+        "singleton_initialized": true
+      }
+    },
+    {
+      "name": "channel",
+      "folder": "/local/channel",
+      "before": {
+        "output": "/channel",
+        "events": [
+          [
+            "allocate",
+            24
+          ],
+          [
+            "manager_ctor"
+          ],
+          [
+            "addInstance"
+          ],
+          [
+            "lookup",
+            "channel"
+          ]
+        ],
+        "singleton_initialized": true
+      },
+      "after": {
+        "output": "/local/channel/channel",
+        "events": [
+          [
+            "lookup",
+            "channel"
+          ]
+        ],
+        "singleton_initialized": true
+      }
+    },
+    {
+      "name": "channel/file",
+      "folder": "/local/channel",
+      "before": {
+        "output": "/file",
+        "events": [
+          [
+            "allocate",
+            24
+          ],
+          [
+            "manager_ctor"
+          ],
+          [
+            "addInstance"
+          ],
+          [
+            "lookup",
+            "file"
+          ]
+        ],
+        "singleton_initialized": true
+      },
+      "after": {
+        "output": "/file",
+        "events": [
+          [
+            "lookup",
+            "file"
+          ]
+        ],
+        "singleton_initialized": true
+      }
+    },
+    {
+      "name": "presets/channel/file",
+      "folder": "/local/channel",
+      "before": {
+        "output": "/file",
+        "events": [
+          [
+            "allocate",
+            24
+          ],
+          [
+            "manager_ctor"
+          ],
+          [
+            "addInstance"
+          ],
+          [
+            "lookup",
+            "channel"
+          ]
+        ],
+        "singleton_initialized": true
+      },
+      "after": {
+        "output": "/local/channel/file",
+        "events": [
+          [
+            "lookup",
+            "channel"
+          ]
+        ],
+        "singleton_initialized": true
+      }
+    },
+    {
+      "name": "presets/scene/file",
+      "folder": "/local/channel",
+      "before": {
+        "output": "/file",
+        "events": [
+          [
+            "allocate",
+            24
+          ],
+          [
+            "manager_ctor"
+          ],
+          [
+            "addInstance"
+          ],
+          [
+            "lookup",
+            "scene"
+          ]
+        ],
+        "singleton_initialized": true
+      },
+      "after": {
+        "output": "/home/root/scenes/file",
+        "events": [
+          [
+            "lookup",
+            "scene"
+          ]
+        ],
+        "singleton_initialized": true
+      }
+    },
+    {
+      "name": "presets/missing/file",
+      "folder": "/local/channel",
+      "before": {
+        "output": "/file",
+        "events": [
+          [
+            "allocate",
+            24
+          ],
+          [
+            "manager_ctor"
+          ],
+          [
+            "addInstance"
+          ],
+          [
+            "lookup",
+            "missing"
+          ]
+        ],
+        "singleton_initialized": true
+      },
+      "after": {
+        "output": "/file",
+        "events": [
+          [
+            "lookup",
+            "missing"
+          ]
+        ],
+        "singleton_initialized": true
+      }
+    },
+    {
+      "name": "/else/channel/file",
+      "folder": "/local/channel",
+      "before": {
+        "output": "/file",
+        "events": [
+          [
+            "allocate",
+            24
+          ],
+          [
+            "manager_ctor"
+          ],
+          [
+            "addInstance"
+          ],
+          [
+            "lookup",
+            "else"
+          ]
+        ],
+        "singleton_initialized": true
+      },
+      "after": {
+        "output": "/file",
+        "events": [
+          [
+            "lookup",
+            "else"
+          ]
+        ],
+        "singleton_initialized": true
+      }
+    },
+    {
+      "name": "presets//file",
+      "folder": "/local/channel",
+      "before": {
+        "output": "/file",
+        "events": [
+          [
+            "allocate",
+            24
+          ],
+          [
+            "manager_ctor"
+          ],
+          [
+            "addInstance"
+          ],
+          [
+            "lookup",
+            "/file"
+          ]
+        ],
+        "singleton_initialized": true
+      },
+      "after": {
+        "output": "/file",
+        "events": [
+          [
+            "lookup",
+            "/file"
+          ]
+        ],
+        "singleton_initialized": true
+      }
+    },
+    {
+      "name": "presets/channel/",
+      "folder": "/local/channel",
+      "before": {
+        "output": "/",
+        "events": [
+          [
+            "allocate",
+            24
+          ],
+          [
+            "manager_ctor"
+          ],
+          [
+            "addInstance"
+          ],
+          [
+            "lookup",
+            "channel"
+          ]
+        ],
+        "singleton_initialized": true
+      },
+      "after": {
+        "output": "/local/channel/",
+        "events": [
+          [
+            "lookup",
+            "channel"
+          ]
+        ],
+        "singleton_initialized": true
+      }
+    },
+    {
+      "name": "presets/channel//file",
+      "folder": "/local/channel",
+      "before": {
+        "output": "/file",
+        "events": [
+          [
+            "allocate",
+            24
+          ],
+          [
+            "manager_ctor"
+          ],
+          [
+            "addInstance"
+          ],
+          [
+            "lookup",
+            "channel"
+          ]
+        ],
+        "singleton_initialized": true
+      },
+      "after": {
+        "output": "/local/channel/file",
+        "events": [
+          [
+            "lookup",
+            "channel"
+          ]
+        ],
+        "singleton_initialized": true
+      }
+    },
+    {
+      "name": "/home/root",
+      "folder": "/local/channel",
+      "before": {
+        "output": "/home/root",
+        "events": [],
+        "singleton_initialized": false
+      },
+      "after": {
+        "output": "/home/root",
+        "events": [],
+        "singleton_initialized": true
+      }
+    },
+    {
+      "name": "/home/rooted",
+      "folder": "/local/channel",
+      "before": {
+        "output": "/home/rooted",
+        "events": [],
+        "singleton_initialized": false
+      },
+      "after": {
+        "output": "/home/rooted",
+        "events": [],
+        "singleton_initialized": true
+      }
+    },
+    {
+      "name": "/home/root/file",
+      "folder": "/local/channel",
+      "before": {
+        "output": "/home/root/file",
+        "events": [],
+        "singleton_initialized": false
+      },
+      "after": {
+        "output": "/home/root/file",
+        "events": [],
+        "singleton_initialized": true
+      }
+    },
+    {
+      "name": "x/home/root/file",
+      "folder": "/local/channel",
+      "before": {
+        "output": "/file",
+        "events": [
+          [
+            "allocate",
+            24
+          ],
+          [
+            "manager_ctor"
+          ],
+          [
+            "addInstance"
+          ],
+          [
+            "lookup",
+            "home"
+          ]
+        ],
+        "singleton_initialized": true
+      },
+      "after": {
+        "output": "/file",
+        "events": [
+          [
+            "lookup",
+            "home"
+          ]
+        ],
+        "singleton_initialized": true
+      }
+    },
+    {
+      "name": "presets/channel/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "folder": "/local/channel",
+      "before": {
+        "output": "/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "events": [
+          [
+            "allocate",
+            24
+          ],
+          [
+            "manager_ctor"
+          ],
+          [
+            "addInstance"
+          ],
+          [
+            "lookup",
+            "channel"
+          ]
+        ],
+        "singleton_initialized": true
+      },
+      "after": {
+        "output": "/local/channel/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "events": [
+          [
+            "lookup",
+            "channel"
+          ]
+        ],
+        "singleton_initialized": true
+      }
+    },
+    {
+      "name": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+      "folder": "/local/channel",
+      "before": {
+        "output": "/xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+        "events": [
+          [
+            "allocate",
+            24
+          ],
+          [
+            "manager_ctor"
+          ],
+          [
+            "addInstance"
+          ],
+          [
+            "lookup",
+            "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+          ]
+        ],
+        "singleton_initialized": true
+      },
+      "after": {
+        "output": "/xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+        "events": [
+          [
+            "lookup",
+            "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+          ]
+        ],
+        "singleton_initialized": true
+      }
+    },
+    {
+      "name": "presets/channel/a.b",
+      "folder": "/local/channel",
+      "before": {
+        "output": "/a.b",
+        "events": [
+          [
+            "allocate",
+            24
+          ],
+          [
+            "manager_ctor"
+          ],
+          [
+            "addInstance"
+          ],
+          [
+            "lookup",
+            "channel"
+          ]
+        ],
+        "singleton_initialized": true
+      },
+      "after": {
+        "output": "/local/channel/a.b",
+        "events": [
+          [
+            "lookup",
+            "channel"
+          ]
+        ],
+        "singleton_initialized": true
+      }
+    },
+    {
+      "name": "__NULL__",
+      "folder": "/local/channel",
+      "before": {
+        "output": "/",
+        "events": [
+          [
+            "allocate",
+            24
+          ],
+          [
+            "manager_ctor"
+          ],
+          [
+            "addInstance"
+          ],
+          [
+            "lookup",
+            ""
+          ]
+        ],
+        "singleton_initialized": true
+      },
+      "after": {
+        "output": "/",
+        "events": [
+          [
+            "lookup",
+            ""
+          ]
+        ],
+        "singleton_initialized": true
+      }
+    },
+    {
+      "name": "",
+      "folder": "/local/channel/",
+      "before": {
+        "output": "/",
+        "events": [
+          [
+            "allocate",
+            24
+          ],
+          [
+            "manager_ctor"
+          ],
+          [
+            "addInstance"
+          ],
+          [
+            "lookup",
+            ""
+          ]
+        ],
+        "singleton_initialized": true
+      },
+      "after": {
+        "output": "/",
+        "events": [
+          [
+            "lookup",
+            ""
+          ]
+        ],
+        "singleton_initialized": true
+      }
+    },
+    {
+      "name": "/",
+      "folder": "/local/channel/",
+      "before": {
+        "output": "/",
+        "events": [
+          [
+            "allocate",
+            24
+          ],
+          [
+            "manager_ctor"
+          ],
+          [
+            "addInstance"
+          ],
+          [
+            "lookup",
+            "/"
+          ]
+        ],
+        "singleton_initialized": true
+      },
+      "after": {
+        "output": "/",
+        "events": [
+          [
+            "lookup",
+            "/"
+          ]
+        ],
+        "singleton_initialized": true
+      }
+    },
+    {
+      "name": "//",
+      "folder": "/local/channel/",
+      "before": {
+        "output": "/",
+        "events": [
+          [
+            "allocate",
+            24
+          ],
+          [
+            "manager_ctor"
+          ],
+          [
+            "addInstance"
+          ],
+          [
+            "lookup",
+            "/"
+          ]
+        ],
+        "singleton_initialized": true
+      },
+      "after": {
+        "output": "/",
+        "events": [
+          [
+            "lookup",
+            "/"
+          ]
+        ],
+        "singleton_initialized": true
+      }
+    },
+    {
+      "name": "///",
+      "folder": "/local/channel/",
+      "before": {
+        "output": "/",
+        "events": [
+          [
+            "allocate",
+            24
+          ],
+          [
+            "manager_ctor"
+          ],
+          [
+            "addInstance"
+          ],
+          [
+            "lookup",
+            "//"
+          ]
+        ],
+        "singleton_initialized": true
+      },
+      "after": {
+        "output": "/",
+        "events": [
+          [
+            "lookup",
+            "//"
+          ]
+        ],
+        "singleton_initialized": true
+      }
+    },
+    {
+      "name": "file",
+      "folder": "/local/channel/",
+      "before": {
+        "output": "/file",
+        "events": [
+          [
+            "allocate",
+            24
+          ],
+          [
+            "manager_ctor"
+          ],
+          [
+            "addInstance"
+          ],
+          [
+            "lookup",
+            "file"
+          ]
+        ],
+        "singleton_initialized": true
+      },
+      "after": {
+        "output": "/file",
+        "events": [
+          [
+            "lookup",
+            "file"
+          ]
+        ],
+        "singleton_initialized": true
+      }
+    },
+    {
+      "name": "channel",
+      "folder": "/local/channel/",
+      "before": {
+        "output": "/channel",
+        "events": [
+          [
+            "allocate",
+            24
+          ],
+          [
+            "manager_ctor"
+          ],
+          [
+            "addInstance"
+          ],
+          [
+            "lookup",
+            "channel"
+          ]
+        ],
+        "singleton_initialized": true
+      },
+      "after": {
+        "output": "/local/channel/channel",
+        "events": [
+          [
+            "lookup",
+            "channel"
+          ]
+        ],
+        "singleton_initialized": true
+      }
+    },
+    {
+      "name": "channel/file",
+      "folder": "/local/channel/",
+      "before": {
+        "output": "/file",
+        "events": [
+          [
+            "allocate",
+            24
+          ],
+          [
+            "manager_ctor"
+          ],
+          [
+            "addInstance"
+          ],
+          [
+            "lookup",
+            "file"
+          ]
+        ],
+        "singleton_initialized": true
+      },
+      "after": {
+        "output": "/file",
+        "events": [
+          [
+            "lookup",
+            "file"
+          ]
+        ],
+        "singleton_initialized": true
+      }
+    },
+    {
+      "name": "presets/channel/file",
+      "folder": "/local/channel/",
+      "before": {
+        "output": "/file",
+        "events": [
+          [
+            "allocate",
+            24
+          ],
+          [
+            "manager_ctor"
+          ],
+          [
+            "addInstance"
+          ],
+          [
+            "lookup",
+            "channel"
+          ]
+        ],
+        "singleton_initialized": true
+      },
+      "after": {
+        "output": "/local/channel/file",
+        "events": [
+          [
+            "lookup",
+            "channel"
+          ]
+        ],
+        "singleton_initialized": true
+      }
+    },
+    {
+      "name": "presets/scene/file",
+      "folder": "/local/channel/",
+      "before": {
+        "output": "/file",
+        "events": [
+          [
+            "allocate",
+            24
+          ],
+          [
+            "manager_ctor"
+          ],
+          [
+            "addInstance"
+          ],
+          [
+            "lookup",
+            "scene"
+          ]
+        ],
+        "singleton_initialized": true
+      },
+      "after": {
+        "output": "/home/root/scenes/file",
+        "events": [
+          [
+            "lookup",
+            "scene"
+          ]
+        ],
+        "singleton_initialized": true
+      }
+    },
+    {
+      "name": "presets/missing/file",
+      "folder": "/local/channel/",
+      "before": {
+        "output": "/file",
+        "events": [
+          [
+            "allocate",
+            24
+          ],
+          [
+            "manager_ctor"
+          ],
+          [
+            "addInstance"
+          ],
+          [
+            "lookup",
+            "missing"
+          ]
+        ],
+        "singleton_initialized": true
+      },
+      "after": {
+        "output": "/file",
+        "events": [
+          [
+            "lookup",
+            "missing"
+          ]
+        ],
+        "singleton_initialized": true
+      }
+    },
+    {
+      "name": "/else/channel/file",
+      "folder": "/local/channel/",
+      "before": {
+        "output": "/file",
+        "events": [
+          [
+            "allocate",
+            24
+          ],
+          [
+            "manager_ctor"
+          ],
+          [
+            "addInstance"
+          ],
+          [
+            "lookup",
+            "else"
+          ]
+        ],
+        "singleton_initialized": true
+      },
+      "after": {
+        "output": "/file",
+        "events": [
+          [
+            "lookup",
+            "else"
+          ]
+        ],
+        "singleton_initialized": true
+      }
+    },
+    {
+      "name": "presets//file",
+      "folder": "/local/channel/",
+      "before": {
+        "output": "/file",
+        "events": [
+          [
+            "allocate",
+            24
+          ],
+          [
+            "manager_ctor"
+          ],
+          [
+            "addInstance"
+          ],
+          [
+            "lookup",
+            "/file"
+          ]
+        ],
+        "singleton_initialized": true
+      },
+      "after": {
+        "output": "/file",
+        "events": [
+          [
+            "lookup",
+            "/file"
+          ]
+        ],
+        "singleton_initialized": true
+      }
+    },
+    {
+      "name": "presets/channel/",
+      "folder": "/local/channel/",
+      "before": {
+        "output": "/",
+        "events": [
+          [
+            "allocate",
+            24
+          ],
+          [
+            "manager_ctor"
+          ],
+          [
+            "addInstance"
+          ],
+          [
+            "lookup",
+            "channel"
+          ]
+        ],
+        "singleton_initialized": true
+      },
+      "after": {
+        "output": "/local/channel/",
+        "events": [
+          [
+            "lookup",
+            "channel"
+          ]
+        ],
+        "singleton_initialized": true
+      }
+    },
+    {
+      "name": "presets/channel//file",
+      "folder": "/local/channel/",
+      "before": {
+        "output": "/file",
+        "events": [
+          [
+            "allocate",
+            24
+          ],
+          [
+            "manager_ctor"
+          ],
+          [
+            "addInstance"
+          ],
+          [
+            "lookup",
+            "channel"
+          ]
+        ],
+        "singleton_initialized": true
+      },
+      "after": {
+        "output": "/local/channel/file",
+        "events": [
+          [
+            "lookup",
+            "channel"
+          ]
+        ],
+        "singleton_initialized": true
+      }
+    },
+    {
+      "name": "/home/root",
+      "folder": "/local/channel/",
+      "before": {
+        "output": "/home/root",
+        "events": [],
+        "singleton_initialized": false
+      },
+      "after": {
+        "output": "/home/root",
+        "events": [],
+        "singleton_initialized": true
+      }
+    },
+    {
+      "name": "/home/rooted",
+      "folder": "/local/channel/",
+      "before": {
+        "output": "/home/rooted",
+        "events": [],
+        "singleton_initialized": false
+      },
+      "after": {
+        "output": "/home/rooted",
+        "events": [],
+        "singleton_initialized": true
+      }
+    },
+    {
+      "name": "/home/root/file",
+      "folder": "/local/channel/",
+      "before": {
+        "output": "/home/root/file",
+        "events": [],
+        "singleton_initialized": false
+      },
+      "after": {
+        "output": "/home/root/file",
+        "events": [],
+        "singleton_initialized": true
+      }
+    },
+    {
+      "name": "x/home/root/file",
+      "folder": "/local/channel/",
+      "before": {
+        "output": "/file",
+        "events": [
+          [
+            "allocate",
+            24
+          ],
+          [
+            "manager_ctor"
+          ],
+          [
+            "addInstance"
+          ],
+          [
+            "lookup",
+            "home"
+          ]
+        ],
+        "singleton_initialized": true
+      },
+      "after": {
+        "output": "/file",
+        "events": [
+          [
+            "lookup",
+            "home"
+          ]
+        ],
+        "singleton_initialized": true
+      }
+    },
+    {
+      "name": "presets/channel/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "folder": "/local/channel/",
+      "before": {
+        "output": "/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "events": [
+          [
+            "allocate",
+            24
+          ],
+          [
+            "manager_ctor"
+          ],
+          [
+            "addInstance"
+          ],
+          [
+            "lookup",
+            "channel"
+          ]
+        ],
+        "singleton_initialized": true
+      },
+      "after": {
+        "output": "/local/channel/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "events": [
+          [
+            "lookup",
+            "channel"
+          ]
+        ],
+        "singleton_initialized": true
+      }
+    },
+    {
+      "name": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+      "folder": "/local/channel/",
+      "before": {
+        "output": "/xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+        "events": [
+          [
+            "allocate",
+            24
+          ],
+          [
+            "manager_ctor"
+          ],
+          [
+            "addInstance"
+          ],
+          [
+            "lookup",
+            "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+          ]
+        ],
+        "singleton_initialized": true
+      },
+      "after": {
+        "output": "/xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+        "events": [
+          [
+            "lookup",
+            "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+          ]
+        ],
+        "singleton_initialized": true
+      }
+    },
+    {
+      "name": "presets/channel/a.b",
+      "folder": "/local/channel/",
+      "before": {
+        "output": "/a.b",
+        "events": [
+          [
+            "allocate",
+            24
+          ],
+          [
+            "manager_ctor"
+          ],
+          [
+            "addInstance"
+          ],
+          [
+            "lookup",
+            "channel"
+          ]
+        ],
+        "singleton_initialized": true
+      },
+      "after": {
+        "output": "/local/channel/a.b",
+        "events": [
+          [
+            "lookup",
+            "channel"
+          ]
+        ],
+        "singleton_initialized": true
+      }
+    },
+    {
+      "name": "__NULL__",
+      "folder": "/local/channel/",
+      "before": {
+        "output": "/",
+        "events": [
+          [
+            "allocate",
+            24
+          ],
+          [
+            "manager_ctor"
+          ],
+          [
+            "addInstance"
+          ],
+          [
+            "lookup",
+            ""
+          ]
+        ],
+        "singleton_initialized": true
+      },
+      "after": {
+        "output": "/",
+        "events": [
+          [
+            "lookup",
+            ""
+          ]
+        ],
+        "singleton_initialized": true
+      }
+    },
+    {
+      "name": "",
+      "folder": "",
+      "before": {
+        "output": "/",
+        "events": [
+          [
+            "allocate",
+            24
+          ],
+          [
+            "manager_ctor"
+          ],
+          [
+            "addInstance"
+          ],
+          [
+            "lookup",
+            ""
+          ]
+        ],
+        "singleton_initialized": true
+      },
+      "after": {
+        "output": "/",
+        "events": [
+          [
+            "lookup",
+            ""
+          ]
+        ],
+        "singleton_initialized": true
+      }
+    },
+    {
+      "name": "/",
+      "folder": "",
+      "before": {
+        "output": "/",
+        "events": [
+          [
+            "allocate",
+            24
+          ],
+          [
+            "manager_ctor"
+          ],
+          [
+            "addInstance"
+          ],
+          [
+            "lookup",
+            "/"
+          ]
+        ],
+        "singleton_initialized": true
+      },
+      "after": {
+        "output": "/",
+        "events": [
+          [
+            "lookup",
+            "/"
+          ]
+        ],
+        "singleton_initialized": true
+      }
+    },
+    {
+      "name": "//",
+      "folder": "",
+      "before": {
+        "output": "/",
+        "events": [
+          [
+            "allocate",
+            24
+          ],
+          [
+            "manager_ctor"
+          ],
+          [
+            "addInstance"
+          ],
+          [
+            "lookup",
+            "/"
+          ]
+        ],
+        "singleton_initialized": true
+      },
+      "after": {
+        "output": "/",
+        "events": [
+          [
+            "lookup",
+            "/"
+          ]
+        ],
+        "singleton_initialized": true
+      }
+    },
+    {
+      "name": "///",
+      "folder": "",
+      "before": {
+        "output": "/",
+        "events": [
+          [
+            "allocate",
+            24
+          ],
+          [
+            "manager_ctor"
+          ],
+          [
+            "addInstance"
+          ],
+          [
+            "lookup",
+            "//"
+          ]
+        ],
+        "singleton_initialized": true
+      },
+      "after": {
+        "output": "/",
+        "events": [
+          [
+            "lookup",
+            "//"
+          ]
+        ],
+        "singleton_initialized": true
+      }
+    },
+    {
+      "name": "file",
+      "folder": "",
+      "before": {
+        "output": "/file",
+        "events": [
+          [
+            "allocate",
+            24
+          ],
+          [
+            "manager_ctor"
+          ],
+          [
+            "addInstance"
+          ],
+          [
+            "lookup",
+            "file"
+          ]
+        ],
+        "singleton_initialized": true
+      },
+      "after": {
+        "output": "/file",
+        "events": [
+          [
+            "lookup",
+            "file"
+          ]
+        ],
+        "singleton_initialized": true
+      }
+    },
+    {
+      "name": "channel",
+      "folder": "",
+      "before": {
+        "output": "/channel",
+        "events": [
+          [
+            "allocate",
+            24
+          ],
+          [
+            "manager_ctor"
+          ],
+          [
+            "addInstance"
+          ],
+          [
+            "lookup",
+            "channel"
+          ]
+        ],
+        "singleton_initialized": true
+      },
+      "after": {
+        "output": "/channel",
+        "events": [
+          [
+            "lookup",
+            "channel"
+          ]
+        ],
+        "singleton_initialized": true
+      }
+    },
+    {
+      "name": "channel/file",
+      "folder": "",
+      "before": {
+        "output": "/file",
+        "events": [
+          [
+            "allocate",
+            24
+          ],
+          [
+            "manager_ctor"
+          ],
+          [
+            "addInstance"
+          ],
+          [
+            "lookup",
+            "file"
+          ]
+        ],
+        "singleton_initialized": true
+      },
+      "after": {
+        "output": "/file",
+        "events": [
+          [
+            "lookup",
+            "file"
+          ]
+        ],
+        "singleton_initialized": true
+      }
+    },
+    {
+      "name": "presets/channel/file",
+      "folder": "",
+      "before": {
+        "output": "/file",
+        "events": [
+          [
+            "allocate",
+            24
+          ],
+          [
+            "manager_ctor"
+          ],
+          [
+            "addInstance"
+          ],
+          [
+            "lookup",
+            "channel"
+          ]
+        ],
+        "singleton_initialized": true
+      },
+      "after": {
+        "output": "/file",
+        "events": [
+          [
+            "lookup",
+            "channel"
+          ]
+        ],
+        "singleton_initialized": true
+      }
+    },
+    {
+      "name": "presets/scene/file",
+      "folder": "",
+      "before": {
+        "output": "/file",
+        "events": [
+          [
+            "allocate",
+            24
+          ],
+          [
+            "manager_ctor"
+          ],
+          [
+            "addInstance"
+          ],
+          [
+            "lookup",
+            "scene"
+          ]
+        ],
+        "singleton_initialized": true
+      },
+      "after": {
+        "output": "/home/root/scenes/file",
+        "events": [
+          [
+            "lookup",
+            "scene"
+          ]
+        ],
+        "singleton_initialized": true
+      }
+    },
+    {
+      "name": "presets/missing/file",
+      "folder": "",
+      "before": {
+        "output": "/file",
+        "events": [
+          [
+            "allocate",
+            24
+          ],
+          [
+            "manager_ctor"
+          ],
+          [
+            "addInstance"
+          ],
+          [
+            "lookup",
+            "missing"
+          ]
+        ],
+        "singleton_initialized": true
+      },
+      "after": {
+        "output": "/file",
+        "events": [
+          [
+            "lookup",
+            "missing"
+          ]
+        ],
+        "singleton_initialized": true
+      }
+    },
+    {
+      "name": "/else/channel/file",
+      "folder": "",
+      "before": {
+        "output": "/file",
+        "events": [
+          [
+            "allocate",
+            24
+          ],
+          [
+            "manager_ctor"
+          ],
+          [
+            "addInstance"
+          ],
+          [
+            "lookup",
+            "else"
+          ]
+        ],
+        "singleton_initialized": true
+      },
+      "after": {
+        "output": "/file",
+        "events": [
+          [
+            "lookup",
+            "else"
+          ]
+        ],
+        "singleton_initialized": true
+      }
+    },
+    {
+      "name": "presets//file",
+      "folder": "",
+      "before": {
+        "output": "/file",
+        "events": [
+          [
+            "allocate",
+            24
+          ],
+          [
+            "manager_ctor"
+          ],
+          [
+            "addInstance"
+          ],
+          [
+            "lookup",
+            "/file"
+          ]
+        ],
+        "singleton_initialized": true
+      },
+      "after": {
+        "output": "/file",
+        "events": [
+          [
+            "lookup",
+            "/file"
+          ]
+        ],
+        "singleton_initialized": true
+      }
+    },
+    {
+      "name": "presets/channel/",
+      "folder": "",
+      "before": {
+        "output": "/",
+        "events": [
+          [
+            "allocate",
+            24
+          ],
+          [
+            "manager_ctor"
+          ],
+          [
+            "addInstance"
+          ],
+          [
+            "lookup",
+            "channel"
+          ]
+        ],
+        "singleton_initialized": true
+      },
+      "after": {
+        "output": "/",
+        "events": [
+          [
+            "lookup",
+            "channel"
+          ]
+        ],
+        "singleton_initialized": true
+      }
+    },
+    {
+      "name": "presets/channel//file",
+      "folder": "",
+      "before": {
+        "output": "/file",
+        "events": [
+          [
+            "allocate",
+            24
+          ],
+          [
+            "manager_ctor"
+          ],
+          [
+            "addInstance"
+          ],
+          [
+            "lookup",
+            "channel"
+          ]
+        ],
+        "singleton_initialized": true
+      },
+      "after": {
+        "output": "/file",
+        "events": [
+          [
+            "lookup",
+            "channel"
+          ]
+        ],
+        "singleton_initialized": true
+      }
+    },
+    {
+      "name": "/home/root",
+      "folder": "",
+      "before": {
+        "output": "/home/root",
+        "events": [],
+        "singleton_initialized": false
+      },
+      "after": {
+        "output": "/home/root",
+        "events": [],
+        "singleton_initialized": true
+      }
+    },
+    {
+      "name": "/home/rooted",
+      "folder": "",
+      "before": {
+        "output": "/home/rooted",
+        "events": [],
+        "singleton_initialized": false
+      },
+      "after": {
+        "output": "/home/rooted",
+        "events": [],
+        "singleton_initialized": true
+      }
+    },
+    {
+      "name": "/home/root/file",
+      "folder": "",
+      "before": {
+        "output": "/home/root/file",
+        "events": [],
+        "singleton_initialized": false
+      },
+      "after": {
+        "output": "/home/root/file",
+        "events": [],
+        "singleton_initialized": true
+      }
+    },
+    {
+      "name": "x/home/root/file",
+      "folder": "",
+      "before": {
+        "output": "/file",
+        "events": [
+          [
+            "allocate",
+            24
+          ],
+          [
+            "manager_ctor"
+          ],
+          [
+            "addInstance"
+          ],
+          [
+            "lookup",
+            "home"
+          ]
+        ],
+        "singleton_initialized": true
+      },
+      "after": {
+        "output": "/file",
+        "events": [
+          [
+            "lookup",
+            "home"
+          ]
+        ],
+        "singleton_initialized": true
+      }
+    },
+    {
+      "name": "presets/channel/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "folder": "",
+      "before": {
+        "output": "/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "events": [
+          [
+            "allocate",
+            24
+          ],
+          [
+            "manager_ctor"
+          ],
+          [
+            "addInstance"
+          ],
+          [
+            "lookup",
+            "channel"
+          ]
+        ],
+        "singleton_initialized": true
+      },
+      "after": {
+        "output": "/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "events": [
+          [
+            "lookup",
+            "channel"
+          ]
+        ],
+        "singleton_initialized": true
+      }
+    },
+    {
+      "name": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+      "folder": "",
+      "before": {
+        "output": "/xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+        "events": [
+          [
+            "allocate",
+            24
+          ],
+          [
+            "manager_ctor"
+          ],
+          [
+            "addInstance"
+          ],
+          [
+            "lookup",
+            "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+          ]
+        ],
+        "singleton_initialized": true
+      },
+      "after": {
+        "output": "/xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+        "events": [
+          [
+            "lookup",
+            "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+          ]
+        ],
+        "singleton_initialized": true
+      }
+    },
+    {
+      "name": "presets/channel/a.b",
+      "folder": "",
+      "before": {
+        "output": "/a.b",
+        "events": [
+          [
+            "allocate",
+            24
+          ],
+          [
+            "manager_ctor"
+          ],
+          [
+            "addInstance"
+          ],
+          [
+            "lookup",
+            "channel"
+          ]
+        ],
+        "singleton_initialized": true
+      },
+      "after": {
+        "output": "/a.b",
+        "events": [
+          [
+            "lookup",
+            "channel"
+          ]
+        ],
+        "singleton_initialized": true
+      }
+    },
+    {
+      "name": "__NULL__",
+      "folder": "",
+      "before": {
+        "output": "/",
+        "events": [
+          [
+            "allocate",
+            24
+          ],
+          [
+            "manager_ctor"
+          ],
+          [
+            "addInstance"
+          ],
+          [
+            "lookup",
+            ""
+          ]
+        ],
+        "singleton_initialized": true
+      },
+      "after": {
+        "output": "/",
+        "events": [
+          [
+            "lookup",
+            ""
+          ]
+        ],
+        "singleton_initialized": true
+      }
+    },
+    {
+      "name": "",
+      "folder": "zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz",
+      "before": {
+        "output": "/",
+        "events": [
+          [
+            "allocate",
+            24
+          ],
+          [
+            "manager_ctor"
+          ],
+          [
+            "addInstance"
+          ],
+          [
+            "lookup",
+            ""
+          ]
+        ],
+        "singleton_initialized": true
+      },
+      "after": {
+        "output": "/",
+        "events": [
+          [
+            "lookup",
+            ""
+          ]
+        ],
+        "singleton_initialized": true
+      }
+    },
+    {
+      "name": "/",
+      "folder": "zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz",
+      "before": {
+        "output": "/",
+        "events": [
+          [
+            "allocate",
+            24
+          ],
+          [
+            "manager_ctor"
+          ],
+          [
+            "addInstance"
+          ],
+          [
+            "lookup",
+            "/"
+          ]
+        ],
+        "singleton_initialized": true
+      },
+      "after": {
+        "output": "/",
+        "events": [
+          [
+            "lookup",
+            "/"
+          ]
+        ],
+        "singleton_initialized": true
+      }
+    },
+    {
+      "name": "//",
+      "folder": "zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz",
+      "before": {
+        "output": "/",
+        "events": [
+          [
+            "allocate",
+            24
+          ],
+          [
+            "manager_ctor"
+          ],
+          [
+            "addInstance"
+          ],
+          [
+            "lookup",
+            "/"
+          ]
+        ],
+        "singleton_initialized": true
+      },
+      "after": {
+        "output": "/",
+        "events": [
+          [
+            "lookup",
+            "/"
+          ]
+        ],
+        "singleton_initialized": true
+      }
+    },
+    {
+      "name": "///",
+      "folder": "zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz",
+      "before": {
+        "output": "/",
+        "events": [
+          [
+            "allocate",
+            24
+          ],
+          [
+            "manager_ctor"
+          ],
+          [
+            "addInstance"
+          ],
+          [
+            "lookup",
+            "//"
+          ]
+        ],
+        "singleton_initialized": true
+      },
+      "after": {
+        "output": "/",
+        "events": [
+          [
+            "lookup",
+            "//"
+          ]
+        ],
+        "singleton_initialized": true
+      }
+    },
+    {
+      "name": "file",
+      "folder": "zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz",
+      "before": {
+        "output": "/file",
+        "events": [
+          [
+            "allocate",
+            24
+          ],
+          [
+            "manager_ctor"
+          ],
+          [
+            "addInstance"
+          ],
+          [
+            "lookup",
+            "file"
+          ]
+        ],
+        "singleton_initialized": true
+      },
+      "after": {
+        "output": "/file",
+        "events": [
+          [
+            "lookup",
+            "file"
+          ]
+        ],
+        "singleton_initialized": true
+      }
+    },
+    {
+      "name": "channel",
+      "folder": "zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz",
+      "before": {
+        "output": "/channel",
+        "events": [
+          [
+            "allocate",
+            24
+          ],
+          [
+            "manager_ctor"
+          ],
+          [
+            "addInstance"
+          ],
+          [
+            "lookup",
+            "channel"
+          ]
+        ],
+        "singleton_initialized": true
+      },
+      "after": {
+        "output": "zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz/",
+        "events": [
+          [
+            "lookup",
+            "channel"
+          ]
+        ],
+        "singleton_initialized": true
+      }
+    },
+    {
+      "name": "channel/file",
+      "folder": "zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz",
+      "before": {
+        "output": "/file",
+        "events": [
+          [
+            "allocate",
+            24
+          ],
+          [
+            "manager_ctor"
+          ],
+          [
+            "addInstance"
+          ],
+          [
+            "lookup",
+            "file"
+          ]
+        ],
+        "singleton_initialized": true
+      },
+      "after": {
+        "output": "/file",
+        "events": [
+          [
+            "lookup",
+            "file"
+          ]
+        ],
+        "singleton_initialized": true
+      }
+    },
+    {
+      "name": "presets/channel/file",
+      "folder": "zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz",
+      "before": {
+        "output": "/file",
+        "events": [
+          [
+            "allocate",
+            24
+          ],
+          [
+            "manager_ctor"
+          ],
+          [
+            "addInstance"
+          ],
+          [
+            "lookup",
+            "channel"
+          ]
+        ],
+        "singleton_initialized": true
+      },
+      "after": {
+        "output": "zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz/",
+        "events": [
+          [
+            "lookup",
+            "channel"
+          ]
+        ],
+        "singleton_initialized": true
+      }
+    },
+    {
+      "name": "presets/scene/file",
+      "folder": "zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz",
+      "before": {
+        "output": "/file",
+        "events": [
+          [
+            "allocate",
+            24
+          ],
+          [
+            "manager_ctor"
+          ],
+          [
+            "addInstance"
+          ],
+          [
+            "lookup",
+            "scene"
+          ]
+        ],
+        "singleton_initialized": true
+      },
+      "after": {
+        "output": "/home/root/scenes/file",
+        "events": [
+          [
+            "lookup",
+            "scene"
+          ]
+        ],
+        "singleton_initialized": true
+      }
+    },
+    {
+      "name": "presets/missing/file",
+      "folder": "zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz",
+      "before": {
+        "output": "/file",
+        "events": [
+          [
+            "allocate",
+            24
+          ],
+          [
+            "manager_ctor"
+          ],
+          [
+            "addInstance"
+          ],
+          [
+            "lookup",
+            "missing"
+          ]
+        ],
+        "singleton_initialized": true
+      },
+      "after": {
+        "output": "/file",
+        "events": [
+          [
+            "lookup",
+            "missing"
+          ]
+        ],
+        "singleton_initialized": true
+      }
+    },
+    {
+      "name": "/else/channel/file",
+      "folder": "zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz",
+      "before": {
+        "output": "/file",
+        "events": [
+          [
+            "allocate",
+            24
+          ],
+          [
+            "manager_ctor"
+          ],
+          [
+            "addInstance"
+          ],
+          [
+            "lookup",
+            "else"
+          ]
+        ],
+        "singleton_initialized": true
+      },
+      "after": {
+        "output": "/file",
+        "events": [
+          [
+            "lookup",
+            "else"
+          ]
+        ],
+        "singleton_initialized": true
+      }
+    },
+    {
+      "name": "presets//file",
+      "folder": "zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz",
+      "before": {
+        "output": "/file",
+        "events": [
+          [
+            "allocate",
+            24
+          ],
+          [
+            "manager_ctor"
+          ],
+          [
+            "addInstance"
+          ],
+          [
+            "lookup",
+            "/file"
+          ]
+        ],
+        "singleton_initialized": true
+      },
+      "after": {
+        "output": "/file",
+        "events": [
+          [
+            "lookup",
+            "/file"
+          ]
+        ],
+        "singleton_initialized": true
+      }
+    },
+    {
+      "name": "presets/channel/",
+      "folder": "zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz",
+      "before": {
+        "output": "/",
+        "events": [
+          [
+            "allocate",
+            24
+          ],
+          [
+            "manager_ctor"
+          ],
+          [
+            "addInstance"
+          ],
+          [
+            "lookup",
+            "channel"
+          ]
+        ],
+        "singleton_initialized": true
+      },
+      "after": {
+        "output": "zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz/",
+        "events": [
+          [
+            "lookup",
+            "channel"
+          ]
+        ],
+        "singleton_initialized": true
+      }
+    },
+    {
+      "name": "presets/channel//file",
+      "folder": "zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz",
+      "before": {
+        "output": "/file",
+        "events": [
+          [
+            "allocate",
+            24
+          ],
+          [
+            "manager_ctor"
+          ],
+          [
+            "addInstance"
+          ],
+          [
+            "lookup",
+            "channel"
+          ]
+        ],
+        "singleton_initialized": true
+      },
+      "after": {
+        "output": "zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz/",
+        "events": [
+          [
+            "lookup",
+            "channel"
+          ]
+        ],
+        "singleton_initialized": true
+      }
+    },
+    {
+      "name": "/home/root",
+      "folder": "zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz",
+      "before": {
+        "output": "/home/root",
+        "events": [],
+        "singleton_initialized": false
+      },
+      "after": {
+        "output": "/home/root",
+        "events": [],
+        "singleton_initialized": true
+      }
+    },
+    {
+      "name": "/home/rooted",
+      "folder": "zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz",
+      "before": {
+        "output": "/home/rooted",
+        "events": [],
+        "singleton_initialized": false
+      },
+      "after": {
+        "output": "/home/rooted",
+        "events": [],
+        "singleton_initialized": true
+      }
+    },
+    {
+      "name": "/home/root/file",
+      "folder": "zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz",
+      "before": {
+        "output": "/home/root/file",
+        "events": [],
+        "singleton_initialized": false
+      },
+      "after": {
+        "output": "/home/root/file",
+        "events": [],
+        "singleton_initialized": true
+      }
+    },
+    {
+      "name": "x/home/root/file",
+      "folder": "zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz",
+      "before": {
+        "output": "/file",
+        "events": [
+          [
+            "allocate",
+            24
+          ],
+          [
+            "manager_ctor"
+          ],
+          [
+            "addInstance"
+          ],
+          [
+            "lookup",
+            "home"
+          ]
+        ],
+        "singleton_initialized": true
+      },
+      "after": {
+        "output": "/file",
+        "events": [
+          [
+            "lookup",
+            "home"
+          ]
+        ],
+        "singleton_initialized": true
+      }
+    },
+    {
+      "name": "presets/channel/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "folder": "zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz",
+      "before": {
+        "output": "/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "events": [
+          [
+            "allocate",
+            24
+          ],
+          [
+            "manager_ctor"
+          ],
+          [
+            "addInstance"
+          ],
+          [
+            "lookup",
+            "channel"
+          ]
+        ],
+        "singleton_initialized": true
+      },
+      "after": {
+        "output": "zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz/",
+        "events": [
+          [
+            "lookup",
+            "channel"
+          ]
+        ],
+        "singleton_initialized": true
+      }
+    },
+    {
+      "name": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+      "folder": "zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz",
+      "before": {
+        "output": "/xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+        "events": [
+          [
+            "allocate",
+            24
+          ],
+          [
+            "manager_ctor"
+          ],
+          [
+            "addInstance"
+          ],
+          [
+            "lookup",
+            "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+          ]
+        ],
+        "singleton_initialized": true
+      },
+      "after": {
+        "output": "/xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+        "events": [
+          [
+            "lookup",
+            "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+          ]
+        ],
+        "singleton_initialized": true
+      }
+    },
+    {
+      "name": "presets/channel/a.b",
+      "folder": "zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz",
+      "before": {
+        "output": "/a.b",
+        "events": [
+          [
+            "allocate",
+            24
+          ],
+          [
+            "manager_ctor"
+          ],
+          [
+            "addInstance"
+          ],
+          [
+            "lookup",
+            "channel"
+          ]
+        ],
+        "singleton_initialized": true
+      },
+      "after": {
+        "output": "zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz/",
+        "events": [
+          [
+            "lookup",
+            "channel"
+          ]
+        ],
+        "singleton_initialized": true
+      }
+    },
+    {
+      "name": "__NULL__",
+      "folder": "zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz",
+      "before": {
+        "output": "/",
+        "events": [
+          [
+            "allocate",
+            24
+          ],
+          [
+            "manager_ctor"
+          ],
+          [
+            "addInstance"
+          ],
+          [
+            "lookup",
+            ""
+          ]
+        ],
+        "singleton_initialized": true
+      },
+      "after": {
+        "output": "/",
+        "events": [
+          [
+            "lookup",
+            ""
+          ]
+        ],
+        "singleton_initialized": true
+      }
+    }
+  ]
+}

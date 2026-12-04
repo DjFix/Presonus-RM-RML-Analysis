@@ -17,11 +17,11 @@ int main(int argc, char **argv) {
   Book book(0);
   for (const char slot : slots) {
     if (slot == 'a')
-      book.add(&first);
+      book.addBorrowedPage(&first);
     else if (slot == 'b')
-      book.add(&last);
+      book.addBorrowedPage(&last);
     else if (slot == '-')
-      book.add(nullptr);
+      book.addBorrowedPage(nullptr);
     else
       return 2;
   }

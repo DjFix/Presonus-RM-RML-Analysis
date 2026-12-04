@@ -30,7 +30,7 @@ def providers(executable=None, integration=None):
   import sys
   sys.path.insert(0,str(R/'uc-library/tools/recovery'))
   from reviewed_system_provider_successor import validate
-  SYSTEM_SUCCESSOR = validate(R, SUPPLEMENT, sha(SUPPLEMENT), {'path': 'evidence/recovery/2026-12-04/next24-system-provider-successors/DIRECT-SYSTEM-SUCCESSOR.json', 'sha256': '80a26ea33c3d9c4fabfdad3af63b7e2dd8b71d4c6e20e3929efb8e4d625e22ce'}, TASK, executable)
+  SYSTEM_SUCCESSOR = validate(R, SUPPLEMENT, sha(SUPPLEMENT), {'path': 'evidence/recovery/2026-12-04/final15-system-provider-successor01/candidate01/DIRECT-SYSTEM-SUCCESSOR.json', 'sha256': 'aa9e0cf382d9db54956a429ae0fc9894d12bca725e80201fdba69c4b2dfd5db3'}, TASK, executable)
  else:
   for item in data['system_libraries']:assert sha(item['path'])==item['sha256']
  return [Path(data['archives'][name]['frozen_read_path']) for name in ['libpresonus_rm_components.a','libcorelib.a','libpresonus_core_allocator.a','libpresonus_private_glibc29.a']]

@@ -35,7 +35,7 @@ int main(int argc, char **argv) {
 
   Book book(0);
   for (const char slot : slots)
-    book.add(slot == '1' ? &page : nullptr);
+    book.addBorrowedPage(slot == '1' ? &page : nullptr);
   BookInspector::setActivePosition(book, std::atoi(argv[4]));
   auto &error = Core::ConstVector<Page *>::getError();
   if (error)

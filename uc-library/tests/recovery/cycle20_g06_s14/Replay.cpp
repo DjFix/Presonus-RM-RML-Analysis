@@ -166,7 +166,11 @@ int main(int argc, char **argv) {
       const auto value = fromHex(token);
       calls.clear();
       element.setString(token == "~" ? nullptr : value.c_str());
-      if (calls != (bound ? "dad" : "d"))
+      // With a real StringParam, fromString changes the value and signals the
+      // registered Field observer. Its recovered paramChanged calls getParam;
+      // refresh=true therefore adds one lookup after the two direct lookups.
+      // Native fixtures stub that provider boundary; their output stays intact.
+      if (calls != (bound ? "dadd" : "d"))
         return 6;
       const auto local =
           bound ? std::string_view(state.text.data(), state.text.size())

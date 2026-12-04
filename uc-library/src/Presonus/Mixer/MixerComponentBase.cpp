@@ -6,6 +6,7 @@
 #include "core/public/corestringbuffer.h"
 #include "core/system/coredebug.h"
 #include "presonus/avb/AvbComponent.hpp"
+#include "presonus/mixer/AVBCascadeManager.hpp"
 #include "presonus/mixer/ChannelComponent.hpp"
 #include "presonus/mixer/MasterSectionComponent.hpp"
 #include "presonus/mixer/MixerComponent.hpp"
@@ -17,6 +18,10 @@
 #include "presonus/noaa/status_property.hpp"
 #include "presonus/panel/PresetNameCache.hpp"
 #include "presonus/panel/PresetNameManager.hpp"
+#include "presonus/uc/client_typed_origins.hpp"
+#include "presonus/uc/message_attributes.hpp"
+#include "presonus/uc/mutable_message_event.hpp"
+#include "presonus/uc/server_implementation.hpp"
 #include <cmath>
 #include <cstring>
 #include <limits>
@@ -501,9 +506,33 @@ MixerComponentBase::findLocalFile(Core::ConstString name) const {
 void MixerComponentBase::presetSaved(Core::Portable::FileName filename,
                                      const char *name, const char *type,
                                      int count) {
-  if (!saveServices.completed)
-    throw std::logic_error("preset completion policy required");
-  saveServices.completed(filename, name, type, count);
+  if (legacySavePolicies) {
+    if (!saveServices.completed)
+      throw std::logic_error("preset completion policy required");
+    saveServices.completed(filename, name, type, count);
+    return;
+  }
+  if (!presetProviders.notificationComponent || !presetProviders.server ||
+      !presetProviders.origins)
+    throw std::logic_error("preset notification providers required");
+  UC::MessageAttributes attributes("StoredPreset");
+  attributes.set("presetFile", filename.str(), false);
+  attributes.set("presetName", name, false);
+  attributes.set("presetType", type, false);
+  Core::CString256 path;
+  presetProviders.notificationComponent->getComponentPath(path);
+  attributes.setURL(path.str());
+  UC::MutableMessageEvent event(attributes, 0x4a4d, 0);
+  const auto &message =
+      presonus::uc::MutableMessageEventPortAccess::event(event);
+  auto binding = presetProviders.origins->bind(message);
+  if (!binding)
+    throw std::logic_error("preset notification origin registration rejected");
+  presetProviders.server->sendToClients(const_cast<UC::Event &>(message.header),
+                                        0);
+  // Native diagnostic print omitted intentionally; count is unused by this
+  // body.
+  (void)count;
 }
 bool MixerComponentBase::savePreset(const Core::Portable::FileName &filename,
                                     const char *displayName,
@@ -524,30 +553,63 @@ bool MixerComponentBase::savePreset(const Core::Portable::FileName &filename,
     }
   if (type == 0)
     return saveScene(filename, displayName, true);
-  if (!saveServices.parameters || !saveServices.inspectCache ||
-      !saveServices.saveFlags || !saveServices.completed)
-    throw std::logic_error("preset application bindings required");
-  const auto cache = saveServices.inspectCache(filename);
-  if (cache.found) {
-    if (!saveServices.refreshCache)
-      throw std::logic_error("cache refresh policy required");
-    if (!cache.obsoleteFile.isEmpty() &&
-        std::strcmp(cache.obsoleteFile.str(), filename.str()) != 0)
-      FileUtils::deleteFile(cache.obsoleteFile.str());
-    saveServices.refreshCache(cache);
+  CacheInfo cache;
+  Component *parameters = nullptr;
+  const IStorageFilter *filter = nullptr;
+  int flags = 0;
+  if (legacySavePolicies) {
+    if (!saveServices.parameters || !saveServices.inspectCache ||
+        !saveServices.saveFlags || !saveServices.completed)
+      throw std::logic_error("preset application bindings required");
+    cache = saveServices.inspectCache(filename);
+    if (cache.found) {
+      if (!saveServices.refreshCache)
+        throw std::logic_error("cache refresh policy required");
+      if (!cache.obsoleteFile.isEmpty() &&
+          std::strcmp(cache.obsoleteFile.str(), filename.str()) != 0)
+        FileUtils::deleteFile(cache.obsoleteFile.str());
+      saveServices.refreshCache(cache);
+    }
+    parameters = saveServices.parameters;
+  } else {
+    if (!presetProviders.parameters || !presetProviders.filters)
+      throw std::logic_error("preset storage providers required");
+    auto *actual = Panel::PresetNameManager::instance().lookupCacheForRemoteUrl(
+        filename.str());
+    if (!actual)
+      throw std::logic_error("preset cache-miss parsing domain unresolved");
+    Core::CString64 parsedName;
+    Core::CString32 category;
+    int slot = 0;
+    actual->parseFileName(filename, parsedName, category, slot);
+    if (slot < 0 || slot >= actual->getCapacity())
+      throw std::logic_error("preset slot outside initialized cache domain");
+    const auto obsolete =
+        actual->getFileNameForSlot(static_cast<unsigned>(slot), true);
+    if (!obsolete.isEmpty() && std::strcmp(obsolete.str(), filename.str()) != 0)
+      FileUtils::deleteFile(obsolete.str());
+    actual->cachePreset(parsedName.str(), category.str(), slot);
+    cache.itemCount = slot;
+    parameters = presetProviders.parameters;
   }
   const auto outputFile = findLocalFile(filename.str());
-  auto *component = saveServices.parameters->lookupChild(componentName.str());
+  auto *component = parameters->lookupChild(componentName.str());
   if (!component)
     return false;
-  const int flags = saveServices.saveFlags(type, component);
+  if (legacySavePolicies)
+    flags = saveServices.saveFlags(type, component);
+  else
+    filter = presetProviders.filters->getFilter(
+        Filter{static_cast<unsigned>(type)}, component);
   Attributes attributes(AttributeAllocator::getDefault());
   AttributesBuilder builder(attributes);
-  OutputStorage storage(builder);
-  if (saveServices.configureStorage)
-    saveServices.configureStorage(storage, flags);
-  else if (flags != 0)
-    throw std::logic_error("storage flags adaptation required");
+  OutputStorage storage(builder, filter);
+  if (legacySavePolicies) {
+    if (saveServices.configureStorage)
+      saveServices.configureStorage(storage, flags);
+    else if (flags != 0)
+      throw std::logic_error("storage flags adaptation required");
+  }
   component->save(storage);
   class StorageCompletionHandler final : public FileIOCompletionHandler {
     MixerComponentBase &owner;
@@ -567,7 +629,8 @@ bool MixerComponentBase::savePreset(const Core::Portable::FileName &filename,
   auto handler = std::make_unique<StorageCompletionHandler>(
       *this, displayName, extension, cache.itemCount);
   if (!ArchiveUtils::saveInBackground(outputFile.str(), attributes,
-                                      handler.get()))
+                                      handler.get(), Archiver::kJSON,
+                                      FileStorageContext::kCopy, 0))
     return false; // source-port failure adaptation: keep ownership if not
                   // queued.
   handler
@@ -577,28 +640,63 @@ bool MixerComponentBase::savePreset(const Core::Portable::FileName &filename,
 bool MixerComponentBase::saveScene(const Core::Portable::FileName &filename,
                                    const char *displayName, bool notify) {
   using namespace Core::Portable;
-  if (!saveServices.parameters || !saveServices.inspectCache ||
-      !saveServices.saveFlags)
-    throw std::logic_error("scene application bindings required");
-  if (notify && (!saveServices.completed || !saveServices.cascadePresetStored))
-    throw std::logic_error("scene completion policy required");
-  const auto cache = saveServices.inspectCache(filename);
-  if (cache.found) {
-    if (cache.itemCount <= 0)
+  CacheInfo cache;
+  Component *parameters = nullptr;
+  const IStorageFilter *filter = nullptr;
+  int flags = 0;
+  if (legacySavePolicies) {
+    if (!saveServices.parameters || !saveServices.inspectCache ||
+        !saveServices.saveFlags)
+      throw std::logic_error("scene application bindings required");
+    if (notify &&
+        (!saveServices.completed || !saveServices.cascadePresetStored))
+      throw std::logic_error("scene completion policy required");
+    cache = saveServices.inspectCache(filename);
+    if (cache.found) {
+      if (cache.itemCount <= 0)
+        return false;
+      if (!saveServices.refreshCache)
+        throw std::logic_error("cache refresh policy required");
+      if (!cache.obsoleteFile.isEmpty() &&
+          std::strcmp(cache.obsoleteFile.str(), filename.str()) != 0)
+        FileUtils::deleteFile(cache.obsoleteFile.str());
+      saveServices.refreshCache(cache);
+    }
+    flags = saveServices.saveFlags(0, nullptr);
+    if (flags != 0 && !saveServices.configureStorage)
+      throw std::logic_error("scene storage flags adaptation required");
+    parameters = saveServices.parameters;
+  } else {
+    if (!presetProviders.parameters || !presetProviders.filters)
+      throw std::logic_error("scene storage providers required");
+    if (notify &&
+        (!presetProviders.notificationComponent || !presetProviders.server ||
+         !presetProviders.origins || !presetProviders.cascade))
+      throw std::logic_error("scene completion providers required");
+    auto *actual = Panel::PresetNameManager::instance().lookupCacheForRemoteUrl(
+        filename.str());
+    if (!actual)
+      throw std::logic_error("scene cache-miss parsing domain unresolved");
+    Core::CString64 parsedName;
+    Core::CString32 category;
+    int slot = 0;
+    actual->parseFileName(filename, parsedName, category, slot);
+    if (slot <= 0)
       return false;
-    if (!saveServices.refreshCache)
-      throw std::logic_error("cache refresh policy required");
-    if (!cache.obsoleteFile.isEmpty() &&
-        std::strcmp(cache.obsoleteFile.str(), filename.str()) != 0)
-      FileUtils::deleteFile(cache.obsoleteFile.str());
-    saveServices.refreshCache(cache);
+    if (slot >= actual->getCapacity())
+      throw std::logic_error("scene slot outside initialized cache domain");
+    const auto obsolete =
+        actual->getFileNameForSlot(static_cast<unsigned>(slot), true);
+    if (!obsolete.isEmpty() && std::strcmp(obsolete.str(), filename.str()) != 0)
+      FileUtils::deleteFile(obsolete.str());
+    actual->cachePreset(parsedName.str(), category.str(), slot);
+    cache.directory = FileName(parsedName.str());
+    cache.itemCount = slot;
+    filter = presetProviders.filters->getFilter(Filter{0}, nullptr);
+    parameters = presetProviders.parameters;
   }
-  // Native trims the parsed directory before retaining it in the handler.
   auto directory = cache.directory;
   directory.trimWhitespace();
-  const int flags = saveServices.saveFlags(0, nullptr);
-  if (flags != 0 && !saveServices.configureStorage)
-    throw std::logic_error("scene storage flags adaptation required");
   const auto outputFile = findLocalFile(filename.str());
   class CompletionHandler final : public FileIOCompletionHandler {
     MixerComponentBase &owner;
@@ -612,28 +710,38 @@ bool MixerComponentBase::saveScene(const Core::Portable::FileName &filename,
     ~CompletionHandler() override = default;
     void onSaveFileCompleted(Core::CStringPtr filename) override {
       owner.presetSaved(FileName(filename), directory.str(), "scene", count);
-      owner.saveServices.cascadePresetStored("scene", count);
+      if (owner.legacySavePolicies)
+        owner.saveServices.cascadePresetStored("scene", count);
+      else
+        owner.presetProviders.cascade->presetStored("scene", count);
     }
   };
   class SaveSceneTask final : public BackgroundTask {
     MixerComponentBase &owner;
     FileName filename;
     int flags;
+    Component *parameters;
+    const IStorageFilter *filter;
+    bool legacy;
 
   public:
     SaveSceneTask(MixerComponentBase &owner, const FileName &filename,
-                  int flags)
-        : owner(owner), filename(filename), flags(flags) {}
+                  int flags, Component *parameters,
+                  const IStorageFilter *filter)
+        : owner(owner), filename(filename), flags(flags),
+          parameters(parameters), filter(filter),
+          legacy(owner.legacySavePolicies) {}
     void work() override {
       Attributes attributes(AttributeAllocator::getDefault());
       AttributesBuilder builder(attributes);
-      OutputStorage storage(builder);
-      if (owner.saveServices.configureStorage)
+      OutputStorage storage(builder, filter);
+      if (legacy && owner.saveServices.configureStorage)
         owner.saveServices.configureStorage(storage, flags);
-      else if (flags != 0)
+      else if (legacy && flags != 0)
         throw std::logic_error("scene storage flags adaptation required");
-      owner.saveServices.parameters->save(storage);
-      ArchiveUtils::saveToFile(filename.str(), attributes);
+      parameters->save(storage);
+      ArchiveUtils::saveToFile(filename.str(), attributes, Archiver::kJSON,
+                               nullptr, 0);
     }
   };
   // displayName belongs to the original interface; scene notification uses the
@@ -643,7 +751,8 @@ bool MixerComponentBase::saveScene(const Core::Portable::FileName &filename,
   if (notify)
     handler =
         std::make_unique<CompletionHandler>(*this, directory, cache.itemCount);
-  auto task = std::make_unique<SaveSceneTask>(*this, outputFile, flags);
+  auto task = std::make_unique<SaveSceneTask>(*this, outputFile, flags,
+                                              parameters, filter);
   FileIOManager::instance().addExternalTask(task.get(), filename.str(),
                                             handler.get(), true);
   task.release();

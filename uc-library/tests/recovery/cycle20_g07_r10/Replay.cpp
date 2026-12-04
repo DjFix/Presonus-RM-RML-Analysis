@@ -13,7 +13,7 @@ int main(int argc, char **argv) {
   Book owned(0), borrowed(0);
   for (int i = 3; i < argc; ++i) {
     auto page = std::make_unique<Page>(Page::Elements{}, argv[i]);
-    borrowed.add(page.get());
+    borrowed.addBorrowedPage(page.get());
     if (!owned.addOwnedPage(page) || page)
       return 1;
   }

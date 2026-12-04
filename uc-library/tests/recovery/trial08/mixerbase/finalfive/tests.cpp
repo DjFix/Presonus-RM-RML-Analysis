@@ -286,6 +286,7 @@ int main(int argc, char **argv) {
     MixerComponentBase mixer;
     std::vector<std::string> trace;
     std::size_t handlerIndex = 4096;
+    mixer.sourcePortUseLegacySavePolicies();
     mixer.saveServices.parameters = method == 9 ? &root : child;
     mixer.saveServices.inspectCache = [](const FileName &) {
       MixerComponentBase::CacheInfo cache;

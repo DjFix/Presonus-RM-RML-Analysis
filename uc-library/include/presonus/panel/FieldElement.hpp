@@ -30,7 +30,7 @@ public:
   // The default lookup manager borrows its delegate.
   static LCDManager &defaultLookupManager();
   const Core::CString128 &textBuffer() const { return textBuffer_; }
-  Core::Portable::Parameter *getParam();
+  virtual Core::Portable::Parameter *getParam();
   Core::Portable::Parameter *cachedParameter() const { return parameter_; }
   void setRefreshParameter(bool refresh) { refreshParameter_ = refresh; }
 

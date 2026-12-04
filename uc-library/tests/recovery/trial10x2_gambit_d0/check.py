@@ -47,7 +47,7 @@ def bindings(transition_path=None, transition_sha=None, canonical_binding=None, 
   import sys
   sys.path.insert(0,str(R/'uc-library/tools/recovery'))
   from reviewed_system_provider_successor import validate
-  SYSTEM_SUCCESSOR = validate(R, MANIFEST, MANIFEST_SHA, {'path': 'evidence/recovery/2026-12-04/next24-gambit-provider-successor/DIRECT-SYSTEM-SUCCESSOR.json', 'sha256': '290c3c708803d8eca6a0df776851fd82e14cd703abbe5a928ece155b8813473e'}, TASK, executable)
+  SYSTEM_SUCCESSOR = validate(R, MANIFEST, MANIFEST_SHA, {'path': 'evidence/recovery/2026-12-04/final15-system-provider-successor01/candidate01/DIRECT-SYSTEM-SUCCESSOR.json', 'sha256': 'aa9e0cf382d9db54956a429ae0fc9894d12bca725e80201fdba69c4b2dfd5db3'}, TASK, executable)
  else:
   for v in m['system_libraries']:assert sha(v['path'])==v['sha256']
  read=json.loads((R/'temp/recovery-work/trial10x2-20261115/READ_INPUTS-prepared01-trial10x2_gambit.json').read_text())

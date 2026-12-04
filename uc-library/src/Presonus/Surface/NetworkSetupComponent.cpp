@@ -5,6 +5,7 @@
 #include "presonus/network/WIFIManager.hpp"
 #include "presonus/surface/MidiMixerHandler.hpp"
 #include "presonus/surface/RadioToggleButton.hpp"
+#include "presonus/uc/NetworkClientManager.hpp"
 #include "presonus/uc/NetworkItem.hpp"
 #include <cstring>
 #include <stdexcept>
@@ -19,9 +20,78 @@ bool SurfaceNetworkProvider::parseAddress(Core::Sockets::SocketAddress &address,
 }
 } // namespace presonus::surface
 namespace Presonus::Surface {
+class NetworkSetupComponent::SubscriptionBridge final
+    : public presonus::uc::NetworkAccessObserver,
+      public WIFIManagerDelegate {
+public:
+  SubscriptionBridge(NetworkSetupComponent &owner,
+                     UC::NetworkClientManager &manager, WIFIManager &wifi)
+      : owner_(owner), manager_(manager), wifi_(wifi) {}
+  ~SubscriptionBridge() override { detach(); }
+  void acquired(UC::NetworkItem &item) override {
+    owner_.onNetworkItemAcquired(&item);
+  }
+  void released(UC::NetworkItem &item) override {
+    owner_.onNetworkItemReleased(&item);
+  }
+  void wifiStateChanged(WIFIManager *wifi) override {
+    owner_.networkChanged(*wifi);
+  }
+  void wifiAdaptersChanged(WIFIManager *wifi) override {
+    owner_.adaptorConfigChanged(*wifi);
+  }
+  void attach() {
+    manager_.subscribe(*this);
+    try {
+      wifi_.addDelegate(this);
+      attached_ = true;
+    } catch (...) {
+      manager_.unsubscribe(*this);
+      throw;
+    }
+  }
+  void detach() {
+    if (!attached_)
+      return;
+    manager_.unsubscribe(*this);
+    wifi_.removeDelegate(this);
+    attached_ = false;
+  }
+
+private:
+  bool attached_ = false;
+  NetworkSetupComponent &owner_;
+  UC::NetworkClientManager &manager_;
+  WIFIManager &wifi_;
+};
+NetworkSetupComponent::NetworkSetupComponent(
+    presonus::surface::SurfaceNetworkState &state)
+    : state_(state) {}
+NetworkSetupComponent::NetworkSetupComponent(
+    Core::Portable::Component &parameters,
+    presonus::surface::SurfaceNetworkDependencies &dependencies,
+    presonus::surface::SurfaceNetworkProvider &network,
+    UC::NetworkClientManager &manager, WIFIManager &wifi)
+    : ownedTimer_(std::make_unique<DelayTimer>(15.f)),
+      ownedState_(std::make_unique<presonus::surface::SurfaceNetworkState>(
+          presonus::surface::SurfaceNetworkState{parameters, dependencies,
+                                                 network, *ownedTimer_})),
+      state_(*ownedState_),
+      bridge_(std::make_unique<SubscriptionBridge>(*this, manager, wifi)) {
+  bridge_->attach();
+  ownedTimer_->beginAction(-1.f);
+}
 NetworkSetupComponent::~NetworkSetupComponent() {
+  if (bridge_)
+    bridge_->detach();
   if (ownedModel_ && state_.model == ownedModel_.get())
     state_.model = nullptr;
+  ownedModel_.reset();
+  // Timer before vectors, vectors (daws then mixers) before Component base.
+  // The State timer reference is never accessed after this reset.
+  ownedTimer_.reset();
+  ownedState_.reset();
+  bridge_.reset();
 }
 void *NetworkSetupComponent::castTo(Core::Portable::ITypedObject::TypeID id) {
   if (id == Core::Portable::ViewController::kTypeID)

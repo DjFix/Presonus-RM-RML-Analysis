@@ -1,0 +1,99 @@
+{
+  "version": 1,
+  "inputs": {
+    "uc-library/include/presonus/panel/Book.hpp": "0a82ec06612529c447f3783d6316a2f0016f9a583f652ab425919b7ace9c275f",
+    "uc-library/include/presonus/panel/FXBook.hpp": "97032dfd2d28565a6cfc998bf93db968c43eb48b8dba7417731606594a468c51",
+    "uc-library/include/presonus/panel/FieldElement.hpp": "7d6502396060fc05620425d328418b8f73fa09969a67a301b1e0492d9f67d891",
+    "uc-library/src/Presonus/Panel/Book.cpp": "3c66cb78c138bad6c9082b114d4eb1c3c12600aea13d3af16fba4962572b4f08",
+    "uc-library/src/Presonus/Panel/FXBook.cpp": "ceacaa4b92c259441bd1d6692ead21cc24ffdfa5d905aad0883a80c5a0db5020",
+    "uc-library/src/Presonus/Panel/FieldElement.cpp": "9dcfeece4f905f6aa925934f3f89048e4decaaeb06d5cd895002ec0ce02f8a3c",
+    "uc-library/tests/recovery/cycle20_g07_r10/Replay.cpp": "298878af99df1fe6fb107e5eb5bb075d25cd746835c5aa61ef555ed13b6196a1",
+    "uc-library/tests/recovery/cycle20_g07_s03/Replay.cpp": "e59daba90832ee20e16a40e3602f665264260cf2e656149f7920861e4bf4d231",
+    "uc-library/tests/recovery/cycle20_g07_s04/Replay.cpp": "c581ffa1f1d75a301da8767f1828f3aa21248260ff03c84f6f00af509285cb8c",
+    "uc-library/tests/recovery/cycle20_g07_s05/Replay.cpp": "4278fb2faa0a82aff20b1d99d338404db82ac8ab4978967780f0c9b93d18b4c4",
+    "uc-library/tests/recovery/cycle20_g07_s08/Replay.cpp": "89d490da9a2e543022c74f2d886e9cd55915db123af80e7f5bac7b12d0609515",
+    "uc-library/tests/recovery/cycle20_g07_s09/Replay.cpp": "83315e34b416d334ef6012f837b59ad63f4c6257189f37da988c7b52d3a500ba",
+    "uc-library/tests/recovery/cycle20_g07_s19/Replay.cpp": "e30fdef28bc97e19fd97009c2b161d4866fccf4dd66d56c056ec25c971280cbe",
+    "uc-library/tests/recovery/page_book_navigation/Replay.cpp": "c07c5c157b2d204195d604800e8338ae3797851574a2a3c7ca490b86a65cd1c2",
+    "uc-library/tests/remaining4_field202_native.py": "dc32b66eee9601c7216f9e9a7616bce6d23cdfc971bae28e078b13421faa3d50",
+    "uc-library/tests/remaining4_field202_replay.cpp": "ac7feb4ff06998a077255d0b71449df627c0036a5e379252549acd42c643e74a",
+    "uc-library/tests/remaining4_fxbook202_native.py": "2587cfbcf8591a1623a12dee0fa356f6e0020504050cdf2f6645acc7bfc234ed",
+    "uc-library/tests/remaining4_fxbook202_replay.cpp": "7afbff8c24dfe81d0eaba9dc700c83b3c76156f714fe27666d7047abef4b9ef3",
+    "uc-library/include/presonus/StormMuteGroupComponent.hpp": "a285fc4363ffd9e5140f744226d80b3032547107172316ff122b769b94f7dcdc",
+    "uc-library/src/Presonus/StormMuteGroupComponent.cpp": "09b3339bbce203756d9a24157ae4ed19c43bc724111aa1c18a336a8ef21fc223",
+    "uc-library/tests/remaining17_storm02_native.py": "fdd10aa5d7d178e057f1123b386040a73e9613db2f797bab8fbc6c7fe0dd96c1",
+    "uc-library/tests/remaining17_storm02_replay.cpp": "b5dec059a1a7f8b5d0ce77ff0473250d0381b78f3ae2529df0ced64f331bca61",
+    "uc-library/tests/recovery/storm_field5/field-fixture.json": "5e2081af57a5793101e9e8f2e599dc8e961fcb30534a18954c0a83d1ebc53ce7",
+    "uc-library/tests/recovery/storm_field5/field-fixture.txt": "ebe8367e368f62d0488d0d345d1f52f53544f7fc04e7c70392de08eec86efd14",
+    "uc-library/tests/recovery/storm_field5/fxbook-fixture.json": "c6369f979398d866f6187f6e88367c1912f38b6f928f2e613bfaa7253cf76460",
+    "uc-library/tests/recovery/storm_field5/fxbook-fixture.txt": "234fd0df0e40ffee8387099aab4818140498e0595ec15ce7ba4be9331524ce19",
+    "uc-library/tests/recovery/storm_field5/storm-native04.json": "326ab5c964a98a6135f3312abf031238d7ae4ed20a3b77bf669c2630a5634a9f"
+  },
+  "groups": {
+    "storm": {
+      "driver": "uc-library/tests/remaining17_storm02_replay.cpp",
+      "fixture": "storm-native04.json",
+      "target": "storm1_callback_replay",
+      "test": "storm_field5_storm1",
+      "symbols": [
+        "_ZN8Presonus23StormMuteGroupComponent12paramChangedEPN4Core8Portable9ParameterEi"
+      ],
+      "handoff": {
+        "path": "temp/recovery-work/rolling-c001-20261124/workspaces/sqlite-color-button-lifecycle01/temp/recovery-work/remaining17_storm02/HANDOFF.json",
+        "sha256": "67a85aefd44c564ad5bdd5f7bf67c89e3cee7be3bbd727f470205ac927d43631"
+      },
+      "domain": "nonnull parameter; getController stable; eight store timers, nine groups, native error sentinel zero-initialized; timer executing/elapsed and optional delegate/name states paired false/true. Null pointers/invalid memory and arbitrary controller mutation not covered.; 8 switch begin/edit/end timer paths,8 empty/nonempty username paths, all-on real synchronous endEdit recursion, all-off delayed reset/onIdle, foreign-controller and destroyed removal; native/provider exact dirty -> recall -> actual wrapped ServerComponent fallback sequence compared at tags2/9; native broader trace coverage retained separately; source-port recursion and lifecycle behavior checked independently",
+      "limitations": [
+        "Portable source port only. Original ordinary return types, object layout, ARM ABI and hardware interoperability unresolved.",
+        "Native imports are explicit trace stubs; native original target executes, imported bodies do not. Complete native/provider trace equality claimed only for dirty/recall/base order at tags2/9.",
+        "Original Delegate declaration/layout/registration is unresolved. Existing State::observer is the explicitly injected independent portable dirty-notification binding; opaque Delegate pointer is untouched. No original Delegate ABI claim.",
+        "Timer beginAction source-port domain requires actual production DelayTimer; fixture-only Timer::begin deliberately rejects. Nonnull initialized input domain; getController stable; no null parameter or arbitrary ownership mutation tests.",
+        "Current canonical providers are linked from Root-released build04 with exact archive hashes. Initial stale-layout failure preserved in proof; Root retains full integration/admission."
+      ]
+    },
+    "field": {
+      "driver": "uc-library/tests/remaining4_field202_replay.cpp",
+      "fixture": "field-fixture.txt",
+      "target": "field2_callback_replay",
+      "test": "storm_field5_field2",
+      "symbols": [
+        "_ZN8Presonus5Panel12FieldElement12paramChangedEPN4Core8Portable9ParameterEi"
+      ],
+      "handoff": {
+        "path": "temp/recovery-work/rolling-c001-20261124/workspaces/sqlite-pcm4104-register-io01/temp/recovery-work/remaining4-field-fxbook02-local01/sealed/remaining4_field02/HANDOFF.json",
+        "sha256": "cf26f0f4760c80db5a52b3218aeb75f4248c73e4c8d24fbf3d1f4c9eeef4dfed"
+      },
+      "domain": "Field: 216 authentic ARM cases across both ELF identities, cached own/foreign/null, nonnull own/foreign callback, virtual return own/foreign/null, messages -1/0/3/4/5/6; actual CCL signals, observer removal, refresh rebind and own/foreign destruction. FXBook:14 original ARM C1/add/D2/PageD0/FXD0/D1 lifecycle cases, empty/null/mixed/full32/rejected33rd; real host raw heap Page+Element destructor/deallocator order and exact D0/D1; independent borrowed/copy/convenience failure boundaries.",
+      "limitations": [
+        "Portable source behavior only; original unencoded return declarations, complete class layouts and ARM32 interoperability unresolved.",
+        "Native Core methods not reconstructed or executed; Field virtual getParam return and removeObserver are explicit bounded native boundaries, host replay uses actual pinned CCL provider.",
+        "Native Page D0 has zero child roster; host independently observes actual production Page/Element destruction and deallocation with one Element per Page.",
+        "Duplicate raw pointers are excluded: native destructor would double-delete; no deduplication semantics introduced.",
+        "No canonical registry/readiness/CMake changes; integration and dependent proof refresh remain Root owned."
+      ]
+    },
+    "fxbook": {
+      "driver": "uc-library/tests/remaining4_fxbook202_replay.cpp",
+      "fixture": "fxbook-fixture.txt",
+      "target": "fxbook2_owned_replay",
+      "test": "storm_field5_fxbook2",
+      "symbols": [
+        "_ZN8Presonus5Panel6FXBookD0Ev",
+        "_ZN8Presonus5Panel6FXBookD1Ev"
+      ],
+      "handoff": {
+        "path": "temp/recovery-work/rolling-c001-20261124/workspaces/sqlite-pcm4104-register-io01/temp/recovery-work/remaining4-field-fxbook02-local01/sealed/remaining4_fxbook_d002/HANDOFF.json",
+        "sha256": "73b6112766a9b70aa035256c0de5376711e940b719de59789f4a2b89c09841cf"
+      },
+      "domain": "Field: 216 authentic ARM cases across both ELF identities, cached own/foreign/null, nonnull own/foreign callback, virtual return own/foreign/null, messages -1/0/3/4/5/6; actual CCL signals, observer removal, refresh rebind and own/foreign destruction. FXBook:14 original ARM C1/add/D2/PageD0/FXD0/D1 lifecycle cases, empty/null/mixed/full32/rejected33rd; real host raw heap Page+Element destructor/deallocator order and exact D0/D1; independent borrowed/copy/convenience failure boundaries.",
+      "limitations": [
+        "Portable source behavior only; original unencoded return declarations, complete class layouts and ARM32 interoperability unresolved.",
+        "Native Core methods not reconstructed or executed; Field virtual getParam return and removeObserver are explicit bounded native boundaries, host replay uses actual pinned CCL provider.",
+        "Native Page D0 has zero child roster; host independently observes actual production Page/Element destruction and deallocation with one Element per Page.",
+        "Duplicate raw pointers are excluded: native destructor would double-delete; no deduplication semantics introduced.",
+        "No canonical registry/readiness/CMake changes; integration and dependent proof refresh remain Root owned."
+      ]
+    }
+  },
+  "state": "New canonical binding; not executed by historical acceptance"
+}

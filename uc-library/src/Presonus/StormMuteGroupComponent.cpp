@@ -363,3 +363,83 @@ void StormMuteGroupComponent::startup() {
   state.enabled = true;
 }
 } // namespace Presonus
+
+namespace presonus::storm_mute_port {
+void Timer::begin(float seconds) const {
+  if (!production)
+    throw std::logic_error("beginAction requires actual production DelayTimer");
+  production->beginAction(seconds);
+}
+} // namespace presonus::storm_mute_port
+namespace Presonus {
+void StormMuteGroupComponent::paramChanged(Core::Portable::Parameter *p,
+                                           int msg) {
+  using Parameter = Core::Portable::Parameter;
+  if (msg == Parameter::kDestroyed) {
+    p->removeObserver(this);
+    return;
+  }
+  auto *controller = p->getController();
+  if (controller != static_cast<Core::Portable::IParamObserver *>(this)) {
+    onObserveredParamChanged(p, msg);
+    return;
+  }
+  const int tag = p->getTag();
+  auto storeTimer = [&]() -> presonus::storm_mute_port::Timer {
+    const auto index = static_cast<std::int64_t>(tag) - 2;
+    if (index >= 0 && index < state.storeTimers.count())
+      return state.storeTimers[static_cast<int>(index)];
+    // Native uses its independently zero-initialized ConstVector sentinel.
+    return {};
+  };
+  if (msg == Parameter::kBeginEdit) {
+    if (tag == 0)
+      state.actionTimer.begin(-1.f);
+    else if (tag != 1) {
+      auto timer = storeTimer();
+      if (timer.present())
+        timer.begin(-1.f);
+    }
+  } else if (msg == Parameter::kEndEdit) {
+    if (tag == 0) {
+      if (state.actionTimer.elapsed())
+        p->setValue(0.f, true);
+      state.actionTimer.reset();
+    } else if (tag != 1) {
+      auto timer = storeTimer();
+      if (timer.present() && timer.executing())
+        timer.end();
+    }
+  } else if (msg == Parameter::kEdit && controller == p->getController()) {
+    if (tag >= 10 && tag <= 17) {
+      char name[32] = {};
+      p->toString(name, sizeof(name));
+      if (name[0] == 0)
+        p->fromString(createDefaultName(tag - 10), false);
+    } else if (tag >= 2 && tag <= 9) {
+      // Independent observer binding for native Delegate's dirty(false) slots;
+      // original Delegate declaration, layout and registration remain
+      // unresolved.
+      if (state.observer)
+        state.observer->groupDirty(*this, tag - 2, false);
+      recallMutes(tag - 2, p->getValue() > 0.f);
+    } else if (tag == 1) {
+      setAll(false);
+      state.loose.empty();
+      refreshGroups();
+      state.delayed.add(p);
+      state.releaseTimer.begin(-1.f);
+      if (p->getValue() == 0.f)
+        if (auto *all = getParameterByTag(0))
+          all->setValue(0.f, false);
+    } else if (tag == 0) {
+      if (state.observer)
+        state.observer->allDirty(*this, false);
+      recallMutes(static_cast<unsigned int>(state.groups.count()),
+                  p->getValue() > 0.f);
+      onAllMutesChange(p->getValue() > 0.f);
+    }
+  }
+  UC::ServerComponent::paramChanged(p, msg);
+}
+} // namespace Presonus

@@ -36,8 +36,13 @@ Book::~Book() {
 }
 
 void Book::add(Page *page) {
-  if (!borrowedState_)
-    slots_.add(page);
+  const int position = slots_.count();
+  if (!borrowedState_ && slots_.add(page))
+    ownedPages_[position].reset(page);
+}
+
+bool Book::addBorrowedPage(Page *page) {
+  return !borrowedState_ && slots_.add(page);
 }
 
 bool Book::addOwnedPage(std::unique_ptr<Page> &page) {

@@ -45,13 +45,48 @@ def sha(path):
     return digest(Path(path).read_bytes())
 
 
-def compile_entry(build, suffix):
+def select_compile_entry(metadata, build, suffix, expected_object=None):
+    wanted = (CANONICAL / 'uc-library' / suffix).resolve()
+    matches = []
+    for row in metadata:
+        source = Path(row['file'])
+        source = source if source.is_absolute() else Path(row['directory']) / source
+        if source.resolve() != wanted:
+            continue
+        args = row.get('arguments') or shlex.split(row['command'])
+        if args.count('-o') != 1:
+            raise ValueError('Unique compiler output required')
+        output_at = args.index('-o')
+        output = (Path(row['directory']) / args[output_at + 1]).resolve()
+        if row.get('output') and (Path(row['directory']) / row['output']).resolve() != output:
+            raise ValueError('Compile command and output field disagree')
+        matches.append((row, args, output_at, output))
+    if suffix.startswith('src/'):
+        partitions = {'presonus_common_objects.dir', 'presonus_cs18_objects.dir',
+                      'presonus_rm_objects.dir'}
+        production = [item for item in matches if partitions.intersection(item[3].parts)]
+        if len(production) != 1:
+            raise ValueError('Exactly one canonical production compile required')
+        selected = production[0]
+        if 'presonus_cs18_objects.dir' not in selected[3].parts:
+            raise ValueError('Surface callback must use canonical CS18 production partition')
+        if '-finstrument-functions' in selected[1]:
+            raise ValueError('Instrumented observation is not canonical production')
+    else:
+        if len(matches) != 1:
+            raise ValueError('Exactly one replay driver compile required')
+        selected = matches[0]
+    row, args, output_at, output = selected
+    if not output.is_relative_to(Path(build).resolve()):
+        raise ValueError('Compiler object outside canonical build')
+    if expected_object is not None and output != Path(expected_object).resolve():
+        raise ValueError('Canonical object differs from explicit supplied production object')
+    return args[:output_at], output, Path(row['directory'])
+
+
+def compile_entry(build, suffix, expected_object=None):
     metadata = json.loads((build / 'compile_commands.json').read_text())
-    entry, = (row for row in metadata if row['file'].endswith('/' + suffix))
-    args = shlex.split(entry['command'])
-    output_at = args.index('-o')
-    output = Path(entry['directory']) / args[output_at + 1]
-    return args[:output_at], output, Path(entry['directory'])
+    return select_compile_entry(metadata, build, suffix, expected_object)
 
 
 def compile_local(options):
@@ -114,7 +149,7 @@ def dependencies(options):
     else:
         scans = []
         for source, expected in ((SOURCE, options.object), (DRIVER, None)):
-            flags, obj, cwd = compile_entry(build, source.relative_to('uc-library').as_posix())
+            flags, obj, cwd = compile_entry(build, source.relative_to('uc-library').as_posix(), expected)
             if expected is not None and obj.resolve() != expected.resolve():
                 raise ValueError('Canonical object differs from build compile database')
             scans.append(([*flags, '-M', '-MT', 'bound', root / source], cwd))
